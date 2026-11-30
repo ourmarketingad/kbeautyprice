@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import TabBar from "@/components/TabBar";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { SITE } from "@/lib/site";
 
 // [결정 2026-11-19 대표] 검색 공개 시작. 로봇 규칙은 app/robots.ts, 쪽 목록은 app/sitemap.ts.
@@ -68,6 +69,7 @@ export default function RootLayout({
           </div>
         </footer>
         <TabBar />
+        <SiteAnalytics />
       </body>
     </html>
   );
