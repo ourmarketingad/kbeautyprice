@@ -1,10 +1,10 @@
 {
- "collected": "2026-11-06",
+ "collected": "2026-11-30",
  "krwPerUsd": 1400,
  "evidence": {
-  "prices": 134,
-  "clinics": 17,
-  "pages": 49
+  "prices": 61,
+  "clinics": 12,
+  "pages": 35
  },
  "items": [
   {
@@ -15,7 +15,7 @@
    "high": 1770000,
    "clinics": 5,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "thermage",
@@ -25,7 +25,7 @@
    "high": 3529000,
    "clinics": 6,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "thermage",
@@ -35,7 +35,7 @@
    "high": 2200000,
    "clinics": 4,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "jaw-botox",
@@ -45,7 +45,7 @@
    "high": 37000,
    "clinics": 4,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "jaw-botox",
@@ -55,17 +55,17 @@
    "high": 35000,
    "clinics": 4,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "rejuran",
    "spec": "Rejuran Healer, 2cc",
    "kind": "list",
    "low": 180000,
-   "high": 370000,
-   "clinics": 6,
+   "high": 250000,
+   "clinics": 5,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "rejuran",
@@ -75,7 +75,7 @@
    "high": 200000,
    "clinics": 3,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "juvelook",
@@ -85,7 +85,7 @@
    "high": 119000,
    "clinics": 4,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "juvelook",
@@ -95,7 +95,7 @@
    "high": 738000,
    "clinics": 3,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "juvelook",
@@ -105,7 +105,7 @@
    "high": 590000,
    "clinics": 3,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "pico-toning",
@@ -115,7 +115,7 @@
    "high": 150000,
    "clinics": 4,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "potenza",
@@ -125,7 +125,7 @@
    "high": 313000,
    "clinics": 5,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "dermal-filler",
@@ -135,7 +135,7 @@
    "high": 290000,
    "clinics": 3,
    "vat": "excluded",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "laser-hair-removal",
@@ -145,7 +145,7 @@
    "high": 124000,
    "clinics": 3,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "double-eyelid-non-incision",
@@ -155,7 +155,7 @@
    "high": 1000000,
    "clinics": 3,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   },
   {
    "slug": "liposuction",
@@ -165,7 +165,7 @@
    "high": 4000000,
    "clinics": 3,
    "vat": "mixed",
-   "seenOn": "2026-11-06"
+   "seenOn": "2026-11-30"
   }
  ]
 }

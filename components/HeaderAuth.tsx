@@ -29,12 +29,7 @@ export default function HeaderAuth() {
     );
   }
 
-  return (
-    <a href="/auth" style={{
-      color: "#fff", textDecoration: "none", fontWeight: 600,
-      background: "var(--accent)", padding: "5px 12px", borderRadius: 8, fontSize: 13,
-    }}>
-      Sign in
-    </a>
-  );
+  // 로그인하지 않은 방문자에게는 아무것도 보이지 않는다. 회원 기능이 없는 사이트에서
+  // 「Sign in」 버튼은 가입을 요구하는 것처럼 보여 신뢰를 깎는다(2026-11-30). /auth 주소는 그대로 둔다.
+  return null;
 }
