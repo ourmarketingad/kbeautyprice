@@ -2403,3 +2403,38 @@ body {
   font-size: 15px;
   line-height: 1.65;
 }
+
+/* 첫 화면 배경 영상: 영상 위에 기존 코랄 막을 다시 깔아 흰 글자 대비를 그대로 지킨다 */
+.band-home {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.band-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.band-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(150, 26, 48, 0.8) 0%, rgba(184, 44, 70, 0.7) 100%);
+}
+.band-video-note {
+  position: absolute;
+  right: 12px;
+  top: 6px;
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-video {
+    display: none;
+  }
+}

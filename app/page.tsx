@@ -43,6 +43,12 @@ export default function HomePage() {
   return (
     <>
       <section className="band band-home band-photo" style={bandPhoto("seoul-gangnam")}>
+        {/* 배경 영상(2026-12-03 대표 결정: 유넬 히어로용 AI 모델 영상을 글자 빼고 재사용). 못 틀면 서울 사진이 그대로 보인다. */}
+        <video className="band-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+          <source src="/video/hero-m.mp4" type="video/mp4" media="(max-width: 760px)" />
+          <source src="/video/hero-pc.mp4" type="video/mp4" />
+        </video>
+        <p className="band-video-note">AI-generated video</p>
         <div className="wrap">
           <WordTitle text="Clinic prices in Seoul, checked for you" />
           <form action="/treatments" method="get" className="band-search" role="search">
