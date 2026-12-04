@@ -42,6 +42,10 @@ export default function DataPage() {
         only when {MIN_CLINICS} or more clinics publish the same item, and clinics are not
         named. <Link href="/how-prices-work">Method</Link>.
       </p>
+      <p>
+        What the numbers show, in one page:{" "}
+        <Link href="/report/seoul-clinic-prices-2026">Seoul clinic prices 2026 report</Link>.
+      </p>
       <p className="btn-pair">
         <a className="btn" href="/data/prices.csv">
           Download CSV

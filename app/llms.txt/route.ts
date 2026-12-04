@@ -40,6 +40,7 @@ Operated by OUR Marketing (아워마케팅), Seoul. Foreign patient attraction r
 
 - [Treatment prices](${SITE}/treatments): ${treatments.length} treatments, ${withPrice.length} with a published range.
 - [Partner clinics](${SITE}/clinics): ${PARTNERS.length} clinics you can ask for a written, itemised quote through COMEDI (same company). Their prices are not published here; each page lists doctors, treatments, hours and location. Advertising information.
+- [Seoul clinic prices 2026 report](${SITE}/report/seoul-clinic-prices-2026): key findings from the published ranges (how far apart prices are for the same item, VAT, event prices), with a citation line.
 - [Open data](${SITE}/data): every range as CSV (${SITE}/data/prices.csv) and JSON (${SITE}/data/prices.json). Free to quote with credit and a link; keep the clinic count and date with any number.
 - [About](${SITE}/about): who runs the site (OUR Marketing, Seoul), how it is funded (COMEDI referral fees from partner clinics), corrections.
 - [How prices work](${SITE}/how-prices-work): the collection rules above, in full.
