@@ -16,6 +16,8 @@ const UI: Record<MagLocale, { mag: string; prices: string; none: string; clinics
   "zh-Hans": { mag: "专栏", prices: "公开价格范围", none: "公开同一项目的诊所不到3家，因此没有范围。", clinics: "可咨询的诊所", clinicsNote: "同一公司运营的COMEDI合作诊所（广告），不做排名。价格在咨询后以书面报价提供。", registry: (n) => `该领域列入韩国外国患者官方登记的诊所共${n}家。`, ask: "获取书面报价", askBody: "COMEDI向诊所索取写明产品、剂量、次数和增值税的报价。诊所可能向COMEDI支付介绍费，预约前会以书面说明。", btn: "WhatsApp 咨询", other: "其他语言", faq: "常见问题", msg: (t) => `您好，我在KBeautyPrice看到《${t}》，想获取书面报价。`, ad: "广告" },
 };
 
+const SOURCES_H: Record<MagLocale, string> = { en: "Sources", ja: "出典", "zh-Hant": "資料來源", "zh-Hans": "资料来源" };
+
 export const magPath = (lang: MagLocale, slug: string) =>
   lang === "en" ? `/magazine/${slug}` : `/${lang}/magazine/${slug}`;
 
@@ -44,6 +46,7 @@ export default function MagazineArticle({ a, lang }: { a: Article; lang: MagLoca
         url: `${SITE}${magPath(lang, a.slug)}`,
         author: { "@type": "Organization", name: "KBeautyPrice" },
         publisher: { "@type": "Organization", name: "OUR Marketing" },
+        ...(a.sources ? { citation: a.sources.map((s) => s.url) } : {}),
         ...(ps.length ? { mentions: ps.map((p) => ({ "@type": "MedicalClinic", name: p.name, url: `${SITE}/clinics/${p.slug}` })) } : {}),
       },
       {
@@ -88,9 +91,9 @@ export default function MagazineArticle({ a, lang }: { a: Article; lang: MagLoca
             )}
           </ul>
         </section>
-      ) : (
+      ) : tx.length > 0 ? (
         <p className="note">{u.none}</p>
-      )}
+      ) : null}
 
       {x.blocks.map((b) => (
         <section key={b.h}>
@@ -144,6 +147,21 @@ export default function MagazineArticle({ a, lang }: { a: Article; lang: MagLoca
           ))}
         </div>
       </section>
+
+      {a.sources && (
+        <section aria-labelledby="mag-sources">
+          <h2 id="mag-sources">{SOURCES_H[lang]}</h2>
+          <ul>
+            {a.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} rel="noopener">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {tx.length > 0 && (
         <div className="chips">

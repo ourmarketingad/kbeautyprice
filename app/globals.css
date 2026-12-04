@@ -2533,7 +2533,7 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 /* 2026-12-04 협력 병원 쪽 · 가격 옆 견적 버튼 */
 .price-ask{display:inline-block;margin-top:10px;padding:2px 0;font-size:14px;font-weight:600;color:var(--ink,#121418);text-decoration:underline;text-underline-offset:3px}
 .partner-tagline{font-size:clamp(18px,2.2vw,24px);line-height:1.35;margin:8px 0 20px;font-weight:600}
-.partner:lang(ja),.partner:lang(zh-Hant){word-break:normal;overflow-wrap:anywhere}
+.partner:lang(ja),.partner:lang(zh-Hant),.article:lang(ja),.article:lang(zh){word-break:normal;overflow-wrap:anywhere}
 .partner-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 @media (min-width:860px){.partner-top{grid-template-columns:1.2fr 1fr}}
 .partner-hero{margin:0}
