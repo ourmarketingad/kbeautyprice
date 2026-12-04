@@ -1001,7 +1001,7 @@ export const PARTNERS: Partner[] = [
    },
    {
     "label": "Languages",
-    "value": "Korean, English, Chinese and Japanese; other languages with an interpreter"
+    "value": "Korean, English and Chinese; a professional Japanese interpreter is being prepared"
    }
   ],
   "hero": {
