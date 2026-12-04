@@ -20,7 +20,7 @@
 결과: data/provider-addresses.json  (slug → {road, sido, phone, ceo, kind, status, nations, source, checked})
 """
 from __future__ import annotations
-import json, re, sys
+import json, re, sys, unicodedata
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -37,6 +37,12 @@ SIDO_OF_AREA = {
     "Incheon": "인천", "Daejeon": "대전", "Gwangju": "광주", "Ulsan": "울산",
     "Jeju": "제주", "Suwon": "경기", "Seongnam": "경기", "Bundang": "경기",
 }
+
+
+def tel(v):
+    """명부에 undefined-undefined-undefined·전각 숫자·뒷자리를 가린 개인 번호가 섞여 있다. 걸 수 있는 번호만 남긴다."""
+    v = unicodedata.normalize("NFKC", v or "").replace(" ", "")
+    return v if re.fullmatch(r"[0-9-]{9,14}", v) else ""
 
 
 def norm(s: str) -> str:
@@ -100,14 +106,14 @@ def main() -> None:
                 out[c["slug"]] = {
                     "ambiguous": True, "candidates": len(cands),
                     "options": [{"ceo": x["대표자명"], "road": x["주소"], "sido": x["지역"],
-                                 "phone": x["연락처"], "status": x["상태"]}
+                                 "phone": tel(x["연락처"]), "status": x["상태"]}
                                 for x in narrowed if x["상태"] == "유지"][:6],
                     "source": "medicalkorea-유치기관현황", "checked": TODAY}
                 continue
             chosen, how = narrowed[0], "지역·연락처로 좁힘"
             picked += 1
         out[c["slug"]] = {
-            "road": chosen["주소"], "sido": chosen["지역"], "phone": chosen["연락처"],
+            "road": chosen["주소"], "sido": chosen["지역"], "phone": tel(chosen["연락처"]),
             "ceo": chosen["대표자명"], "kind": chosen["기관구분"], "status": chosen["상태"],
             "nations": chosen["유치대상국가"], "matched": how,
             "source": "medicalkorea-유치기관현황", "checked": TODAY,
