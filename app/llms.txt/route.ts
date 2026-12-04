@@ -6,7 +6,7 @@ import { GLOSSARY_CATEGORY, glossary } from "@/data/glossary";
 import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
 import { AREAS, AREA_TREATMENTS, clinicsInArea } from "@/lib/areas";
-import { LOCALES } from "@/data/i18n";
+import { LOCALES, LOCALE_META } from "@/data/i18n";
 import { SITE } from "@/lib/site";
 
 // AI 검색이 읽는 안내 파일. 숫자가 낡지 않게 자료에서 그때그때 만든다.
@@ -57,6 +57,12 @@ ${treatments
   .filter((t) => withPrice.includes(t.slug))
   .map((t) => `- [${t.en}](${SITE}/treatments/${t.slug})`)
   .join("\n")}
+
+## Treatment prices in other languages
+
+Every treatment page also exists at ${SITE}/<lang>/treatments/<treatment>. The numbers are identical across languages; only the wording changes.
+
+${LOCALES.map((l) => `- [${LOCALE_META[l].label}](${SITE}/${l}/treatments)`).join(String.fromCharCode(10))}
 
 ## Magazine (English, Japanese, Traditional and Simplified Chinese)
 
