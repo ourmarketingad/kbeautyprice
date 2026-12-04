@@ -2558,3 +2558,5 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 .partner-meta{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
 .partner-list.compact{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .partner-list.compact img{aspect-ratio:16/9}
+.narrow .partner-list{list-style:none;padding:0;margin:16px 0}
+.narrow .partner-list li + li{margin-top:0}
