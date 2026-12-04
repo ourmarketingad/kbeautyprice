@@ -2,6 +2,8 @@
 // 가이드(data/guides.ts)와 달리 협력 병원 이름이 나온다 — 광고 표기를 달고 순위는 매기지 않는다.
 // 금액은 글에 쓰지 않고 쪽이 data/prices.json 에서 그려 넣는다(병원 이름 옆에 금액을 두지 않는다).
 // 병원 정보(역·시간·원장)도 글에 쓰지 않고 data/partners.ts 에서 그린다. 효과·안전 주장은 쓰지 않는다.
+import { articles1204 } from "./magazine-1204";
+
 export const MAG_LOCALES = ["ja", "zh-Hant", "zh-Hans"] as const;
 export type MagLocale = "en" | (typeof MAG_LOCALES)[number];
 export type MagText = {
@@ -10,6 +12,7 @@ export type MagText = {
   blocks: { h: string; p: string[] }[];
   faq: { q: string; a: string }[];
 };
+export type Source = { label: string; url: string };
 export type Article = {
   slug: string;
   date: string;
@@ -19,6 +22,8 @@ export type Article = {
   partners: string[];
   /** 공식 명부에서 셀 분야(lib/clinics FIELD_LABEL) */
   field?: string;
+  /** 글에 쓴 사실의 원문(법·공공 자료·논문·제조사) */
+  sources?: Source[];
   text: Record<MagLocale, MagText>;
 };
 
@@ -796,6 +801,7 @@ export const articles: Article[] = [
       },
     },
   },
+  ...articles1204,
 ];
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
