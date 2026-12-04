@@ -2880,3 +2880,17 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 :where(h1, h2, h3) {
   text-wrap: balance;
 }
+
+/* 메뉴·바닥글에서 영어 쪽으로 가는 링크 표시 */
+.to-en {
+  font-size: 0.72em;
+  opacity: 0.75;
+}
+.tab-bar a {
+  position: relative;
+}
+.tab-bar .to-en {
+  position: absolute;
+  top: 8px;
+  left: calc(50% + 13px);
+}
