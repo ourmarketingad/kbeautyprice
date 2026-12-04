@@ -5,6 +5,7 @@ import { preload } from "react-dom";
 import { Icon } from "@/components/Icons";
 import { Odometer, WordTitle } from "@/components/Motion";
 import PriceCheck from "@/components/PriceCheck";
+import { FadeIn, StackSteps } from "@/components/HomeStory";
 import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { categories } from "@/data/categories";
 import { guides } from "@/data/guides";
@@ -38,6 +39,12 @@ export default function HomePage() {
     .filter((t) => t.popularityRank && withData.has(t.slug))
     .sort((a, b) => (a.popularityRank ?? 99) - (b.popularityRank ?? 99))
     .slice(0, 4);
+  // 큰 숫자 띠: 리포트 쪽과 같은 계산(손으로 적지 않는다)
+  const ratios = PRICES.map((p) => p.high / p.low).sort((a, b) => a - b);
+  const maxX = ratios[ratios.length - 1];
+  const medX = ratios.length % 2 ? ratios[(ratios.length - 1) / 2] : (ratios[ratios.length / 2 - 1] + ratios[ratios.length / 2]) / 2;
+  const vatUnclear = PRICES.filter((p) => p.vat !== "included" && p.vat !== "excluded").length;
+  const doctors = PARTNERS.flatMap((c) => c.doctors.filter((d) => d.photo).map((d) => ({ d, c })));
   const cats = categories.filter((c) =>
     treatments.some((t) => t.category === c.slug),
   );
@@ -110,19 +117,35 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          {/* 첫 화면 영상과 같은 AI 모델 한 장(2026-12-04 대표 「아래도 다 맞게」). 시술 결과처럼 보이지 않게 맨얼굴 정면, AI 표기 */}
-          <Link href="/how-prices-work" className="promise">
-            <span className="promise-text">
-              <span className="guide-group">How it works</span>
-              <strong>Prices from clinic websites, not ads</strong>
-              <span>No rankings, no paid placement. Every range shows how many clinics and when we checked.</span>
-              <span className="promise-link">How we collect prices</span>
-            </span>
-            <span className="promise-photo">
-              <img src="/img/photo/ai-model-wk.webp" alt="" width={720} height={900} />
-              <span className="ai-note">AI-generated image</span>
-            </span>
-          </Link>
+          <section className="statement bleed" aria-labelledby="statement">
+            <div className="statement-in">
+              <p className="statement-kicker">Seoul clinic prices, {COLLECTED.slice(0, 4)}</p>
+              <h2 id="statement">
+                The same treatment, up to <em>{maxX.toFixed(1)}×</em> apart.
+              </h2>
+              <FadeIn className="statement-facts">
+                <dl>
+                  <div>
+                    <dt>Typical gap, high to low</dt>
+                    <dd>{medX.toFixed(1)}×</dd>
+                  </div>
+                  <div>
+                    <dt>Ranges where VAT differs or is not stated</dt>
+                    <dd>
+                      {vatUnclear} of {PRICES.length}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Prices read on clinic websites</dt>
+                    <dd>{EVIDENCE.prices}</dd>
+                  </div>
+                </dl>
+                <Link className="statement-link" href="/report/seoul-clinic-prices-2026">
+                  Read the 2026 report
+                </Link>
+              </FadeIn>
+            </div>
+          </section>
 
           <section aria-labelledby="ranges">
             <div className="sec-row">
@@ -162,27 +185,90 @@ export default function HomePage() {
             </ul>
           </section>
 
+          <section className="steps" aria-labelledby="steps">
+            <div className="sec-row">
+              <h2 id="steps">How a price gets on this site</h2>
+              <Link href="/how-prices-work">Method</Link>
+            </div>
+            <StackSteps>
+              <div className="step">
+                <div className="step-text">
+                  <span className="step-no">01</span>
+                  <h3>We read the clinic&apos;s own website</h3>
+                  <p>
+                    {EVIDENCE.prices} prices from {EVIDENCE.pages} pages on {EVIDENCE.clinics} Seoul clinic websites.
+                    No ads, no prices sent to us by agencies.
+                  </p>
+                </div>
+                <img src="/img/hero-price.webp" alt="" width={800} height={600} loading="lazy" />
+              </div>
+              <div className="step">
+                <div className="step-text">
+                  <span className="step-no">02</span>
+                  <h3>Three clinics, same item, or no range</h3>
+                  <p>
+                    A range appears only when three or more clinics publish the same product at the same size. That
+                    leaves {PRICES.length} ranges today. One unusual clinic cannot set the number.
+                  </p>
+                </div>
+                <img src="/img/hero-report.webp" alt="" width={800} height={600} loading="lazy" />
+              </div>
+              <div className="step">
+                <div className="step-text">
+                  <span className="step-no">03</span>
+                  <h3>Listed and event prices kept apart</h3>
+                  <p>
+                    Event and first-visit prices follow their own rules, so they never mix with listed prices. Each
+                    range says whether clinics include 10% VAT.
+                  </p>
+                </div>
+                <img src="/img/guide-b.webp" alt="" width={800} height={600} loading="lazy" />
+              </div>
+              <div className="step">
+                <div className="step-text">
+                  <span className="step-no">04</span>
+                  <h3>Dated, and checked again</h3>
+                  <p>
+                    Every range carries the day we checked it, last on {checked}. Clinics are not named next to a
+                    price and nobody pays to be listed.
+                  </p>
+                </div>
+                <img src="/img/guide-c.webp" alt="" width={800} height={600} loading="lazy" />
+              </div>
+            </StackSteps>
+          </section>
+
           <section aria-labelledby="partners">
             <div className="sec-row">
-              <h2 id="partners">Clinics you can ask for a quote</h2>
+              <h2 id="partners">Doctors you can ask for a quote</h2>
               <Link href="/clinics">See all</Link>
             </div>
             <p className="sec-sub">
               {PARTNERS.length} partner clinics of COMEDI · written quote after consultation · advertising information
             </p>
-            <ul className="partner-list">
-              {PARTNERS.filter((p) => p.hero).slice(0, 6).map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/clinics/${p.slug}`}>
-                    <img src={p.hero!.src} alt="" width={640} height={420} loading="lazy" />
-                    <span className="partner-meta">
-                      <strong>{p.name}</strong>
-                      <span className="note">{p.tagline}</span>
+            <ul className="doc-rail">
+              {doctors.map(({ d, c }, i) => (
+                <li key={c.slug + d.name}>
+                  <Link href={`/clinics/${c.slug}`}>
+                    <img src={d.photo!} alt={`${d.name}, ${c.name}`} width={600} height={800} loading={i > 3 ? "lazy" : undefined} />
+                    <span className="doc-meta">
+                      <strong>{d.name}</strong>
+                      <span>{c.name}</span>
+                      {d.board && <span className="doc-board">{d.board}</span>}
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
+            <p className="doc-note">
+              Photos from each clinic. Advertising information, not a ranking.{" "}
+              {PARTNERS.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && " · "}
+                  <Link href={`/clinics/${c.slug}`}>{c.name}</Link>
+                </span>
+              ))}
+            </p>
           </section>
 
           <div className="home-calc">
@@ -239,7 +325,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="cta-dark home-cta">
+          <section className="cta-dark home-cta cta-photo band-photo bleed" style={bandPhoto("seoul-namsan")}>
             <h2>Want a number for your own plan?</h2>
             <p>
               COMEDI, run by the same company, can ask a clinic for a written

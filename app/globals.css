@@ -2564,3 +2564,249 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 .cite-box{white-space:pre-wrap;background:#f2f3f5;border-radius:8px;padding:12px 14px;font-size:14px;user-select:all}
 .table-scroll{overflow-x:auto}
 .table-scroll table{min-width:560px}
+
+/* ── 홈 이야기 구역(2026-12-04, 룬·바이탈식 구성): 큰 숫자 띠 · 4단계 쌓기 · 원장 사진 띠 · 사진 상담 띠 ── */
+.bleed {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.statement {
+  background: #121418;
+  color: #fff;
+  padding: clamp(56px, 9vw, 120px) 0;
+}
+.statement-in {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.statement-kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa6b6;
+}
+.statement h2 {
+  font-size: clamp(34px, 6.4vw, 76px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0;
+  max-width: 13em;
+  text-wrap: balance;
+}
+.statement h2 em {
+  font-style: normal;
+  color: #ff8a9c;
+}
+.statement-facts dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: clamp(32px, 5vw, 56px) 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 24px;
+}
+.statement-facts dt {
+  font-size: 13px;
+  color: #9aa6b6;
+}
+.statement-facts dd {
+  margin: 6px 0 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.statement-link {
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
+}
+@media (max-width: 639px) {
+  .statement-facts dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* KIM-08 쌓기: 카드가 머리글 아래에 붙고 다음 카드가 그 위로 올라온다 */
+.stack {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.stack-card {
+  position: sticky;
+  top: 76px;
+}
+.stack-inner {
+  position: relative;
+  transform-origin: center top;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.stack-shade {
+  position: absolute;
+  inset: 0;
+  background: #121418;
+  opacity: 0;
+  pointer-events: none;
+}
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: min(64vh, 520px);
+}
+.step-text {
+  padding: clamp(24px, 4vw, 56px);
+}
+.step-no {
+  display: block;
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.step h3 {
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 18px 0 12px;
+  text-wrap: balance;
+}
+.step p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 30em;
+}
+.step img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 100%;
+}
+@media (max-width: 760px) {
+  .stack-card {
+    top: 64px;
+  }
+  .step {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .step img {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .step-text {
+    padding: 20px 20px 26px;
+  }
+}
+
+/* 원장 사진 띠 */
+.doc-rail {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0 0 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(180px, 22vw, 240px);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.doc-rail li {
+  scroll-snap-align: start;
+}
+.doc-rail a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.doc-rail img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px;
+  background: var(--card);
+  display: block;
+  transition: transform 0.5s ease;
+}
+.doc-rail a:hover img {
+  transform: scale(1.03);
+}
+.doc-meta {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.doc-meta strong {
+  font-size: 16px;
+}
+.doc-meta span {
+  color: var(--muted);
+}
+.doc-board {
+  font-size: 12px;
+}
+.doc-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* 사진 상담 띠 */
+.cta-photo {
+  border-radius: 0;
+  padding: clamp(64px, 10vw, 128px) 20px;
+}
+.cta-photo > * {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-photo h2 {
+  font-size: clamp(28px, 4.4vw, 52px);
+  letter-spacing: -0.02em;
+}
+.cta-photo p {
+  font-size: 16px;
+  max-width: 36em;
+}
+
+/* HB-19 흐림 등장(아래쪽 요소만) */
+.fx.fx-wait {
+  opacity: 0;
+  filter: blur(8px);
+}
+.fx.fx-wait.fx-in {
+  opacity: 1;
+  filter: none;
+  transition:
+    opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1),
+    filter 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx.fx-wait {
+    opacity: 1;
+    filter: none;
+  }
+  .doc-rail img {
+    transition: none;
+  }
+}
+
+.home-ed {
+  overflow-x: clip;
+}
