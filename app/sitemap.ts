@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...["/about", "/data"].map((u) => ({
+      url: `${SITE}${u}`,
+      lastModified: priced,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...["/magazine", ...MAG_LOCALES.map((l) => `/${l}/magazine`)].map((u) => ({
       url: `${SITE}${u}`,
       lastModified: new Date("2026-12-04"),
