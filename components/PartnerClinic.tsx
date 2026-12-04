@@ -5,6 +5,20 @@ import { treatments } from "@/data/treatments";
 import { comediConsult, type Partner } from "@/data/partners";
 import { SITE } from "@/lib/site";
 
+// 병원 안내 사이트(아워마케팅이 운영). 병원 소개 쪽에서만 한 번 연결하고 전 쪽 하단에는 넣지 않는다.
+// 소개 수수료 관계가 있어 링크에 rel="sponsored" 를 붙인다.
+const GUIDES: Record<string, string> = {
+  lewell: "https://thegangnamskinclinic.com",
+  "maison-piv": "https://cheongdamlift.com",
+  cell365well: "https://seoulstemcellguide.com",
+};
+
+const GUIDE_UI = {
+  en: { path: "/", before: (n: string) => `Treatment, recovery and visit guides for ${n}: `, after: ". OUR Marketing, the company behind KBeautyPrice, runs that site." },
+  ja: { path: "/ja/", before: (n: string) => `${n}の施術・回復・受診の案内：`, after: "（KBeautyPriceと同じOUR Marketingが運営するサイトです）" },
+  "zh-Hant": { path: "/zh-tw/", before: (n: string) => `${n}的療程、恢復與就診說明：`, after: "（由經營KBeautyPrice的OUR Marketing營運）" },
+};
+
 // 화면 글자. 일본어(/ja)·번체(/zh-Hant) 쪽은 LINE 상담, 시술 칩은 같은 언어의 시술 쪽으로.
 const UI = {
   en: {
@@ -44,6 +58,8 @@ const UI = {
 
 export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "en" | "ja" | "zh-Hant" }) {
   const u = UI[lang];
+  const guide = GUIDES[p.slug];
+  const g = GUIDE_UI[lang];
   const loc = lang !== "en";
   const base = loc ? `/${lang}` : "";
   const nameKey = lang === "ja" ? "ja" : "zh-TW";
@@ -163,6 +179,15 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
               </li>
             ))}
           </ul>
+          {guide && (
+            <p className="note">
+              {g.before(p.name)}
+              <a href={`${guide}${g.path}`} rel="sponsored noopener" target="_blank">
+                {guide.replace("https://", "")}
+              </a>
+              {g.after}
+            </p>
+          )}
         </section>
       )}
 
