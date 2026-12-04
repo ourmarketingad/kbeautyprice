@@ -2477,3 +2477,65 @@ body {
     display: none;
   }
 }
+
+/* 첫 화면 아래(2026-12-04 대표 「아래도 다 맞게」): 영상 첫 화면처럼 흰 바탕·먹색 글자·큰 제목, 분홍 칸은 회색으로. 코랄은 버튼·숫자에만 */
+.home-ed {
+  --accent-light: #f2f3f5;
+}
+.home-ed > .wrap {
+  gap: 56px;
+}
+.home-ed .sec-row h2,
+.home-ed .cta-dark h2 {
+  font-size: clamp(26px, 3.6vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.home-ed .sec-sub {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.home-ed .tiles span {
+  color: var(--fg);
+}
+.home-ed .promise strong {
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.home-ed .promise .guide-group,
+.home-ed .guide-group {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.home-ed .cta-dark {
+  background: #121418;
+}
+.promise-photo {
+  position: relative;
+  display: block;
+}
+.promise-photo img {
+  position: absolute;
+  inset: 0;
+}
+.ai-note {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+@media (min-width: 761px) {
+  .home-ed > .wrap {
+    gap: 88px;
+    padding-bottom: 64px;
+  }
+}
+/* 분홍 제품 사진을 영상 톤(무채색)에 맞춤 — 사진 파일은 그대로 두고 첫 화면 아래에서만 */
+.home-ed .rail-card img,
+.home-ed .guide-cards img {
+  filter: saturate(0.3) contrast(1.03);
+}

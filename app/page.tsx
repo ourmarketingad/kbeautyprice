@@ -89,7 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="sheet">
+      <div className="sheet home-ed">
         <div className="wrap">
           <nav className="tiles" aria-label="Treatment categories">
             {/* 휴대폰 4칸 × 2줄이 꽉 차게: 분류 7개 + 전체 */}
@@ -109,7 +109,7 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          {/* 모델 사진(Unsplash 라이선스, 출처표 80_work/.../photos/rights.tsv). 시술 결과처럼 보이지 않는 생활 사진만 쓴다. */}
+          {/* 첫 화면 영상과 같은 AI 모델 한 장(2026-12-04 대표 「아래도 다 맞게」). 시술 결과처럼 보이지 않게 맨얼굴 정면, AI 표기 */}
           <Link href="/how-prices-work" className="promise">
             <span className="promise-text">
               <span className="guide-group">How it works</span>
@@ -117,7 +117,10 @@ export default function HomePage() {
               <span>No rankings, no paid placement. Every range shows how many clinics and when we checked.</span>
               <span className="promise-link">How we collect prices</span>
             </span>
-            <img src="/img/photo/model-skincare.webp" alt="" width={720} height={900} />
+            <span className="promise-photo">
+              <img src="/img/photo/ai-model-wk.webp" alt="" width={720} height={900} />
+              <span className="ai-note">AI-generated image</span>
+            </span>
           </Link>
 
           <section aria-labelledby="ranges">
