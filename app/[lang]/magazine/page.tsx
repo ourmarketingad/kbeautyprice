@@ -22,6 +22,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="narrow article" lang={lang}>
       <h1>{T[lang]}</h1>
+      <p>{D[lang]}</p>
       <ul className="guide-list">
         {articles.map((a) => (
           <li key={a.slug}>
@@ -31,6 +32,7 @@ export default async function Page({ params }: Props) {
                 <strong>{a.text[lang].title}</strong>
               </span>
             </Link>
+            <p className="note">{a.text[lang].answer}</p>
           </li>
         ))}
       </ul>
