@@ -5,6 +5,7 @@ export const metadata = {
   title: "Report a price",
   description:
     "Report what you paid at a Korean clinic, without your name. Reports appear only after five people report the same item.",
+  alternates: { canonical: "/submit" },
 };
 
 type Props = {

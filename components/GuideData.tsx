@@ -81,7 +81,7 @@ function EventVsList() {
       <p>
         {pairs.length} items in our data have both a listed and an event range.
         {notCheaper > 0
-          ? ` In ${notCheaper} of them the cheapest event price is not below the cheapest listed price, so "event" does not always mean the lowest number you can find.`
+          ? ` In ${notCheaper} of them the lowest event price is not below the lowest listed price, so "event" does not always mean the lowest number you can find.`
           : " Event prices sit lower, but the gap differs by item."}
       </p>
       <Table

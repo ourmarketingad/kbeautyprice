@@ -69,11 +69,11 @@ export type Dict = {
 export const DICTS: Record<Locale, Dict> = {
   ja: {
     siteName: "KBeautyPrice",
-    priceInSeoul: (n) => `${n} の韓国での料金`,
+    priceInSeoul: (n) => `${n}の韓国での料金`,
     metaWithRange: (n) =>
-      `${n} の料金レンジ。ソウルのクリニックが自社サイトで公開している価格から、件数と確認日つきでまとめています。`,
+      `${n}の料金レンジ。ソウルのクリニックが自社サイトで公開している価格から、件数と確認日つきでまとめています。`,
     metaNoRange: (n) =>
-      `${n} は、同じ条件で価格を公開しているクリニックがまだ少ないため、レンジを出していません。見積書のもらい方を説明します。`,
+      `${n}は、同じ条件で価格を公開しているクリニックがまだ少ないため、レンジを出していません。見積書のもらい方を説明します。`,
     prices: "料金",
     publishedRanges: "公開価格のレンジ",
     listedPrice: "通常価格",
@@ -92,7 +92,7 @@ export const DICTS: Record<Locale, Dict> = {
     notNamed: (rate, date) =>
       `クリニック名は出さず、順位もつけません。米ドルは 1 ドル ${rate} ウォン（${date} 時点）での概算で、支払いはウォンです。`,
     faqTitle: "よくある質問",
-    faqCost: (n) => `${n} は韓国でいくらぐらいですか。`,
+    faqCost: (n) => `${n}は韓国でいくらぐらいですか。`,
     faqCostA: (c, spec, won, usd, date) =>
       `ソウルのクリニック ${c} 院が ${spec} を自社サイトで ${won}（約 ${usd}）と公開しています。確認日は ${date} です。実際の金額はクリニック・製品・施術計画によって変わります。`,
     faqCostNoneA: (m) =>
@@ -124,11 +124,11 @@ export const DICTS: Record<Locale, Dict> = {
   },
   "zh-Hant": {
     siteName: "KBeautyPrice",
-    priceInSeoul: (n) => `${n} 在韓國的費用`,
+    priceInSeoul: (n) => `${n}在韓國的費用`,
     metaWithRange: (n) =>
-      `${n} 的價格區間，取自首爾診所在自家網站公開的價格，標示診所家數與查核日期。`,
+      `${n}的價格區間，取自首爾診所在自家網站公開的價格，標示診所家數與查核日期。`,
     metaNoRange: (n) =>
-      `${n} 目前公開同一條件價格的診所還不夠多，因此不列出區間。說明如何取得書面報價。`,
+      `${n}目前公開同一條件價格的診所還不夠多，因此不列出區間。說明如何取得書面報價。`,
     prices: "價格",
     publishedRanges: "公開價格區間",
     listedPrice: "原價",
@@ -147,7 +147,7 @@ export const DICTS: Record<Locale, Dict> = {
     notNamed: (rate, date) =>
       `不列出診所名稱，也不排名。美元為 1 美元兌 ${rate} 韓元（${date} 時點）的約略換算，實際以韓元收費。`,
     faqTitle: "常見問題",
-    faqCost: (n) => `${n} 在韓國大約多少錢？`,
+    faqCost: (n) => `${n}在韓國大約多少錢？`,
     faqCostA: (c, spec, won, usd, date) =>
       `首爾 ${c} 家診所在自家網站公開 ${spec} 為 ${won}（約 ${usd}）。查核日期為 ${date}。實際金額視診所、產品與療程安排而定。`,
     faqCostNoneA: (m) =>
@@ -177,11 +177,11 @@ export const DICTS: Record<Locale, Dict> = {
   },
   "zh-Hans": {
     siteName: "KBeautyPrice",
-    priceInSeoul: (n) => `${n} 在韩国的费用`,
+    priceInSeoul: (n) => `${n}在韩国的费用`,
     metaWithRange: (n) =>
-      `${n} 的价格区间，取自首尔诊所在自家官网公开的价格，标明诊所家数与核对日期。`,
+      `${n}的价格区间，取自首尔诊所在自家官网公开的价格，标明诊所家数与核对日期。`,
     metaNoRange: (n) =>
-      `${n} 目前公开同一规格价格的诊所还不够多，因此不列区间。说明如何拿到书面报价。`,
+      `${n}目前公开同一规格价格的诊所还不够多，因此不列区间。说明如何拿到书面报价。`,
     prices: "价格",
     publishedRanges: "公开价格区间",
     listedPrice: "原价",
@@ -200,7 +200,7 @@ export const DICTS: Record<Locale, Dict> = {
     notNamed: (rate, date) =>
       `不写诊所名称，也不做排名。美元按 1 美元兑 ${rate} 韩元（${date}）约合，实际按韩元收费。`,
     faqTitle: "常见问题",
-    faqCost: (n) => `${n} 在韩国大概多少钱？`,
+    faqCost: (n) => `${n}在韩国大概多少钱？`,
     faqCostA: (c, spec, won, usd, date) =>
       `首尔 ${c} 家诊所在自家官网公开 ${spec} 为 ${won}（约 ${usd}）。核对日期为 ${date}。实际金额取决于诊所、产品与疗程安排。`,
     faqCostNoneA: (m) =>
@@ -342,7 +342,7 @@ export const DICTS: Record<Locale, Dict> = {
     metaWithRange: (n) =>
       `${n} 가격 범위. 서울 병원들이 자기 홈페이지에 공개한 가격에서 모았고, 몇 곳인지와 확인일을 함께 적습니다.`,
     metaNoRange: (n) =>
-      `${n} 은 같은 조건으로 가격을 공개한 병원이 아직 적어 범위를 내지 않습니다. 견적서 받는 법을 설명합니다.`,
+      `${n}: 같은 조건으로 가격을 공개한 병원이 아직 적어 범위를 내지 않습니다. 견적서 받는 법을 설명합니다.`,
     prices: "가격",
     publishedRanges: "공개된 가격 범위",
     listedPrice: "정가",

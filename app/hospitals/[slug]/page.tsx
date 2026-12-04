@@ -278,7 +278,7 @@ export default async function ClinicPage({ params }: Props) {
             Other registered {field.toLowerCase()} providers in {c.area}
           </h2>
           <p className="sub">
-            Listed alphabetically, not ranked. Not a recommendation.
+            In register order, not ranked. Not a recommendation.
           </p>
           <ul className="clinic-list">
             {nearby.map((n) => (
@@ -292,7 +292,8 @@ export default async function ClinicPage({ params }: Props) {
           <p className="note">
             <Link href={`/hospitals?area=${encodeURIComponent(c.area)}&field=${c.field}`}>
               See all in {c.area}
-            </Link>
+            </Link>{" "}
+            · <Link href="/hospitals/all">Full list, every area</Link>
           </p>
         </>
       )}

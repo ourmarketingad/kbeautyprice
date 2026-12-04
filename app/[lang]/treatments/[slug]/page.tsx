@@ -8,6 +8,7 @@ import { categories } from "@/data/categories";
 import { treatments } from "@/data/treatments";
 import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { partnersFor } from "@/data/partners";
+import { isPartnerLocale, localizedPartnerSlugs } from "@/lib/partner-i18n";
 import { EXTRA, LAW_ART45 } from "@/data/treatment-extra-i18n";
 
 // 언어별 상담 버튼: 일본어·대만은 LINE, 나머지는 WhatsApp(메시지에 시술 이름을 담는다).
@@ -234,6 +235,8 @@ export default async function LocalisedTreatment({ params }: Props) {
         const a = ASK[lang] ?? ASK.es;
         const href = lang === "ja" ? LINE_JA : lang === "zh-Hant" ? LINE_TW : `${WHATSAPP}?text=${encodeURIComponent(a.msg(name))}`;
         const ps = partnersFor(slug);
+        // 번역이 아직 없는 협력 병원은 영어 쪽으로 보낸다(바이탈 번체 쪽이 없어 6쪽에서 404 로 갔다).
+        const hasLocal = (s: string) => isPartnerLocale(lang) && localizedPartnerSlugs(lang).includes(s);
         return (
           <>
             <div className="cta-band" style={{ marginTop: 24 }}>
@@ -251,7 +254,7 @@ export default async function LocalisedTreatment({ params }: Props) {
                 <ul className="term-list">
                   {ps.map((c) => (
                     <li key={c.slug}>
-                      <Link href={lang === "ja" || lang === "zh-Hant" ? `/${lang}/clinics/${c.slug}` : `/clinics/${c.slug}`} hrefLang={lang === "ja" || lang === "zh-Hant" ? lang : "en"}>
+                      <Link href={hasLocal(c.slug) ? `/${lang}/clinics/${c.slug}` : `/clinics/${c.slug}`} hrefLang={hasLocal(c.slug) ? lang : "en"}>
                         {c.name}
                       </Link>{" "}
                       <span lang="ko">{c.koName}</span> · {c.areaLine}

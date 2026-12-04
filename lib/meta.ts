@@ -15,9 +15,9 @@ export const DESC_MAX = 155;
 
 /**
  * 제목 토막들을 " — " 로 잇는다. 꼬리까지 더해 TITLE_MAX 를 넘으면 뒤 토막을 하나씩 뗀다.
- * 첫 토막(보통 병원·시술 이름)만 남아도 넘칠 때는 그 토막을 단어 경계에서 줄인다.
+ * 첫 토막(보통 병원·시술 이름)만 남아도 넘치면 사이트 이름 꼬리를 빼고(absolute), 그래도 넘칠 때만 단어 경계에서 줄인다.
  */
-export function fitTitle(parts: (string | false | null | undefined)[], max = TITLE_MAX): string {
+export function fitTitle(parts: (string | false | null | undefined)[], max = TITLE_MAX): string | { absolute: string } {
   const kept = parts.filter((p): p is string => Boolean(p && p.trim())).map((p) => p.trim());
   for (let n = kept.length; n > 1; n--) {
     const t = kept.slice(0, n).join(" — ");
@@ -25,7 +25,8 @@ export function fitTitle(parts: (string | false | null | undefined)[], max = TIT
   }
   const first = kept[0] ?? "";
   const room = max - TITLE_SUFFIX.length;
-  return first.length <= room ? first : cutAtWord(first, room);
+  if (first.length <= room) return first;
+  return { absolute: first.length <= max ? first : cutAtWord(first, max) };
 }
 
 /** 설명문을 DESC_MAX 안으로. 문장 끝이 들어가면 거기서, 아니면 단어 경계에서 끊는다. */

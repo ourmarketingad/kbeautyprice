@@ -117,10 +117,20 @@ export function pricedTreatmentsForField(field: string) {
   );
 }
 
+/**
+ * 같은 지역·분야에서 자기 다음 12곳(끝에 닿으면 처음으로 돌아간다).
+ * 앞에서부터 12곳을 고르면 모든 쪽이 같은 12곳만 가리켜서 나머지 971쪽에 들어가는 길이 없었다(2026-12-04 실측).
+ * 이름이 겹치는 묶음은 대표 쪽만 건다.
+ */
 export function sameAreaClinics(c: Provider, limit = 12) {
-  return CLINICS.filter(
-    (x) => x.area === c.area && x.field === c.field && x.slug !== c.slug,
-  ).slice(0, limit);
+  const g = CLINICS.filter(
+    (x) =>
+      x.area === c.area &&
+      x.field === c.field &&
+      (x.slug === c.slug || groupLeadSlug(x) === x.slug),
+  );
+  const i = g.findIndex((x) => x.slug === c.slug);
+  return [...g.slice(i + 1), ...g.slice(0, i)].slice(0, limit);
 }
 
 export function areaCount(area: string) {
