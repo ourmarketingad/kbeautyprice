@@ -4,7 +4,7 @@ import { guides } from "@/data/guides";
 import { glossary } from "@/data/glossary";
 import { LOCALES } from "@/data/i18n";
 import { PARTNER_LOCALES, localizedPartnerSlugs } from "@/lib/partner-i18n";
-import { AREAS, AREA_TREATMENTS } from "@/lib/areas";
+import { AREAS } from "@/lib/areas";
 import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
@@ -133,7 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guidePages: MetadataRoute.Sitemap = guides.map((g) => ({
     url: `${SITE}/guides/${g.slug}`,
-    lastModified: new Date(g.date),
+    lastModified: new Date(g.updated ?? g.date),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
@@ -169,14 +169,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const areaTreatmentPages: MetadataRoute.Sitemap = AREAS.flatMap((a) =>
-    AREA_TREATMENTS.map((t) => ({
-      url: `${SITE}/in/${a.slug}/${t.slug}`,
-      lastModified: priced,
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
-    })),
-  );
+  // 지역×시술 쪽은 2026-12-04부터 noindex(본문 겹침) — 사이트맵에서 뺀다.
 
   // 언어판 지역 쪽. 영어 쪽과 같은 짜임이고 문구만 그 언어다.
   const localeAreaPages: MetadataRoute.Sitemap = LOCALES.flatMap((l) => [
@@ -186,14 +179,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...AREAS.flatMap((a) =>
-      AREA_TREATMENTS.map((t) => ({
-        url: `${SITE}/${l}/in/${a.slug}/${t.slug}`,
-        lastModified: priced,
-        changeFrequency: "weekly" as const,
-        priority: 0.5,
-      })),
-    ),
   ]);
 
   // 병원 쪽 내용(명부 전화·주소·유치 국가)은 연락처 확인일에 바뀌었다. 두 확인일 중 늦은 날.
@@ -212,7 +197,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...termPages,
     ...localePages,
     ...areaPages,
-    ...areaTreatmentPages,
     ...localeAreaPages,
     ...clinicPages,
   ];

@@ -170,7 +170,7 @@ export default async function TermPage({ params }: Props) {
           <ul className="term-list">
             {sameCat.map((r) => (
               <li key={r.slug}>
-                <Link href={`/glossary/${r.slug}`}>{r.en}</Link>
+                <Link href={`/glossary/${r.slug}`}>{r.en}</Link> — {r.short}
               </li>
             ))}
           </ul>
