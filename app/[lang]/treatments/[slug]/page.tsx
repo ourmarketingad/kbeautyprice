@@ -8,6 +8,7 @@ import { categories } from "@/data/categories";
 import { treatments } from "@/data/treatments";
 import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { partnersFor } from "@/data/partners";
+import { EXTRA, LAW_ART45 } from "@/data/treatment-extra-i18n";
 
 // 언어별 상담 버튼: 일본어·대만은 LINE, 나머지는 WhatsApp(메시지에 시술 이름을 담는다).
 const ASK: Record<string, { title: string; body: string; btn: string; clinics: string; msg: (n: string) => string }> = {
@@ -110,6 +111,7 @@ function faqFor(lang: Locale, name: string, rows: PriceRow[]) {
       a: d.faqEventA(event.clinics, range(event.low, event.high, won)),
     });
   }
+  out.push({ q: EXTRA[lang].art45Q, a: EXTRA[lang].art45A });
   out.push({ q: d.faqWhyDiffer, a: d.faqWhyDifferA });
   return out;
 }
@@ -261,6 +263,25 @@ export default async function LocalisedTreatment({ params }: Props) {
         );
       })()}
 
+      <h2>{EXTRA[lang].changeTitle}</h2>
+      <ul className="check-list">
+        {EXTRA[lang].changeItems.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <h2>{EXTRA[lang].quoteTitle}</h2>
+      <ul className="check-list">
+        {EXTRA[lang].quoteItems.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <p className="note" style={{ marginTop: 12 }}>
+        {EXTRA[lang].doctorNote} (
+        <a href={LAW_ART45} rel="noopener" hrefLang="ko">
+          {EXTRA[lang].lawLink}
+        </a>
+        )
+      </p>
       <h2>{d.faqTitle}</h2>
       <dl className="term-list">
         {faq.map((f) => (
