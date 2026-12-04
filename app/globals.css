@@ -2769,12 +2769,7 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 /* 사진 상담 띠 */
 .cta-photo {
   border-radius: 0;
-  padding: clamp(64px, 10vw, 128px) 20px;
-}
-.cta-photo > * {
-  max-width: 1040px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: clamp(64px, 10vw, 128px) max(20px, calc(50% - 520px));
 }
 .cta-photo h2 {
   font-size: clamp(28px, 4.4vw, 52px);
