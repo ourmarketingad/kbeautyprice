@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./globals.css";
+import HtmlLang from "@/components/HtmlLang";
+import SiteFooter, { SkipLink } from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TabBar from "@/components/TabBar";
 import SiteAnalytics from "@/components/SiteAnalytics";
@@ -72,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <HtmlLang>
       <head>
         <link
           rel="stylesheet"
@@ -81,42 +82,13 @@ export default function RootLayout({
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
+        <SkipLink />
         <SiteHeader />
         <main id="main">{children}</main>
-        <footer className="site-foot">
-          <div className="wrap">
-            <div className="foot-links">
-              <Link href="/about">About</Link>
-              <Link href="/how-prices-work">How prices work</Link>
-              <Link href="/data">Open data</Link>
-              <Link href="/submit">Report a price</Link>
-              <Link href="/for-clinics">For clinics</Link>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/terms">Terms</Link>
-            </div>
-            <p>
-              Reference information, not a quote or medical advice. KBeautyPrice
-              does not diagnose or recommend treatment. Images are stock photos
-              or illustrations. They do not show patients, treatment results or
-              a specific clinic, unless marked as provided by the clinic.
-            </p>
-            <p>
-              Operated by OUR Marketing (아워마케팅) · CEO Seungyeon Park ·
-              Business registration 472-21-02120 · Foreign patient attraction
-              registration A-2026-01-02-07119
-            </p>
-            <p>
-              12F Daeryung Seocho Tower, 327 Gangnam-daero, Seocho-gu, Seoul ·
-              ourmarketingad@gmail.com
-            </p>
-          </div>
-        </footer>
+        <SiteFooter />
         <TabBar />
         <SiteAnalytics />
       </body>
-    </html>
+    </HtmlLang>
   );
 }
