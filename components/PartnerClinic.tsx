@@ -174,7 +174,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
               <li key={d.name}>
                 {d.photo && <img src={d.photo} alt={u.dr(d.name)} width={240} height={300} loading="lazy" />}
                 <strong>{u.dr(d.name)}</strong>
-                {d.koName && <span lang="ko"> {d.koName}</span>}
+                {d.koName && lang !== "zh-Hant" && <span lang="ko"> {d.koName}</span>}
                 <p className="note">{d.board ?? d.boardNote ?? u.noBoard}</p>
               </li>
             ))}
