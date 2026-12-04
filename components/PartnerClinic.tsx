@@ -116,7 +116,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
               <a className="btn" href={wa}>
                 {u.askBtn}
               </a>
-              <a className="btn-line" href={loc ? comediConsult(p.slug).replace("lang=en", lang === "ja" ? "lang=ja" : "lang=zh-tw") : comediConsult(p.slug)}>
+              <a className="btn-line" href={loc ? comediConsult(p.slug, undefined, lang).replace("lang=en", lang === "ja" ? "lang=ja" : "lang=zh-tw") : comediConsult(p.slug)}>
                 {u.form}
               </a>
             </span>

@@ -1084,7 +1084,8 @@ export const PARTNERS: Partner[] = [
 export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === slug);
 export const partnersFor = (treatment: string) => PARTNERS.filter((p) => p.treatmentSlugs.includes(treatment));
 // 메종피브·바이탈은 코메디 병원 목록에 아직 없어(listed:false) 병원 외국인 사이트의 접수 쪽으로 보낸다.
-export const comediConsult = (slug: string, treatment?: string) =>
+export const comediConsult = (slug: string, treatment?: string, lang: "en" | "ja" | "zh-Hant" = "en") =>
   slug === "maison-piv" ? "https://cheongdamlift.com/book/?utm_source=kbeautyprice" :
-  slug === "vital" ? "https://vitalplasticsurgery.com/en/consultation/booking?utm_source=kbeautyprice" :
+  // 바이탈은 7개 언어 사이트라 보는 언어의 예약 화면으로 보낸다.
+  slug === "vital" ? `https://vitalplasticsurgery.com/${lang === "ja" ? "ja" : lang === "zh-Hant" ? "zh-TW" : "en"}/consultation/booking?utm_source=kbeautyprice` :
   `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;
