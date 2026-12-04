@@ -29,6 +29,7 @@ export default function MagazinePage() {
                 <strong>{a.text.en.title}</strong>
               </span>
             </Link>
+            <p className="note">{a.text.en.answer}</p>
             <p className="note">
               {MAG_LOCALES.map((l, i) => (
                 <span key={l}>
