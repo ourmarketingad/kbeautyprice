@@ -1,11 +1,11 @@
 // 코메디 협력 병원 쪽(/clinics/[slug]). 자료는 data/partners.ts. 금액은 싣지 않는다(2026-11-11 대표 결정).
 import Link from "next/link";
-import QuoteBar, { LINE_JA, WHATSAPP } from "@/components/QuoteBar";
+import QuoteBar, { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { treatments } from "@/data/treatments";
 import { comediConsult, type Partner } from "@/data/partners";
 import { SITE } from "@/lib/site";
 
-// 화면 글자. 일본어 쪽(/ja/clinics/<slug>)은 LINE 상담, 시술 칩은 /ja/treatments 로.
+// 화면 글자. 일본어(/ja)·번체(/zh-Hant) 쪽은 LINE 상담, 시술 칩은 같은 언어의 시술 쪽으로.
 const UI = {
   en: {
     list: "Clinics", crumb: "Partner clinic of COMEDI · Advertising information",
@@ -16,6 +16,7 @@ const UI = {
     what: "What the clinic does", doctors: "Doctors", dr: (n: string) => `Dr ${n}`, noBoard: "Board not stated", photos: "Clinic photos",
     steps: "How a visit works", visit: "Location and hours", address: "Address", station: "Nearest station", hours: "Hours", faq: "Questions",
     tail: "COMEDI, run by the same company as KBeautyPrice, arranges consultations; clinics may pay COMEDI a referral fee, explained in writing before you book. Whether a treatment suits you is for a doctor to decide at consultation.",
+    src1: "Information from the clinic\u2019s own materials", src2: " and website (", src3: ")", src4: (d: string) => `, checked ${d}.`,
   },
   ja: {
     list: "提携クリニック", crumb: "COMEDI の提携クリニック · 広告",
@@ -26,17 +27,30 @@ const UI = {
     what: "診療内容", doctors: "医師", dr: (n: string) => `${n} 医師`, noBoard: "専門医資格の記載なし", photos: "院内の写真",
     steps: "受診の流れ", visit: "所在地・診療時間", address: "住所", station: "最寄り駅", hours: "診療時間", faq: "よくある質問",
     tail: "相談の手配は KBeautyPrice と同じ会社が運営する COMEDI が行います。クリニックから COMEDI に紹介料が支払われることがあり、予約前に書面でお知らせします。施術が合うかどうかは、カウンセリングで医師が判断します。",
+    src1: "クリニック提供の資料", src2: "と公式サイト（", src3: "）", src4: (d: string) => `をもとに作成。確認日 ${d}。`,
+  },
+  "zh-Hant": {
+    list: "合作診所", crumb: "COMEDI 合作診所 · 廣告",
+    askTitle: "價格：諮詢後提供書面報價",
+    askBody: "本站不刊登這家診所的價格。傳送你想做的療程後，診所會回覆寫明產品、劑量、次數，以及是否含10%加值稅的逐項書面報價。",
+    askBtn: "LINE 諮詢（繁體中文）", form: "諮詢表單",
+    txTitle: "診所列出的療程", txNote: "每個連結都會開啟該療程的首爾價格頁（多家診所的價格範圍，不是這家診所的價格）。",
+    what: "診療內容", doctors: "醫師", dr: (n: string) => `${n} 醫師`, noBoard: "未載明專科", photos: "院內照片",
+    steps: "就診流程", visit: "地點與時間", address: "地址", station: "最近車站", hours: "看診時間", faq: "常見問題",
+    tail: "諮詢由與 KBeautyPrice 同公司經營的 COMEDI 安排；診所可能支付 COMEDI 介紹費，預約前會以書面說明。療程是否適合你，由醫師在諮詢時判斷。",
+    src1: "資料來自診所提供的資料", src2: "與官網（", src3: "）", src4: (d: string) => `，確認日期 ${d}。`,
   },
 } as const;
 
-export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "en" | "ja" }) {
+export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "en" | "ja" | "zh-Hant" }) {
   const u = UI[lang];
-  const ja = lang === "ja";
-  const base = ja ? "/ja" : "";
+  const loc = lang !== "en";
+  const base = loc ? `/${lang}` : "";
+  const nameKey = lang === "ja" ? "ja" : "zh-TW";
   const tx = p.treatmentSlugs
     .map((s) => treatments.find((t) => t.slug === s))
     .filter((t): t is (typeof treatments)[number] => Boolean(t));
-  const wa = ja ? LINE_JA : `${WHATSAPP}?text=${encodeURIComponent(`Hello, I would like a written quote from ${p.name}.`)}`;
+  const wa = lang === "ja" ? LINE_JA : lang === "zh-Hant" ? LINE_TW : `${WHATSAPP}?text=${encodeURIComponent(`Hello, I would like a written quote from ${p.name}.`)}`;
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,7 +59,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
         name: p.name,
         alternateName: p.koName,
         url: `${SITE}${base}/clinics/${p.slug}`,
-        ...(ja ? { inLanguage: "ja" } : {}),
+        ...(loc ? { inLanguage: lang } : {}),
         ...(p.hero ? { image: `${SITE}${p.hero.src}` } : {}),
         address: { "@type": "PostalAddress", streetAddress: p.address, addressCountry: "KR" },
         description: p.lead,
@@ -73,7 +87,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
     ],
   };
   return (
-    <div className={ja ? "wrap detail partner" : "wrap detail has-quote-bar partner"} lang={lang}>
+    <div className={loc ? "wrap detail partner" : "wrap detail has-quote-bar partner"} lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="note">
         <Link href={`${base}/clinics`}>{u.list}</Link> · {u.crumb}
@@ -102,7 +116,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
               <a className="btn" href={wa}>
                 {u.askBtn}
               </a>
-              <a className="btn-line" href={ja ? comediConsult(p.slug).replace("lang=en", "lang=ja") : comediConsult(p.slug)}>
+              <a className="btn-line" href={loc ? comediConsult(p.slug).replace("lang=en", lang === "ja" ? "lang=ja" : "lang=zh-tw") : comediConsult(p.slug)}>
                 {u.form}
               </a>
             </span>
@@ -130,7 +144,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
           <div className="chips">
             {tx.map((t) => (
               <Link key={t.slug} href={`${base}/treatments/${t.slug}`}>
-                {ja ? t.ja || t.en : t.en}
+                {loc ? t[nameKey] || t.en : t.en}
               </Link>
             ))}
           </div>
@@ -230,11 +244,11 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
       )}
 
       <p className="note">
-        {ja ? "クリニック提供の資料" : "Information from the clinic\u2019s own materials"}
-        {p.photoSource ? <>{ja ? "と公式サイト（" : " and website ("}<a href={p.photoSource} rel="noopener">{p.photoSource.replace(/^https?:\/\//, "")}</a>{ja ? "）" : ")"}</> : null}
-        {ja ? `をもとに作成。確認日 ${p.checked}。` : `, checked ${p.checked}.`} {u.tail}
+        {u.src1}
+        {p.photoSource ? <>{u.src2}<a href={p.photoSource} rel="noopener">{p.photoSource.replace(/^https?:\/\//, "")}</a>{u.src3}</> : null}
+        {u.src4(p.checked)} {u.tail}
       </p>
-      {!ja && <QuoteBar treatment={`a consultation at ${p.name}`} />}
+      {!loc && <QuoteBar treatment={`a consultation at ${p.name}`} />}
     </div>
   );
 }
