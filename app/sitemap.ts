@@ -8,6 +8,7 @@ import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
 import { PARTNERS } from "@/data/partners";
+import { MAG_LOCALES, articles } from "@/data/magazine";
 
 // 쪽 목록. 로그인·관리·제보 확인 쪽은 넣지 않는다(robots.ts 와 같은 기준).
 
@@ -26,6 +27,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...["/magazine", ...MAG_LOCALES.map((l) => `/${l}/magazine`)].map((u) => ({
+      url: `${SITE}${u}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...articles.flatMap((a) =>
+      ["en", ...MAG_LOCALES].map((l) => ({
+        url: `${SITE}${l === "en" ? "" : `/${l}`}/magazine/${a.slug}`,
+        lastModified: new Date(a.date),
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
+    ),
     {
       url: `${SITE}/clinics`,
       lastModified: new Date("2026-12-04"),

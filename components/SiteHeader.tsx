@@ -25,6 +25,9 @@ export default function SiteHeader() {
           <Link className="desk" href="/glossary">
             Glossary
           </Link>
+          <Link className="desk" href="/magazine">
+            Magazine
+          </Link>
           <Link className="desk" href="/clinics">
             Partner clinics
           </Link>

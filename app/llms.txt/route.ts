@@ -1,5 +1,6 @@
 import { treatments } from "@/data/treatments";
 import { PARTNERS } from "@/data/partners";
+import { articles } from "@/data/magazine";
 import { guides } from "@/data/guides";
 import { GLOSSARY_CATEGORY, glossary } from "@/data/glossary";
 import providers from "@/data/registered-providers.json";
@@ -53,6 +54,10 @@ ${treatments
   .filter((t) => withPrice.includes(t.slug))
   .map((t) => `- [${t.en}](${SITE}/treatments/${t.slug})`)
   .join("\n")}
+
+## Magazine (English, Japanese, Traditional and Simplified Chinese)
+
+${articles.map((a) => `- [${a.text.en.title}](${SITE}/magazine/${a.slug}): ${a.text.en.answer}`).join(String.fromCharCode(10))}
 
 ## Partner clinics (quote after consultation)
 
