@@ -160,7 +160,7 @@ export default async function ClinicPage({ params }: Props) {
             <tr>
               <th scope="row">Phone</th>
               <td>
-                <a href={`tel:${con.phone.replace(/[^0-9+]/g, "")}`}>{con.phone}</a>{" "}
+                <a href={`tel:${con.phone.replace(/\D/g, "").replace(/^0/, "+82")}`}>{con.phone}</a>{" "}
                 · from the registry, checked {con.checked}
               </td>
             </tr>
