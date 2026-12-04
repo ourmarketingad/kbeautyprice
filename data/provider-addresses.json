@@ -8640,9 +8640,14 @@
    "checked": "2026-11-25"
   },
   "registered-phma120023220033041100419": {
-   "ambiguous": true,
-   "candidates": 2,
-   "options": [],
+   "road": "서울특별시 강남구 학동로 435 (청담동)  언고신관 지하1층,2층,4층",
+   "sido": "서울",
+   "phone": "02-542-5222",
+   "ceo": "박홍준",
+   "kind": "의원",
+   "status": "유지",
+   "nations": "미국/일본/중국/러시아/몽골",
+   "matched": "수집 ID·도로명 주소 일치(코메디 명부 대조 행, 같은 이름 2곳 중 청담)",
    "source": "medicalkorea-유치기관현황",
    "checked": "2026-11-25"
   },
@@ -17212,6 +17217,18 @@
    "status": "유지",
    "nations": "미국/일본/중국/중동/베트남",
    "matched": "지역·연락처로 좁힘",
+   "source": "medicalkorea-유치기관현황",
+   "checked": "2026-11-25"
+  },
+  "registered-phma120123220033041100243": {
+   "road": "서울특별시 강남구 학동로 521 (청담동) 연앤네이쳐 산부인과 2,3,4층",
+   "sido": "서울",
+   "phone": "02-518-1300",
+   "ceo": "박지원",
+   "kind": "의원",
+   "status": "유지",
+   "nations": "미국/일본/중국/러시아/중동/몽골/베트남/기타",
+   "matched": "수집 ID 일치(코메디 명부 대조 행)",
    "source": "medicalkorea-유치기관현황",
    "checked": "2026-11-25"
   }
