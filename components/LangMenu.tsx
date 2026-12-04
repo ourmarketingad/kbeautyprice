@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { hrefIn, htmlLangOf, LANG_CHOICES, langOfPath, NAV } from "@/lib/nav-i18n";
+import { LANG_CHOICES } from "@/lib/nav-i18n";
 
 export default function LangMenu() {
   const path = usePathname() || "/";
-  const now = langOfPath(path);
+  const now = LANG_CHOICES.find((c) => c.l === path.split("/")[1]) ?? LANG_CHOICES[0];
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -33,13 +33,13 @@ export default function LangMenu() {
 
   return (
     <details className="lang-menu" ref={ref}>
-      <summary aria-label={`${NAV[now].language}: ${LANG_CHOICES.find((c) => c.l === now)!.label}`}>
-        {LANG_CHOICES.find((c) => c.l === now)!.label}
+      <summary aria-label={`${now.word}: ${now.label}`}>
+        {now.label}
       </summary>
       <ul>
-        {LANG_CHOICES.map(({ l, label }) => (
+        {LANG_CHOICES.map(({ l, label, href }) => (
           <li key={l}>
-            <Link href={hrefIn(l, "treatments")} lang={htmlLangOf(l)} hrefLang={htmlLangOf(l)} aria-current={l === now ? "true" : undefined}>
+            <Link href={href} lang={l} hrefLang={l} aria-current={l === now.l ? "true" : undefined}>
               {label}
             </Link>
           </li>
