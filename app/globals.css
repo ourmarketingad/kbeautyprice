@@ -2404,11 +2404,26 @@ body {
   line-height: 1.65;
 }
 
-/* 첫 화면 배경 영상: 영상 위에 기존 코랄 막을 다시 깔아 흰 글자 대비를 그대로 지킨다 */
+/* 첫 화면 배경 영상(2026-12-04 대표 「영상이 보이게 바꿔」): 코랄 막 대신 옅은 먹색 막, 화면 크게.
+   영상이 밝은 베이지라 글자 쪽(PC 왼쪽)만 진하게 깔아 흰 글자 대비를 지킨다. */
+.site-head.on-ink {
+  background: #121418;
+}
 .band-home {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  min-height: min(72svh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 80px;
+}
+.band-home.band-photo {
+  background:
+    linear-gradient(rgba(12, 14, 18, 0.6), rgba(12, 14, 18, 0.6)),
+    var(--band-img-m) center / cover no-repeat,
+    #121418;
 }
 .band-video {
   position: absolute;
@@ -2423,7 +2438,31 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(150, 26, 48, 0.8) 0%, rgba(184, 44, 70, 0.7) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 18, 0.62) 0%, rgba(12, 14, 18, 0.52) 60%, rgba(12, 14, 18, 0.7) 100%);
+}
+.band-home .word-title {
+  font-size: clamp(34px, 8.6vw, 72px);
+  line-height: 1.08;
+  max-width: 12em;
+}
+.band-home h1,
+.band-home .band-proof,
+.band-home .band-pop a {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 761px) {
+  .band-home {
+    min-height: min(78svh, 820px);
+  }
+  .band-home.band-photo {
+    background:
+      linear-gradient(90deg, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0.2) 75%),
+      var(--band-img) center / cover no-repeat,
+      #121418;
+  }
+  .band-home::before {
+    background: linear-gradient(90deg, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0.55) 45%, rgba(12, 14, 18, 0.12) 80%);
+  }
 }
 .band-video-note {
   position: absolute;
