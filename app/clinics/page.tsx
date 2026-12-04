@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Partner clinics in Seoul and Busan",
   description:
     "Clinics you can ask for a written quote through COMEDI: skin, eye, Korean medicine, women's health, orthopaedics and hair transplant. Doctors, hours, location.",
-  alternates: { canonical: "/clinics" },
+  alternates: { canonical: "/clinics", languages: { en: "/clinics", ja: "/ja/clinics", "x-default": "/clinics" } },
 };
 
 const AREA: Record<string, string> = {

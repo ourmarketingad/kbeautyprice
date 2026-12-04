@@ -6,6 +6,7 @@ import { VAT_LABEL, won } from "@/lib/prices";
 import { fitDesc, fitTitle } from "@/lib/meta";
 import PartnerClinic from "@/components/PartnerClinic";
 import { partnerBySlug } from "@/data/partners";
+import { localizedPartnerSlugs } from "@/lib/partner-i18n";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
@@ -17,7 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: fitTitle([partner.name, partner.area === "busan" ? "Busan" : "Seoul", "written quote"]),
       description: fitDesc(`${partner.tagline} ${partner.areaLine}. Ask for a written quote after consultation.`),
-      alternates: { canonical: `/clinics/${slug}` },
+      alternates: {
+        canonical: `/clinics/${slug}`,
+        ...(localizedPartnerSlugs("ja").includes(slug) ? { languages: { en: `/clinics/${slug}`, ja: `/ja/clinics/${slug}`, "x-default": `/clinics/${slug}` } } : {}),
+      },
     };
   const data = await publishedClinic(slug);
   if (!data) return {};
