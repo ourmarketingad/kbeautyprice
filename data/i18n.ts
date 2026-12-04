@@ -238,7 +238,7 @@ export const DICTS: Record<Locale, Dict> = {
     siteName: "KBeautyPrice",
     priceInSeoul: (n) => `Precio de ${n} en Corea`,
     metaWithRange: (n) =>
-      `Rangos de precio de ${n} tomados de los precios que las clínicas de Seúl publican en su propia web, con el número de clínicas y la fecha de revisión.`,
+      `Precio de ${n} en Seúl: rangos que las clínicas publican en su web, número de clínicas y fecha de revisión.`,
     metaNoRange: (n) =>
       `${n}: todavía no hay suficientes clínicas que publiquen el mismo concepto, así que no mostramos rango. Cómo pedir un presupuesto por escrito.`,
     prices: "Precios",

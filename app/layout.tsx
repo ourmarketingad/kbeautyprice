@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import FootNote from "@/components/FootNote";
+import LangHtml from "@/components/LangHtml";
 import SiteHeader from "@/components/SiteHeader";
 import TabBar from "@/components/TabBar";
 import SiteAnalytics from "@/components/SiteAnalytics";
@@ -72,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <LangHtml>
       <head>
         <link
           rel="stylesheet"
@@ -86,7 +88,7 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         <main id="main">{children}</main>
-        <footer className="site-foot">
+        <footer className="site-foot" lang="en">
           <div className="wrap">
             <div className="foot-links">
               <Link href="/about">About</Link>
@@ -97,6 +99,7 @@ export default function RootLayout({
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
             </div>
+            <FootNote />
             <p>
               Reference information, not a quote or medical advice. KBeautyPrice
               does not diagnose or recommend treatment. Images are stock photos
@@ -117,6 +120,6 @@ export default function RootLayout({
         <TabBar />
         <SiteAnalytics />
       </body>
-    </html>
+    </LangHtml>
   );
 }

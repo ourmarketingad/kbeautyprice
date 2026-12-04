@@ -327,7 +327,7 @@ export const AREA_DICTS: Record<Locale, AreaDict> = {
     registryCrumb: "Clínicas registradas",
     areaTitle: (a) => `Clínicas y precios en ${a}`,
     areaMeta: (a, n, checked) =>
-      `${n} clínicas de ${a} figuran en el registro oficial de centros autorizados a atender pacientes extranjeros (revisado el ${checked}). Los rangos de precio de esta web son de todo el país, no por zona.`,
+      `${n} clínicas de ${a} figuran en el registro oficial para pacientes extranjeros (${checked}). Los precios de esta web son de todo el país.`,
     areaLead: (a, district, n, checked) =>
       `${district}. ${n} clínicas de ${a} figuran en el registro oficial (Medical Korea) de centros autorizados a atender pacientes extranjeros. Revisado el ${checked}.`,
     canTellTitle: "Lo que esta página sí dice y lo que no",

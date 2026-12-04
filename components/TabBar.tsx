@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/Icons";
+import { hrefIn, langOfPath, NAV } from "@/lib/nav-i18n";
 
 const TABS = [
   ["/", "Home", "home"],
@@ -14,9 +15,20 @@ const TABS = [
 export default function TabBar() {
   const path = usePathname();
   if (/^\/(treatments|guides)\/./.test(path)) return null;
+  const l = langOfPath(path);
+  const t = NAV[l];
+  const tabs: readonly (readonly [string, string, string])[] =
+    l === "en"
+      ? TABS
+      : [
+          ["/", t.home, "home"],
+          [hrefIn(l, "treatments"), t.prices, "price"],
+          [hrefIn(l, "magazine"), t.magazine, "guide"],
+          [hrefIn(l, "clinics"), t.partners, "clinic"],
+        ];
   return (
     <nav className="tab-bar" aria-label="Main tabs">
-      {TABS.map(([href, label, icon]) => {
+      {tabs.map(([href, label, icon]) => {
         const on = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={on ? "page" : undefined}>
