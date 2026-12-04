@@ -3,6 +3,7 @@ import { fitDesc, fitTitle } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuoteBar from "@/components/QuoteBar";
+import GuideData from "@/components/GuideData";
 import { guideImage } from "@/lib/images";
 import { getGuide, guides } from "@/data/guides";
 import { KIND_LABEL, pricesFor, range, usd, won } from "@/lib/prices";
@@ -30,7 +31,7 @@ export default async function GuidePage({ params }: Props) {
       "@type": "Article",
       headline: g.title,
       datePublished: g.date,
-      dateModified: g.date,
+      dateModified: g.updated ?? g.date,
       author: { "@type": "Organization", name: "KBeautyPrice" },
       publisher: { "@type": "Organization", name: "OUR Marketing" },
     },
@@ -52,7 +53,7 @@ export default async function GuidePage({ params }: Props) {
       />
       <img className="detail-hero" src={guideImage(g.slug)} alt="" width={640} height={480} />
       <p className="note">
-        <Link href="/guides">Guides</Link> · {g.group} · {g.date}
+        <Link href="/guides">Guides</Link> · {g.group} · {g.date}{g.updated ? ` · updated ${g.updated}` : ""}
       </p>
       <h1>{g.title}</h1>
       <p className="article-answer">{g.answer}</p>
@@ -92,6 +93,7 @@ export default async function GuidePage({ params }: Props) {
           )}
         </section>
       ))}
+      <GuideData slug={g.slug} priceSlug={g.priceSlug} />
       <section>
         <h2>Common questions</h2>
         {g.faq.map((f) => (

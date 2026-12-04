@@ -23,6 +23,12 @@ export default function Guides() {
     </section>
     <div className="sheet">
     <div className="wrap">
+      <p>
+        Each guide answers one question about paying for a treatment in Korea and links to the price ranges Seoul
+        clinics show on their own websites. For the numbers behind them, see the{" "}
+        <Link href="/report/seoul-clinic-prices-2026">Seoul clinic prices 2026 report</Link> or the{" "}
+        <Link href="/data">open data</Link>.
+      </p>
       <ul className="guide-cards">
         {guides.map((g) => (
           <li key={g.slug}>
@@ -30,6 +36,7 @@ export default function Guides() {
               <span>
                 <span className="guide-group">{g.group}</span>
                 <strong>{g.title}</strong>
+                <small>{g.answer}</small>
               </span>
               <img src={guideImage(g.slug)} alt="" width={640} height={480} loading="lazy" />
             </Link>
