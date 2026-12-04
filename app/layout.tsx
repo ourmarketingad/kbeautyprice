@@ -42,7 +42,7 @@ const ORG_LD = {
       name: "KBeautyPrice",
       url: SITE,
       publisher: { "@id": `${SITE}/#org` },
-      inLanguage: ["en", "ja", "zh-Hant", "zh-Hans", "es", "ko"],
+      inLanguage: ["en", "ja", "zh-Hant", "zh-Hans", "es", "id", "ko"],
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE}/treatments?q={q}`,
