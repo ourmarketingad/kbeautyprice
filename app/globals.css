@@ -7,7 +7,7 @@
   --muted: #5f6b7a;
   --accent: #c8364f;
   --accent-strong: #a82a41;
-  --accent-light: #fdecef;
+  --accent-light: #f2f3f5; /* 2026-12-04 분홍 → 회색(첫 화면 영상 톤에 맞춤) */
   --border: #e3e8ee;
   --card: #f4f6f9;
   --warn: #8a5a00;
@@ -788,13 +788,13 @@ body {
   border-bottom-color: var(--border);
 }
 .site-head.on-brand {
-  background: var(--accent);
+  background: #121418;
   border-bottom: 0;
 }
 .site-head.on-brand .site-nav a {
   color: #fff;
 }
-/* 로그인 버튼은 글자 안 스타일이라 코랄 머리 띠 위에서만 흰 버튼으로 뒤집는다 */
+/* 로그인 버튼은 글자 안 스타일이라 먹색 머리 띠 위에서만 흰 버튼으로 뒤집는다 */
 .site-head.on-brand .site-nav a[href="/auth"],
 .site-head.on-brand .site-nav a[href="/my-submissions"] {
   background: #fff !important;
@@ -1113,7 +1113,7 @@ body {
   color: var(--accent);
 }
 .cta-dark {
-  background: #191f28;
+  background: #121418;
   color: #fff;
   border-radius: 18px;
   padding: 22px 18px;
@@ -1765,7 +1765,7 @@ body {
 
 /* ===== 시안 B (2026-11-06 대표 선택): 코랄 머리 띠 + 위로 겹치는 흰 판 ===== */
 .band {
-  background: linear-gradient(180deg, var(--accent) 0%, #dc5269 100%);
+  background: #121418; /* 2026-12-04 코랄 → 먹색 */
   color: #fff;
   padding: 18px 0 56px;
 }
@@ -1928,7 +1928,8 @@ body {
   gap: 12px;
 }
 .sec-row h2 {
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: clamp(26px, 3.6vw, 44px);
+  line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -2139,16 +2140,16 @@ body {
 /* 실사 사진 (2026-11-06): 머리 띠 뒤 서울 거리 · 첫 화면 모델 카드 · 병원 제공 사진 */
 .band-photo {
   background:
-    linear-gradient(180deg, rgba(150, 26, 48, 0.8) 0%, rgba(184, 44, 70, 0.7) 100%),
+    linear-gradient(180deg, rgba(12, 14, 18, 0.66) 0%, rgba(12, 14, 18, 0.58) 100%),
     var(--band-img-m) center / cover no-repeat,
-    var(--accent);
+    #121418;
 }
 @media (min-width: 761px) {
   .band-photo {
     background:
-      linear-gradient(180deg, rgba(150, 26, 48, 0.8) 0%, rgba(184, 44, 70, 0.7) 100%),
+      linear-gradient(180deg, rgba(12, 14, 18, 0.66) 0%, rgba(12, 14, 18, 0.58) 100%),
       var(--band-img) center / cover no-repeat,
-      var(--accent);
+      #121418;
   }
 }
 .promise {
@@ -2213,7 +2214,7 @@ body {
 .band-photo .note,
 .band-photo .band-proof,
 .band-photo .band-pop a {
-  text-shadow: 0 1px 2px rgba(60, 0, 15, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* 등록 병원 한 곳 쪽(/hospitals/<slug>) */
@@ -2406,9 +2407,6 @@ body {
 
 /* 첫 화면 배경 영상(2026-12-04 대표 「영상이 보이게 바꿔」): 코랄 막 대신 옅은 먹색 막, 화면 크게.
    영상이 밝은 베이지라 글자 쪽(PC 왼쪽)만 진하게 깔아 흰 글자 대비를 지킨다. */
-.site-head.on-ink {
-  background: #121418;
-}
 .band-home {
   position: relative;
   overflow: hidden;
@@ -2479,13 +2477,9 @@ body {
 }
 
 /* 첫 화면 아래(2026-12-04 대표 「아래도 다 맞게」): 영상 첫 화면처럼 흰 바탕·먹색 글자·큰 제목, 분홍 칸은 회색으로. 코랄은 버튼·숫자에만 */
-.home-ed {
-  --accent-light: #f2f3f5;
-}
 .home-ed > .wrap {
   gap: 56px;
 }
-.home-ed .sec-row h2,
 .home-ed .cta-dark h2 {
   font-size: clamp(26px, 3.6vw, 44px);
   line-height: 1.12;
@@ -2509,9 +2503,6 @@ body {
   text-transform: uppercase;
   font-size: 11px;
 }
-.home-ed .cta-dark {
-  background: #121418;
-}
 .promise-photo {
   position: relative;
   display: block;
@@ -2534,8 +2525,7 @@ body {
     padding-bottom: 64px;
   }
 }
-/* 분홍 제품 사진을 영상 톤(무채색)에 맞춤 — 사진 파일은 그대로 두고 첫 화면 아래에서만 */
-.home-ed .rail-card img,
-.home-ed .guide-cards img {
+/* 분홍 제품·글 사진을 영상 톤(무채색)에 맞춤 — 사진 파일은 그대로, 모든 쪽 (2026-12-04 대표 「다른 화면도 맞춰」) */
+img[src^="/img/"]:not([src^="/img/photo/"]) {
   filter: saturate(0.3) contrast(1.03);
 }
