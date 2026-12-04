@@ -197,7 +197,7 @@ export default function HomePage() {
                   <h3>We read the clinic&apos;s own website</h3>
                   <p>
                     {EVIDENCE.prices} prices from {EVIDENCE.pages} pages on {EVIDENCE.clinics} Seoul clinic websites.
-                    No ads, no prices sent to us by agencies.
+                    We do not use advertising copy or prices sent to us by agencies.
                   </p>
                 </div>
                 <img src="/img/hero-price-lg.webp" alt="" width={1448} height={1086} loading="lazy" />

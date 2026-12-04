@@ -4,6 +4,7 @@ export const metadata = {
   title: "List your clinic",
   description:
     "How clinics can list their own prices on KBeautyPrice, and how listings are checked before they appear.",
+  alternates: { canonical: "/for-clinics" },
 };
 
 const ERRORS: Record<string, string> = {

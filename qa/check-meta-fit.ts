@@ -17,7 +17,8 @@ let overT = 0, overD = 0, maxT = 0, maxD = 0;
 const samples: string[] = [];
 for (const c of providers) {
   const field = FIELD_LABEL[c.field] ?? c.field;
-  const title = fitTitle([c.en, `${field} in ${c.area}`]) + TITLE_SUFFIX;
+  const t = fitTitle([c.en, `${field} in ${c.area}`]);
+  const title = typeof t === "string" ? t + TITLE_SUFFIX : t.absolute;
   const desc = fitDesc(
     `${c.en} (${field}, ${c.area}) is on the official registry of institutions permitted to receive foreign patients. Checked ${CHECKED}.`,
   );

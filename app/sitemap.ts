@@ -10,16 +10,13 @@ import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
 import { PARTNERS } from "@/data/partners";
 import { MAG_LOCALES, articles } from "@/data/magazine";
-import { CONTACTS_CHECKED } from "@/lib/clinics";
+import { CLINICS, CONTACTS_CHECKED, groupLeadSlug } from "@/lib/clinics";
 
 // 쪽 목록. 로그인·관리·제보 확인 쪽은 넣지 않는다(robots.ts 와 같은 기준).
-
-type P = { slug: string };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const priced = new Date(prices.collected);
   const checked = new Date(providers.checked);
-  const items = providers.items as P[];
 
   const fixed: MetadataRoute.Sitemap = [
     { url: SITE, lastModified: priced, changeFrequency: "weekly", priority: 1 },
@@ -74,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    {
+      url: `${SITE}/hospitals/all`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     {
       url: `${SITE}/hospitals`,
       lastModified: checked,
@@ -183,7 +186,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 병원 쪽 내용(명부 전화·주소·유치 국가)은 연락처 확인일에 바뀌었다. 두 확인일 중 늦은 날.
   const clinicUpdated = new Date([providers.checked, CONTACTS_CHECKED].sort().at(-1)!);
-  const clinicPages: MetadataRoute.Sitemap = items.map((p) => ({
+  const clinicPages: MetadataRoute.Sitemap = CLINICS.filter((p) => groupLeadSlug(p) === p.slug).map((p) => ({
     url: `${SITE}/hospitals/${p.slug}`,
     lastModified: clinicUpdated,
     changeFrequency: "monthly",

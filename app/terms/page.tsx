@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Terms",
-  description: "Terms for using KBeautyPrice.",
+  description: "Terms for using KBeautyPrice: what the published price ranges are, what they are not, and the rules for reporting prices and listing clinics.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function Terms() {

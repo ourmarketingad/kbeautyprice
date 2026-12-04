@@ -17,7 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
   // 제목 6쪽이 60자 초과(2026-11-24 실측). 말이 중간에서 끊기지 않게 단어 경계로 줄인다.
-  return { title: fitTitle([g.title]), description: fitDesc(g.answer) };
+  return {
+    title: fitTitle([g.seoTitle ?? g.title]),
+    description: fitDesc(g.answer),
+    alternates: { canonical: `/guides/${g.slug}` },
+  };
 }
 
 export default async function GuidePage({ params }: Props) {

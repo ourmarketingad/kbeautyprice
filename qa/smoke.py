@@ -63,7 +63,8 @@ for p in PAGES:
     check(p + " H1 하나", len(re.findall(r"<h1[\s>]", h)) == 1, str(len(re.findall(r"<h1[\s>]", h))))
     noindexed = re.search(r'name="robots" content="noindex', h) is not None
     # [결정 2026-11-19 대표] 검색 공개 시작. 로그인·개인 쪽만 차단이고 나머지는 색인돼야 한다.
-    want_blocked = p in ("/auth", "/my-submissions", "/admin", "/manage")
+    # 지역×시술 쪽은 2026-12-04부터 noindex(본문 겹침).
+    want_blocked = p in ("/auth", "/my-submissions", "/admin", "/manage") or re.fullmatch(r"/in/[^/]+/[^/]+", p) is not None
     check(p + (" 검색 차단" if want_blocked else " 색인 허용"), noindexed == want_blocked)
     check(p + " 근거 없는 표현 없음", not BANNED.search(vis), str(BANNED.findall(vis))[:60])
     if p.startswith("/treatments") or p == "/":
@@ -109,7 +110,7 @@ for lg in LOCALES:
 
 # 사이트맵·llms.txt 가 언어판 지역 쪽까지 안내하는지
 sm = get("/sitemap.xml")[1]
-want_in = len(AREA_SLUGS) * (1 + len(PRICED)) * (1 + len(LOCALES))
+want_in = len(AREA_SLUGS) * (1 + len(LOCALES))
 got_in = len(re.findall(r"<loc>[^<]*/in/", sm))
 check("사이트맵 지역 쪽 수", got_in == want_in, f"{got_in} != {want_in}")
 check("llms.txt 언어판 안내", "/<lang>/in/<area>" in get("/llms.txt")[1])

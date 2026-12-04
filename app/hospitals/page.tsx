@@ -71,6 +71,9 @@ export default async function Hospitals({ searchParams }: Props) {
           </span>
         ))}
       </p>
+      <p className="note">
+        <Link href="/hospitals/all">Every registered clinic on one page</Link>
+      </p>
       <div className="hscroll flush" aria-label="Area">
         <Link href={link("", field)} aria-current={!area ? "true" : undefined}>
           All areas

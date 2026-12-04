@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Privacy",
-  description: "What KBeautyPrice collects and how it is used.",
+  description: "What KBeautyPrice collects when you browse, report a price or list a clinic, how it is used, and how to ask for it to be removed.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function Privacy() {

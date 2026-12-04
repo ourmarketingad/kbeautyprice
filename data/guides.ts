@@ -5,6 +5,8 @@ export type Guide = {
   slug: string;
   group: "Reading prices" | "Quotes" | "Published prices";
   title: string;
+  /** 제목이 60자를 넘을 때 검색 결과에 쓰는 짧은 제목 */
+  seoTitle?: string;
   answer: string;
   date: string;
   updated?: string;
@@ -18,6 +20,7 @@ export const guides: Guide[] = [
     slug: "why-same-treatment-different-price",
     group: "Reading prices",
     title: "Why does the same treatment cost so differently between Seoul clinics?",
+    seoTitle: "Why one Seoul clinic costs more for the same treatment",
     answer:
       "Because a treatment name is not one fixed product. Device version, dose, who performs it and what the price includes all change the number, and clinics set non-insured prices themselves.",
     date: "2026-11-06",
