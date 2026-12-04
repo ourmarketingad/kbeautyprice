@@ -2,7 +2,7 @@
 // 시술·분류 이름은 data/treatments.ts, data/categories.ts 에 이미 들어 있는 값을 쓴다.
 // 숫자·날짜·병원 수는 번역하지 않고 자료에서 그대로 넣는다.
 
-export const LOCALES = ["ja", "zh-Hant", "zh-Hans", "es", "ko"] as const;
+export const LOCALES = ["ja", "zh-Hant", "zh-Hans", "es", "id", "ko"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const LOCALE_META: Record<
@@ -10,13 +10,14 @@ export const LOCALE_META: Record<
   {
     label: string;
     htmlLang: string;
-    nameKey: "ja" | "zh-TW" | "zh-CN" | "es" | "ko";
+    nameKey: "ja" | "zh-TW" | "zh-CN" | "es" | "id" | "ko";
   }
 > = {
   ja: { label: "日本語", htmlLang: "ja", nameKey: "ja" },
   "zh-Hant": { label: "繁體中文", htmlLang: "zh-Hant", nameKey: "zh-TW" },
   "zh-Hans": { label: "简体中文", htmlLang: "zh-Hans", nameKey: "zh-CN" },
   es: { label: "Español", htmlLang: "es", nameKey: "es" },
+  id: { label: "Bahasa Indonesia", htmlLang: "id", nameKey: "id" },
   ko: { label: "한국어", htmlLang: "ko", nameKey: "ko" },
 };
 
@@ -280,6 +281,60 @@ export const DICTS: Record<Locale, Dict> = {
     allTreatmentsLead: (c, w, d) =>
       `${w} de ${c} tratamientos tienen un rango de precio publicado. Tomado de los precios que las clínicas publican en su propia web, revisado el ${d}.`,
     glossaryNote: "Glosario de presupuestos (en inglés)",
+  },
+  id: {
+    siteName: "KBeautyPrice",
+    priceInSeoul: (n) => `Harga ${n} di Korea`,
+    metaWithRange: (n) =>
+      `Kisaran harga ${n} di Korea, diambil dari harga yang dipublikasikan klinik di Seoul di situsnya sendiri, lengkap dengan jumlah klinik dan tanggal cek.`,
+    metaNoRange: (n) =>
+      `${n}: klinik yang memublikasikan item yang sama belum cukup banyak, jadi kami belum menampilkan kisaran. Cara meminta penawaran harga tertulis.`,
+    prices: "Harga",
+    publishedRanges: "Kisaran harga yang dipublikasikan",
+    listedPrice: "Harga normal",
+    eventPrice: "Harga promo",
+    vatIncluded: "Termasuk PPN (VAT)",
+    vatExcluded: "Belum termasuk PPN (VAT)",
+    vatUnknown: "Tidak disebutkan termasuk PPN atau tidak",
+    vatMixed: "Berbeda tiap klinik: ada yang termasuk PPN, ada yang belum",
+    clinicsCount: "Jumlah klinik",
+    checkedOn: "Dicek pada",
+    aboutUsd: "Perkiraan dalam dolar AS",
+    noRangeTitle: "Belum ada kisaran harga",
+    noRangeBody: (m) =>
+      `Kurang dari ${m} klinik memublikasikan item yang sama, jadi kami tidak mengisi angka dengan tebakan.`,
+    howCollected: "Cara kami mengumpulkan harga",
+    notNamed: (rate, date) =>
+      `Kami tidak menyebut nama klinik dan tidak membuat peringkat. Nilai dolar hanya perkiraan dengan kurs ${rate} won per dolar (${date}); klinik menagih dalam won.`,
+    faqTitle: "Pertanyaan yang sering diajukan",
+    faqCost: (n) => `Berapa harga ${n} di Korea?`,
+    faqCostA: (c, spec, won, usd, date) =>
+      `${c} klinik di Seoul memublikasikan ${spec} seharga ${won} (sekitar ${usd}) di situsnya sendiri. Dicek pada ${date}. Harga Anda tergantung klinik, produk, dan rencana perawatannya.`,
+    faqCostNoneA: (m) =>
+      `Kurang dari ${m} klinik memublikasikan item yang sama, jadi kami tidak memberi angka. Angka yang bisa dipegang adalah penawaran tertulis dari klinik.`,
+    faqVat: "Apakah harga ini sudah termasuk PPN?",
+    faqVatA: {
+      included: "Klinik yang kami hitung menampilkan harga yang sudah termasuk PPN.",
+      excluded:
+        "Klinik yang kami hitung menampilkan harga sebelum PPN, jadi yang Anda bayar lebih tinggi.",
+      mixed: "Tergantung kliniknya: ada yang sudah termasuk PPN, ada yang belum.",
+      unknown: "Kebanyakan klinik tidak menyebutkan apakah PPN sudah termasuk.",
+    },
+    faqEvent: "Apa itu harga promo?",
+    faqEventA: (c, won) =>
+      `${c} klinik juga memublikasikan harga promo ${won} yang terikat tanggal atau syarat tertentu. Karena itu kami memisahkannya dari harga normal.`,
+    faqWhyDiffer: "Mengapa harga antarklinik bisa jauh berbeda?",
+    faqWhyDifferA:
+      "Alat atau versi produknya, dosis atau jumlah shot, apa saja yang termasuk, dan apakah PPN sudah dihitung berbeda di setiap klinik. Bandingkan penawaran tertulis baris demi baris.",
+    related: "Perawatan lain dalam kategori yang sama",
+    seeEnglish: "English version",
+    otherLanguages: "Bahasa lain",
+    disclaimer:
+      "Ini informasi rujukan, bukan penawaran harga atau nasihat medis. Kami tidak mendiagnosis dan tidak menyarankan perawatan tertentu.",
+    allTreatments: "Harga perawatan di Korea",
+    allTreatmentsLead: (c, w, d) =>
+      `${w} dari ${c} perawatan punya kisaran harga yang dipublikasikan. Diambil dari harga yang ditampilkan klinik di situsnya sendiri, dicek pada ${d}.`,
+    glossaryNote: "Glosarium penawaran harga (bahasa Inggris)",
   },
   ko: {
     siteName: "KBeautyPrice",

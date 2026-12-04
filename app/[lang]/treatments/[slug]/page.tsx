@@ -18,6 +18,7 @@ const ASK: Record<string, { title: string; body: string; btn: string; clinics: s
   "zh-Hans": { title: "获取书面报价", body: "同一公司运营的 COMEDI 会向诊所索取写明产品、剂量、次数及是否含税的书面报价。", btn: "WhatsApp 咨询", clinics: "列出此项目的合作诊所（广告）", msg: (n) => `您好，我想获取${n}的书面报价。` },
   ko: { title: "서면 견적 받기", body: "같은 회사가 운영하는 코메디가 병원에서 제품·용량·회차·부가세 포함 여부를 적은 견적을 받아 드립니다.", btn: "WhatsApp 상담", clinics: "이 시술을 안내하는 협력 병원(광고)", msg: (n) => `${n} 서면 견적 부탁드립니다.` },
   es: { title: "Pide un presupuesto por escrito", body: "COMEDI, de la misma empresa, pide a la clínica un presupuesto detallado: producto, dosis, sesiones e IVA.", btn: "Consultar por WhatsApp", clinics: "Clínicas asociadas que ofrecen este tratamiento (publicidad)", msg: (n) => `Hola, quisiera un presupuesto por escrito para ${n}.` },
+  id: { title: "Minta penawaran harga tertulis", body: "COMEDI, dari perusahaan yang sama, meminta klinik menuliskan produk, dosis, jumlah sesi, dan apakah PPN sudah termasuk.", btn: "Tanya lewat WhatsApp", clinics: "Klinik mitra yang menampilkan perawatan ini (iklan)", msg: (n) => `Halo, saya ingin meminta penawaran harga tertulis untuk ${n}.` },
 };
 import {
   COLLECTED,

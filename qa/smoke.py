@@ -63,8 +63,8 @@ for p in PAGES:
     check(p + " H1 하나", len(re.findall(r"<h1[\s>]", h)) == 1, str(len(re.findall(r"<h1[\s>]", h))))
     noindexed = re.search(r'name="robots" content="noindex', h) is not None
     # [결정 2026-11-19 대표] 검색 공개 시작. 로그인·개인 쪽만 차단이고 나머지는 색인돼야 한다.
-    # 지역×시술 쪽은 2026-12-04부터 noindex(본문 겹침).
-    want_blocked = p in ("/auth", "/my-submissions", "/admin", "/manage") or re.fullmatch(r"/in/[^/]+/[^/]+", p) is not None
+    # 2026-12-04부터 지역×시술 쪽(/in/지역/시술)은 본문이 겹쳐 색인에서 뺀다(app/sitemap.ts 같은 기준).
+    want_blocked = p in ("/auth", "/my-submissions", "/admin", "/manage") or p.count("/") == 3 and p.startswith("/in/")
     check(p + (" 검색 차단" if want_blocked else " 색인 허용"), noindexed == want_blocked)
     check(p + " 근거 없는 표현 없음", not BANNED.search(vis), str(BANNED.findall(vis))[:60])
     if p.startswith("/treatments") or p == "/":
@@ -88,8 +88,9 @@ AREA_HONEST = {
     "zh-Hans": "我们宁可这样说",
     "es": "Preferimos decirlo antes que inventar",
     "ko": "숫자를 지어내기보다",
+    "id": "Kami memilih mengatakannya daripada mengarang angka",
 }
-check("언어 5개 찾음", len(LOCALES) == 5 and set(LOCALES) == set(AREA_HONEST), str(LOCALES))
+check("언어 6개 찾음", len(LOCALES) == 6 and set(LOCALES) == set(AREA_HONEST), str(LOCALES))
 for lg in LOCALES:
     for a in AREA_SLUGS:
         st, h = get(f"/{lg}/in/{a}")

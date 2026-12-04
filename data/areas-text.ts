@@ -400,6 +400,83 @@ export const AREA_DICTS: Record<Locale, AreaDict> = {
     otherTreatmentsTitle: (a) => `Otros tratamientos en ${a}`,
   },
 
+  id: {
+    registryCrumb: "Klinik terdaftar",
+    areaTitle: (a) => `Klinik dan harga di ${a}`,
+    areaMeta: (a, n, checked) =>
+      `${n} klinik di ${a} tercantum dalam daftar resmi institusi yang boleh menerima pasien asing (dicek ${checked}). Kisaran harga di situs ini bersifat nasional, bukan per area.`,
+    areaLead: (a, district, n, checked) =>
+      `${district}. ${n} klinik di ${a} tercantum dalam daftar resmi (Medical Korea) institusi yang boleh menerima pasien asing. Dicek pada ${checked}.`,
+    canTellTitle: "Yang bisa dan tidak bisa dijawab halaman ini",
+    canTell1: (a) =>
+      `Jumlah klinik di ${a} dihitung dari daftar publik. Itu jumlah institusi yang terdaftar, bukan jumlah klinik yang bagus.`,
+    canTell2: (a) =>
+      `Kisaran harga di situs ini berasal dari harga yang dipublikasikan klinik di situsnya sendiri. Harga itu tidak dipisah per area, jadi tidak ada “harga ${a}” di sini, dan kami tidak mengarangnya.`,
+    canTell3:
+      "Tidak ada peringkat, ulasan, skor, atau foto sebelum dan sesudah, baik di halaman ini maupun di bagian lain situs.",
+    registryTitle: (a) => `${a} dalam daftar resmi`,
+    rowRegistered: "Klinik terdaftar",
+    rowDistrict: "Distrik",
+    rowTransit: "Cara ke sana",
+    rowChecked: "Daftar dicek pada",
+    byFieldTitle: "Menurut bidang",
+    registeredCount: (n) => `${n} terdaftar`,
+    priceTitle: (a) => `Harga per perawatan, dan klinik di ${a}`,
+    priceLead: (collected, a) =>
+      `Kisaran dikumpulkan pada ${collected} dari situs klinik di seluruh Seoul. Setiap halaman di bawah juga menyebut berapa klinik di ${a} yang terdaftar di bidang itu.`,
+    inArea: (t, a) => `${t} di ${a}`,
+    eventOnly: "Hanya harga promo; lihat halamannya",
+    clinicsPublished: (n) => `${n} klinik memublikasikannya`,
+    howCollectedLink: "Cara kami mengumpulkan harga",
+    allTreatmentsLink: "Semua perawatan",
+    clinicsHereTitle: (a) => `Klinik terdaftar di ${a}`,
+    clinicsHereLead: (n, a) =>
+      `Nama klinik ada di halaman daftar, bukan di samping harga. Ke-${n} klinik di ${a} diurutkan menurut abjad, tanpa peringkat dan tanpa rekomendasi.`,
+    seeAllClinics: (n, a) => `Lihat ${n} klinik terdaftar di ${a}`,
+    otherAreasTitle: "Area lain",
+    areaIndexLead:
+      "Ada juga halaman per area. Harganya tidak dibagi per area, tetapi setiap halaman menyebut jumlah klinik terdaftar di sana dan kisaran yang dipublikasikan di seluruh Seoul.",
+
+    atTitle: (t, a) => `${t} di ${a}: klinik dan harga yang dipublikasikan`,
+    atMetaWith: (n, a, clinics, spec, w, collected) =>
+      `${n} klinik di ${a} terdaftar di bidang ini. Di seluruh Seoul, ${clinics} klinik memublikasikan ${spec} seharga ${w} (dikumpulkan ${collected}). Harga tidak dipublikasikan per area.`,
+    atMetaNo: (n, a) =>
+      `${n} klinik di ${a} terdaftar di bidang ini. Yang perlu dicek sebelum membuat janji, dan kisaran yang dipublikasikan di seluruh Seoul.`,
+    atLead: (district, n, a, fields, checked) =>
+      `${district}. ${n} klinik di ${a} terdaftar di bidang ${fields}. Dicek pada ${checked}.`,
+    readFirstTitle: "Baca ini dulu",
+    readFirstBody: (a, t) =>
+      `Klinik Korea tidak memublikasikan harga per distrik, dan kami juga tidak mengumpulkannya begitu. Jadi di situs ini tidak ada harga ${t} khusus ${a}. Di bawah ini adalah kisaran yang dipublikasikan klinik di seluruh Seoul, dan apa yang benar-benar ada di daftar resmi untuk ${a}. Kami memilih mengatakannya daripada mengarang angka.`,
+    rangeTitle: "Kisaran yang dipublikasikan di seluruh Seoul",
+    fullPricePage: (t) => `Halaman lengkap harga ${t}`,
+    whatAreaHasTitle: (a) => `Yang ada di ${a}`,
+    rowFieldClinics: "Klinik di bidang ini",
+    rowFieldClinicsVal: (n, fields) => `${n} terdaftar di ${fields}`,
+    rowAllClinics: "Semua klinik terdaftar di area ini",
+    whereToLookTitle: (a) => `Mencari di mana di ${a}`,
+    whereToLookBody: (n, fields, a, t) =>
+      `Di situs ini kami tidak menaruh nama klinik di samping harga, jadi daftarnya terpisah dari angka di atas. ${n} klinik ${fields} yang terdaftar di ${a} diurutkan menurut abjad, tanpa peringkat dan tanpa rekomendasi. Daftar itu tidak menyebut perawatan yang dikerjakan tiap klinik, jadi tanyakan ${t} sebelum berangkat.`,
+    seeFieldClinics: (n, fields, a) =>
+      `Lihat ${n} klinik ${fields} yang terdaftar di ${a}`,
+    everythingIn: (a) => `Semua tentang ${a}`,
+    checkTitle: (a) => `Yang perlu dicek sebelum membuat janji di ${a}`,
+    glossaryEnNote: "Halaman glosarium berbahasa Inggris.",
+    questionsTitle: "Pertanyaan",
+    faqCostQ: (t, a) => `Berapa harga ${t} di ${a}?`,
+    faqCostAWith: (a, clinics, spec, w, u, date) =>
+      `Kami tidak punya harga per area, jadi tidak ada angka khusus ${a}. Di seluruh Seoul, ${clinics} klinik memublikasikan ${spec} seharga ${w} (sekitar ${u}), dicek pada ${date}. Klinik di ${a} bisa berada di dalam atau di luar kisaran itu.`,
+    faqCostANo: (min) =>
+      `Kami tidak punya harga per area. Kisaran hanya kami tampilkan bila minimal ${min} klinik memublikasikan item yang sama dengan ukuran yang sama, dan di sini hanya ada harga promo. Mintalah penawaran tertulis.`,
+    faqElsewhereQ: (t) => `Apakah ${t} lebih murah di area lain di Seoul?`,
+    faqElsewhereA:
+      "Kami tidak bisa mengatakannya. Harga yang kami kumpulkan tidak punya label area, dan klinik yang memublikasikannya tersebar di seluruh Seoul. Orang yang mengatakan satu distrik lebih murah tanpa menunjukkan angkanya hanya menebak.",
+    faqHowManyQ: (a) => `Berapa klinik di ${a} yang mengerjakannya?`,
+    faqHowManyA: (inField, all, a, fields, t) =>
+      `${inField} dari ${all} klinik terdaftar di ${a} terdaftar di bidang ${fields}, yaitu bidang perawatan ini. Daftar resmi tidak menyebut perawatan tiap klinik, jadi ini jumlah klinik di bidangnya, bukan jumlah klinik yang mengerjakan ${t}.`,
+    inOtherAreasTitle: (t) => `${t} di area lain`,
+    otherTreatmentsTitle: (a) => `Perawatan lain di ${a}`,
+  },
+
   ko: {
     registryCrumb: "등록 병원",
     areaTitle: (a) => `${a} 병원과 가격`,
