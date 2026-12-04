@@ -9,6 +9,49 @@ import { SITE } from "@/lib/site";
 // [결정 2026-11-19 대표] 검색 공개 시작. 로봇 규칙은 app/robots.ts, 쪽 목록은 app/sitemap.ts.
 const INDEXABLE = true;
 
+// 운영 주체·사이트 정보(검색엔진·AI가 「누가 만든 자료인가」를 읽는 곳). 사실은 바닥글과 같다.
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#org`,
+      name: "KBeautyPrice",
+      url: SITE,
+      logo: `${SITE}/favicon.ico`,
+      email: "ourmarketingad@gmail.com",
+      description:
+        "Price ranges for Korean clinic treatments, taken from prices clinics publish on their own websites.",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "OUR Marketing",
+        alternateName: "아워마케팅",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "12F Daeryung Seocho Tower, 327 Gangnam-daero, Seocho-gu",
+          addressLocality: "Seoul",
+          addressCountry: "KR",
+        },
+      },
+      publishingPrinciples: `${SITE}/about`,
+      correctionsPolicy: `${SITE}/about#corrections`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#site`,
+      name: "KBeautyPrice",
+      url: SITE,
+      publisher: { "@id": `${SITE}/#org` },
+      inLanguage: ["en", "ja", "zh-Hant", "zh-Hans", "es", "ko"],
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE}/treatments?q={q}`,
+        "query-input": "required name=q",
+      },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
@@ -37,6 +80,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -45,7 +89,9 @@ export default function RootLayout({
         <footer className="site-foot">
           <div className="wrap">
             <div className="foot-links">
+              <Link href="/about">About</Link>
               <Link href="/how-prices-work">How prices work</Link>
+              <Link href="/data">Open data</Link>
               <Link href="/submit">Report a price</Link>
               <Link href="/for-clinics">For clinics</Link>
               <Link href="/privacy">Privacy</Link>

@@ -2560,3 +2560,6 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 .partner-list.compact img{aspect-ratio:16/9}
 .narrow .partner-list{list-style:none;padding:0;margin:16px 0}
 .narrow .partner-list li + li{margin-top:0}
+.cite-box{white-space:pre-wrap;background:#f2f3f5;border-radius:8px;padding:12px 14px;font-size:14px;user-select:all}
+.table-scroll{overflow-x:auto}
+.table-scroll table{min-width:560px}
