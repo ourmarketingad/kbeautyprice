@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // 숫자·내용은 그대로이고 쪽 하나를 굽는 시간 여유만 늘린다.
   // 빌드는 CI=1 로 돌린다 — Next 16.4.4 는 보안 업데이트를 묻는 대화창을 띄워 그대로 멈춘다.
   staticPageGenerationTimeout: 300,
+  // 언어 주소만 치면(/id, /ja …) 404 였다. 그 언어의 가격 목록으로 보낸다(2026-12-04).
+  async redirects() {
+    return [{ source: "/:lang(ja|zh-Hant|zh-Hans|es|id|ko)", destination: "/:lang/treatments", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {

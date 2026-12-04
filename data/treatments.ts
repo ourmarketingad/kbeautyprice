@@ -128,7 +128,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙眼皮 縫線法",
     "zh-CN": "埋线双眼皮",
     es: "Doble párpado sin incisión",
-    id: "Kelopak mata ganda tanpa sayatan",
+    id: "Operasi kelopak mata tanpa sayatan",
     aka: ["double eyelid korea price", "non-incision eyelid seoul", "埋没 二重 韓国 値段", "韓國 雙眼皮 縫線 價格"],
     popularityRank: 5,
   },
@@ -141,7 +141,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙眼皮 切開法",
     "zh-CN": "全切双眼皮",
     es: "Doble párpado con incisión",
-    id: "Kelopak mata ganda dengan sayatan",
+    id: "Operasi kelopak mata dengan sayatan",
     aka: ["double eyelid incision korea", "切開 二重 韓国 値段"],
   },
   // ─── HAIR REMOVAL ───────────────────────────────────────
@@ -491,7 +491,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙下巴溶脂針",
     "zh-CN": "双下巴溶脂针",
     es: "Lipólisis de papada",
-    id: "Suntik lemak dagu ganda",
+    id: "Suntik penghancur lemak dagu (double chin)",
     aka: ["double-chin fat-dissolving injection korea price", "二重あご脂肪溶解注射 韓国 値段", "韓國 雙下巴溶脂針 價格"],
   },
   {

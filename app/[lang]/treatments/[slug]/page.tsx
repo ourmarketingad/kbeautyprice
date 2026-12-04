@@ -24,10 +24,8 @@ import {
   COLLECTED,
   KRW_PER_USD,
   MIN_CLINICS,
-  pricesFor,
+  priceFormat,
   range,
-  usd,
-  won,
   type PriceRow,
 } from "@/lib/prices";
 
@@ -61,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!t) return {};
   const d = DICTS[lang];
   const name = nameIn(t, lang);
-  const has = pricesFor(slug).length > 0;
+  const has = priceFormat(lang).pricesFor(slug).length > 0;
   return {
     title: fitTitle([d.priceInSeoul(name)]),
     description: fitDesc(has ? d.metaWithRange(name) : d.metaNoRange(name)),
@@ -83,6 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function faqFor(lang: Locale, name: string, rows: PriceRow[]) {
   const d = DICTS[lang];
+  const { won, usd } = priceFormat(lang);
   const list = rows.find((r) => r.kind === "list");
   const event = rows.find((r) => r.kind === "event");
   const out: { q: string; a: string }[] = [];
@@ -126,6 +125,7 @@ export default async function LocalisedTreatment({ params }: Props) {
 
   const d = DICTS[lang];
   const name = nameIn(t, lang);
+  const { won, usd, num, pricesFor } = priceFormat(lang);
   const rows = pricesFor(slug);
   const cat = categories.find((c) => c.slug === t.category);
   const catName = cat ? cat[LOCALE_META[lang].nameKey] || cat.en : "";
@@ -224,7 +224,7 @@ export default async function LocalisedTreatment({ params }: Props) {
           </table>
           <p className="note" style={{ marginTop: 12 }}>
             {d.notNamed(
-              KRW_PER_USD.toLocaleString("en-US"),
+              num(KRW_PER_USD),
               dateIn(COLLECTED, lang),
             )}
           </p>

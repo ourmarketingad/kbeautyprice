@@ -31,6 +31,34 @@ export const usd = (n: number) =>
 export const range = (low: number, high: number, f: (n: number) => string) =>
   f(low) === f(high) ? f(low) : `${f(low)} – ${f(high)}`;
 
+// 인도네시아는 천 단위를 점으로 적는다(쉼표는 소수점으로 읽힌다). 항목 설명도 인도네시아어로 보여 준다.
+const SPEC_ID: Record<string, string> = {
+  "Korean-made hyaluronic filler, 1cc": "Filler asam hialuronat buatan Korea, 1 cc",
+  "Non-incision double eyelid, first surgery": "operasi kelopak mata tanpa sayatan, operasi pertama",
+  "Korean-made toxin, jaw area": "Botox buatan Korea, area rahang",
+  "Juvelook Skin, 1cc": "Juvelook Skin, 1 cc",
+  "Juvelook Volume, 1 vial": "Juvelook Volume, 1 vial",
+  "Women, full face, 1 session (areas covered differ)": "Hair removal wanita, seluruh wajah, 1 sesi (cakupan area berbeda tiap klinik)",
+  "Whole abdomen (aftercare may be extra)": "sedot lemak seluruh perut (perawatan setelah operasi bisa dikenai biaya tambahan)",
+  "Pico toning, 1 session": "Pico toning, 1 sesi",
+  "Potenza, 1 session (tip type differs by clinic)": "Potenza, 1 sesi (jenis tip berbeda tiap klinik)",
+  "Rejuran Healer, 2cc": "Rejuran Healer, 2 cc",
+  "Thermage FLX, 600 shots": "Thermage FLX, 600 shot",
+  "Ultherapy Prime, 300 shots": "Ultherapy Prime, 300 shot",
+};
+/** 언어별 숫자·항목 표기. 값은 같고 적는 방식만 다르다. */
+export function priceFormat(lang: string) {
+  const id = lang === "id";
+  const dots = (f: (n: number) => string) => (id ? (n: number) => f(n).replace(/,/g, ".") : f);
+  return {
+    won: dots(won),
+    usd: dots(usd),
+    num: dots((n) => n.toLocaleString("en-US")),
+    pricesFor: (slug: string) =>
+      id ? pricesFor(slug).map((p) => ({ ...p, spec: SPEC_ID[p.spec] ?? p.spec })) : pricesFor(slug),
+  };
+}
+
 export const KIND_LABEL = { list: "Listed price", event: "Event price" } as const;
 export const VAT_LABEL: Record<string, string> = {
   included: "VAT included",

@@ -13,7 +13,7 @@ import {
   fieldBreakdown,
 } from "@/lib/areas";
 import { CLINICS_CHECKED } from "@/lib/clinics";
-import { COLLECTED, pricesFor, range, won } from "@/lib/prices";
+import { COLLECTED, priceFormat, range } from "@/lib/prices";
 
 // 언어별 지역 묶음 쪽. 영어 쪽(/in/<area>)과 같은 자료를 쓰고 문구만 사전에서 가져온다.
 // 지역별 가격은 없다고 어느 언어에서도 분명히 말한다. 순위·추천은 쓰지 않는다.
@@ -24,8 +24,6 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.flatMap((lang) => AREAS.map((a) => ({ lang, area: a.slug })));
 }
-
-const num = (n: number) => n.toLocaleString("en-US");
 
 const dateIn = (d: string, lang: Locale) =>
   new Date(d + "T00:00:00Z").toLocaleDateString(LOCALE_META[lang].htmlLang, {
@@ -47,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: fitDesc(
       ad.areaMeta(
         l.name,
-        num(clinicsInArea(a).length),
+        priceFormat(lang).num(clinicsInArea(a).length),
         dateIn(CLINICS_CHECKED, lang),
       ),
     ),
@@ -67,6 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalisedArea({ params }: Props) {
   const { lang, area } = await params;
   if (!isLocale(lang)) notFound();
+  const { won, num, pricesFor } = priceFormat(lang);
   const a = areaBySlug(area);
   const l = areaL10n(lang, area);
   if (!a || !l) notFound();

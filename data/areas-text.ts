@@ -426,7 +426,7 @@ export const AREA_DICTS: Record<Locale, AreaDict> = {
       `Kisaran dikumpulkan pada ${collected} dari situs klinik di seluruh Seoul. Setiap halaman di bawah juga menyebut berapa klinik di ${a} yang terdaftar di bidang itu.`,
     inArea: (t, a) => `${t} di ${a}`,
     eventOnly: "Hanya harga promo; lihat halamannya",
-    clinicsPublished: (n) => `${n} klinik memublikasikannya`,
+    clinicsPublished: (n) => `kisaran di seluruh Seoul, dari ${n} klinik`,
     howCollectedLink: "Cara kami mengumpulkan harga",
     allTreatmentsLink: "Semua perawatan",
     clinicsHereTitle: (a) => `Klinik terdaftar di ${a}`,

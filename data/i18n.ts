@@ -66,6 +66,12 @@ export type Dict = {
   glossaryNote: string;
 };
 
+// 문장 중간에서는 일반 명사를 소문자로 쓴다(상표 이름은 그대로).
+const lowId = (n: string) =>
+  /^(Operasi|Sedot|Suntik|Tanam|Koreksi|Pemutihan|Veneer|Implan|Akupunktur|Farmakopunktur|Laser|Filler|Medical)\b/.test(n)
+    ? n[0].toLowerCase() + n.slice(1)
+    : n;
+
 export const DICTS: Record<Locale, Dict> = {
   ja: {
     siteName: "KBeautyPrice",
@@ -284,11 +290,11 @@ export const DICTS: Record<Locale, Dict> = {
   },
   id: {
     siteName: "KBeautyPrice",
-    priceInSeoul: (n) => `Harga ${n} di Korea`,
+    priceInSeoul: (n) => `Harga ${lowId(n)} di Korea`,
     metaWithRange: (n) =>
-      `Kisaran harga ${n} di Korea, diambil dari harga yang dipublikasikan klinik di Seoul di situsnya sendiri, lengkap dengan jumlah klinik dan tanggal cek.`,
+      `Kisaran harga ${lowId(n)} di Korea dari harga yang dipublikasikan klinik di Seoul, lengkap dengan jumlah klinik dan tanggal cek.`,
     metaNoRange: (n) =>
-      `${n}: klinik yang memublikasikan item yang sama belum cukup banyak, jadi kami belum menampilkan kisaran. Cara meminta penawaran harga tertulis.`,
+      `${n}: belum cukup banyak klinik memublikasikan item yang sama, jadi kisarannya belum ada. Cara meminta penawaran tertulis.`,
     prices: "Harga",
     publishedRanges: "Kisaran harga yang dipublikasikan",
     listedPrice: "Harga normal",
@@ -307,7 +313,7 @@ export const DICTS: Record<Locale, Dict> = {
     notNamed: (rate, date) =>
       `Kami tidak menyebut nama klinik dan tidak membuat peringkat. Nilai dolar hanya perkiraan dengan kurs ${rate} won per dolar (${date}); klinik menagih dalam won.`,
     faqTitle: "Pertanyaan yang sering diajukan",
-    faqCost: (n) => `Berapa harga ${n} di Korea?`,
+    faqCost: (n) => `Berapa harga ${lowId(n)} di Korea?`,
     faqCostA: (c, spec, won, usd, date) =>
       `${c} klinik di Seoul memublikasikan ${spec} seharga ${won} (sekitar ${usd}) di situsnya sendiri. Dicek pada ${date}. Harga Anda tergantung klinik, produk, dan rencana perawatannya.`,
     faqCostNoneA: (m) =>
