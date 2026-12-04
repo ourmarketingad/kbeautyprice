@@ -10,6 +10,7 @@ import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
 import { PARTNERS } from "@/data/partners";
 import { MAG_LOCALES, articles } from "@/data/magazine";
+import { CONTACTS_CHECKED } from "@/lib/clinics";
 
 // 쪽 목록. 로그인·관리·제보 확인 쪽은 넣지 않는다(robots.ts 와 같은 기준).
 
@@ -26,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/treatments`,
       lastModified: priced,
       changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE}/report/seoul-clinic-prices-2026`,
+      lastModified: new Date(prices.collected > "2026-12-04" ? prices.collected : "2026-12-04"),
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     ...["/about", "/data"].map((u) => ({
@@ -189,9 +196,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   ]);
 
+  // 병원 쪽 내용(명부 전화·주소·유치 국가)은 연락처 확인일에 바뀌었다. 두 확인일 중 늦은 날.
+  const clinicUpdated = new Date([providers.checked, CONTACTS_CHECKED].sort().at(-1)!);
   const clinicPages: MetadataRoute.Sitemap = items.map((p) => ({
     url: `${SITE}/hospitals/${p.slug}`,
-    lastModified: checked,
+    lastModified: clinicUpdated,
     changeFrequency: "monthly",
     priority: 0.5,
   }));
