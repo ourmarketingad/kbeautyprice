@@ -964,10 +964,127 @@ export const PARTNERS: Partner[] = [
    "rejuran",
    "juvelook"
   ]
+ },
+ {
+  "slug": "vital",
+  "name": "VITAL Plastic Surgery",
+  "koName": "바이탈성형외과의원",
+  "area": "apgujeong",
+  "areaLine": "Apgujeong · Gangnam-gu, Seoul",
+  "field": "Plastic surgery: eyelids, facelift, nose, breast and body, with one board-certified plastic surgeon.",
+  "tagline": "Eyelid, facelift, nose, breast and body surgery by one board-certified plastic surgeon.",
+  "lead": "A plastic surgery clinic that opened on 16 November 2026, a minute's walk from Apgujeong Station. Dr Hyungwoo Yim, a board-certified plastic surgeon since 2013, graduated from Seoul National University College of Medicine and its graduate school and completed a plastic surgery fellowship at Seoul National University Bundang Hospital. The clinic says he sees you at consultation and performs the surgery himself.",
+  "specialties": [
+   "Eyelid surgery",
+   "Ptosis correction",
+   "Lower blepharoplasty",
+   "Facelift",
+   "Rhinoplasty",
+   "Breast surgery",
+   "Liposuction"
+  ],
+  "address": "3F, 867 Nonhyeon-ro, Gangnam-gu, Seoul",
+  "nearestStation": "Apgujeong Station, exit 4 (Line 3)",
+  "hours": "Mon, Tue, Thu, Fri 10:00–19:00 · Sat 10:00–16:00 · Closed Wed, Sun and public holidays",
+  "facts": [
+   {
+    "label": "Doctor",
+    "value": "Dr Hyungwoo Yim, plastic surgery board (2013)"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Apgujeong, exit 4 · 1 minute"
+   },
+   {
+    "label": "Opened",
+    "value": "16 November 2026"
+   },
+   {
+    "label": "Languages",
+    "value": "Korean, English, Chinese and Japanese; other languages with an interpreter"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/vital-reception.webp",
+   "alt": "VITAL Plastic Surgery reception and waiting area",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/vital-consult.webp",
+    "alt": "Consultation room at VITAL Plastic Surgery"
+   },
+   {
+    "src": "/img/photo/partners/vital-or.webp",
+    "alt": "Operating room at VITAL Plastic Surgery"
+   },
+   {
+    "src": "/img/photo/partners/vital-recovery.webp",
+    "alt": "Recovery room at VITAL Plastic Surgery"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Hyungwoo Yim",
+    "koName": "임형우",
+    "photo": "/img/photo/partners/vital-dr-yim.webp",
+    "board": "Plastic Surgery",
+    "boardNote": "A board-certified plastic surgeon, which is not a given in Korean aesthetic clinics — any licensed physician may perform cosmetic procedures regardless of their board. Whatever clinic you choose, ask who will actually operate."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Eyes",
+    "text": "Upper and lower eyelids, ptosis correction and revision.",
+    "items": "Upper blepharoplasty · Sub-brow lift · Double eyelid · Ptosis correction · Lower blepharoplasty · Under-eye fat repositioning"
+   },
+   {
+    "title": "Face",
+    "text": "Facelift and neck lift, forehead lift, fat grafting.",
+    "items": "Deep plane facelift · Neck lift · Midface lift · Endoscopic forehead lift · Facial fat grafting"
+   },
+   {
+    "title": "Nose, breast and body",
+    "text": "Primary and revision nose surgery, breast and body contouring.",
+    "items": "Rhinoplasty · Revision rhinoplasty · Breast augmentation · Breast lift · Liposuction"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Consultation",
+    "text": "Dr Yim examines you and explains the options and the risks."
+   },
+   {
+    "title": "Decide in your own time",
+    "text": "A consultation alone is fine; you do not have to decide the same day."
+   },
+   {
+    "title": "Surgery by the same doctor",
+    "text": "The surgeon you met at consultation performs the operation."
+   },
+   {
+    "title": "Aftercare",
+    "text": "Stitch removal and check-ups at the clinic; ask how follow-up works after you fly home."
+   }
+  ],
+  "faq": [],
+  "photoSource": "https://vitalplasticsurgery.com/en/",
+  "checked": "2026-12-04",
+  "treatmentSlugs": [
+   "double-eyelid-incision",
+   "double-eyelid-non-incision",
+   "ptosis-correction",
+   "under-eye-fat-repositioning",
+   "rhinoplasty",
+   "liposuction"
+  ]
  }
 ];
 
 export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === slug);
 export const partnersFor = (treatment: string) => PARTNERS.filter((p) => p.treatmentSlugs.includes(treatment));
+// 메종피브·바이탈은 코메디 병원 목록에 아직 없어(listed:false) 병원 외국인 사이트의 접수 쪽으로 보낸다.
 export const comediConsult = (slug: string, treatment?: string) =>
+  slug === "maison-piv" ? "https://cheongdamlift.com/book/?utm_source=kbeautyprice" :
+  slug === "vital" ? "https://vitalplasticsurgery.com/en/consultation/booking?utm_source=kbeautyprice" :
   `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;
