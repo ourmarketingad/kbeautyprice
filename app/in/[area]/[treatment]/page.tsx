@@ -50,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = clinicsForTreatmentInArea(a, t).length;
   const lead = pricesFor(t.slug).find((p) => p.kind === "list");
   return {
+    // 2026-12-04: 같은 시술·다른 지역 쪽끼리 본문 80~86% 겹침(문자 5개 묶음 실측) → 검색엔진에는 안 내보내고 링크는 따라가게 둔다. 지역 묶음 쪽 /in/<지역> 은 그대로 색인.
+    robots: { index: false, follow: true },
     // 제목 77쪽·설명문 77쪽이 길이를 넘겼다(2026-11-24 실측). 숫자와 수집 날짜는 그대로 두고,
     // 쪽 본문에 이미 있는 「지역별로는 금액을 내지 않는다」 문장만 설명문에서 뺀다.
     title: fitTitle([`${t.en} in ${a.en}`, "clinics and published prices"]),
