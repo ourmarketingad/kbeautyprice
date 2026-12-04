@@ -248,7 +248,7 @@ export default async function LocalisedTreatment({ params }: Props) {
                 <ul className="term-list">
                   {ps.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/clinics/${c.slug}`} hrefLang="en">
+                      <Link href={lang === "ja" ? `/ja/clinics/${c.slug}` : `/clinics/${c.slug}`} hrefLang={lang === "ja" ? "ja" : "en"}>
                         {c.name}
                       </Link>{" "}
                       <span lang="ko">{c.koName}</span> · {c.areaLine}

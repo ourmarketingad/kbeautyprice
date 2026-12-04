@@ -3,6 +3,7 @@ import { treatments } from "@/data/treatments";
 import { guides } from "@/data/guides";
 import { glossary } from "@/data/glossary";
 import { LOCALES } from "@/data/i18n";
+import { localizedPartnerSlugs } from "@/lib/partner-i18n";
 import { AREAS, AREA_TREATMENTS } from "@/lib/areas";
 import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
@@ -58,6 +59,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(p.checked),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: `${SITE}/ja/clinics`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.8 },
+    ...PARTNERS.filter((p) => localizedPartnerSlugs("ja").includes(p.slug)).map((p) => ({
+      url: `${SITE}/ja/clinics/${p.slug}`,
+      lastModified: new Date(p.checked),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     {
       url: `${SITE}/hospitals`,
