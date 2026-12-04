@@ -39,7 +39,7 @@ export const categories: Category[] = [
   { slug: "rhinoplasty", en: "Rhinoplasty", ko: "코성형", ja: "鼻整形", "zh-TW": "隆鼻·鼻整形", "zh-CN": "隆鼻", es: "Rinoplastia", id: "Operasi hidung", emoji: "👃", description: "Bridge, tip, revision rhinoplasty" },
   { slug: "hair-removal", en: "Hair Removal", ko: "제모", ja: "脱毛", "zh-TW": "除毛·脫毛", "zh-CN": "脱毛", es: "Depilación láser", id: "Hair removal", emoji: "🌿", description: "Laser hair removal, full body, men" },
   { slug: "thread-lift", en: "Thread Lift", ko: "실리프팅", ja: "スレッドリフト", "zh-TW": "埋線拉提", "zh-CN": "线雕提升", es: "Hilos tensores", id: "Tanam benang", emoji: "🪡", description: "PDO, PCL, PLLA threads" },
-  { slug: "fat-dissolving", en: "Fat Dissolving", ko: "지방분해", ja: "脂肪溶解", "zh-TW": "溶脂·縮下巴", "zh-CN": "溶脂", es: "Lipólisis", id: "Suntik lemak", emoji: "🔥", description: "Kybella, PCDC injection, body contouring" },
+  { slug: "fat-dissolving", en: "Fat Dissolving", ko: "지방분해", ja: "脂肪溶解", "zh-TW": "溶脂·縮下巴", "zh-CN": "溶脂", es: "Lipólisis", id: "Suntik penghancur lemak", emoji: "🔥", description: "Kybella, PCDC injection, body contouring" },
   { slug: "dental", en: "Dental", ko: "치과", ja: "歯科", "zh-TW": "牙齒整形", "zh-CN": "牙科", es: "Odontología", id: "Gigi", emoji: "🦷", description: "Veneers, whitening, implant, Invisalign" },
   { slug: "hair-transplant", en: "Hair Transplant", ko: "모발이식", ja: "植毛", "zh-TW": "植髮", "zh-CN": "植发", es: "Injerto capilar", id: "Tanam rambut", emoji: "💈", description: "FUE, DHI hair transplant" },
   { slug: "body", en: "Liposuction", ko: "지방흡입", ja: "脂肪吸引", "zh-TW": "抽脂", "zh-CN": "吸脂", es: "Liposucción", id: "Sedot lemak", emoji: "", description: "Liposuction" },

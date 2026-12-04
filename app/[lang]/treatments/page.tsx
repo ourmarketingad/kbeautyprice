@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { DICTS, LOCALES, LOCALE_META, isLocale, type Locale } from "@/data/i18n";
 import { categories } from "@/data/categories";
 import { treatments } from "@/data/treatments";
-import { COLLECTED, pricesFor, range, won } from "@/lib/prices";
+import { COLLECTED, priceFormat, pricesFor, range } from "@/lib/prices";
 import { AREAS } from "@/lib/areas";
 import { AREA_DICTS } from "@/data/areas-text";
 import { areaL10n } from "@/data/areas-i18n";
@@ -55,6 +55,7 @@ export default async function LocalisedTreatments({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = DICTS[lang];
+  const { won } = priceFormat(lang);
   const withPrice = treatments.filter((t) => pricesFor(t.slug).length > 0);
   const without = treatments.filter((t) => pricesFor(t.slug).length === 0);
 

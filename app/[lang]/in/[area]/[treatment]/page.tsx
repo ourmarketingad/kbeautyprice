@@ -21,10 +21,8 @@ import {
   COLLECTED,
   KRW_PER_USD,
   MIN_CLINICS,
-  pricesFor,
+  priceFormat,
   range,
-  usd,
-  won,
 } from "@/lib/prices";
 
 // 언어별 지역 × 시술 쪽. 영어 쪽(/in/<area>/<treatment>)과 같은 자료를 쓴다.
@@ -45,7 +43,6 @@ export function generateStaticParams() {
   );
 }
 
-const num = (n: number) => n.toLocaleString("en-US");
 const termBySlug = (s: string) => glossary.find((g) => g.slug === s);
 
 const dateIn = (d: string, lang: Locale) =>
@@ -59,6 +56,7 @@ const dateIn = (d: string, lang: Locale) =>
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, area, treatment } = await params;
   if (!isLocale(lang)) return {};
+  const { won, num, pricesFor } = priceFormat(lang);
   const a = areaBySlug(area);
   const l = areaL10n(lang, area);
   const t = AREA_TREATMENTS.find((x) => x.slug === treatment);
@@ -104,6 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalisedAreaTreatment({ params }: Props) {
   const { lang, area, treatment } = await params;
   if (!isLocale(lang)) notFound();
+  const { won, usd, num, pricesFor } = priceFormat(lang);
   const a = areaBySlug(area);
   const l = areaL10n(lang, area);
   const t = AREA_TREATMENTS.find((x) => x.slug === treatment);
@@ -267,7 +266,7 @@ export default async function LocalisedAreaTreatment({ params }: Props) {
           </table>
           <p className="note" style={{ marginTop: 12 }}>
             {d.notNamed(
-              KRW_PER_USD.toLocaleString("en-US"),
+              num(KRW_PER_USD),
               dateIn(COLLECTED, lang),
             )}{" "}
             <Link href={`/${lang}/treatments/${t.slug}`}>
