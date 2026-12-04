@@ -2805,3 +2805,70 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 .home-ed {
   overflow-x: clip;
 }
+
+/* 화면 가득 사진 구역(2026-12-04 홈 보강) — 사진이 스크롤에 따라 살짝 물러남(지원 브라우저만) */
+.photo-break {
+  position: relative;
+  min-height: clamp(520px, 72vh, 760px);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  color: #fff;
+  background: #121418;
+}
+.photo-break picture,
+.photo-break img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-break::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 16, 0.05) 30%, rgba(10, 12, 16, 0.78) 100%);
+}
+.photo-break-text {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  padding: clamp(40px, 6vw, 80px) max(20px, calc(50% - 520px));
+  box-sizing: content-box;
+}
+.photo-break h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 12px 0 16px;
+  text-wrap: balance;
+}
+.photo-break p {
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0 0 20px;
+}
+.photo-break .statement-kicker {
+  color: rgba(255, 255, 255, 0.72);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-break img {
+      animation: photo-break-zoom linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes photo-break-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* 휴대폰에서 제목 마지막 줄에 한 단어만 남지 않게. :where 라 기존 규칙이 이긴다 */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}

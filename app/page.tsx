@@ -200,7 +200,7 @@ export default function HomePage() {
                     No ads, no prices sent to us by agencies.
                   </p>
                 </div>
-                <img src="/img/hero-price.webp" alt="" width={800} height={600} loading="lazy" />
+                <img src="/img/hero-price-lg.webp" alt="" width={1448} height={1086} loading="lazy" />
               </div>
               <div className="step">
                 <div className="step-text">
@@ -211,7 +211,7 @@ export default function HomePage() {
                     leaves {PRICES.length} ranges today. One unusual clinic cannot set the number.
                   </p>
                 </div>
-                <img src="/img/hero-report.webp" alt="" width={800} height={600} loading="lazy" />
+                <img src="/img/hero-report-lg.webp" alt="" width={1448} height={1086} loading="lazy" />
               </div>
               <div className="step">
                 <div className="step-text">
@@ -222,7 +222,7 @@ export default function HomePage() {
                     range says whether clinics include 10% VAT.
                   </p>
                 </div>
-                <img src="/img/guide-b.webp" alt="" width={800} height={600} loading="lazy" />
+                <img src="/img/guide-b-lg.webp" alt="" width={1448} height={1086} loading="lazy" />
               </div>
               <div className="step">
                 <div className="step-text">
@@ -233,9 +233,26 @@ export default function HomePage() {
                     price and nobody pays to be listed.
                   </p>
                 </div>
-                <img src="/img/guide-c.webp" alt="" width={800} height={600} loading="lazy" />
+                <img src="/img/guide-c-lg.webp" alt="" width={1448} height={1086} loading="lazy" />
               </div>
             </StackSteps>
+          </section>
+
+          <section className="photo-break bleed" aria-labelledby="photo-break">
+            <picture>
+              <source media="(max-width: 760px)" srcSet="/img/photo/seoul-myeongdong-tall.webp" />
+              <img src="/img/photo/seoul-myeongdong-wide.webp" alt="Shop signs along a Myeongdong street in Seoul" width={1800} height={810} loading="lazy" />
+            </picture>
+            <FadeIn className="photo-break-text">
+              <p className="statement-kicker">Myeongdong, Seoul</p>
+              <h2 id="photo-break">Clinic prices here are posted in Korean, one website at a time.</h2>
+              <p>
+                We read {EVIDENCE.pages} of those pages so you can compare {PRICES.length} price ranges in English, side by side.
+              </p>
+              <Link className="statement-link" href="/treatments">
+                See every treatment
+              </Link>
+            </FadeIn>
           </section>
 
           <section aria-labelledby="partners">
