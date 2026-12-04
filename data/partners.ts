@@ -864,10 +864,112 @@ export const PARTNERS: Partner[] = [
    "icl",
    "cataract-surgery"
   ]
+ },
+ {
+  "slug": "maison-piv",
+  "name": "Maison PIV Clinic",
+  "koName": "메종피브의원",
+  "area": "cheongdam",
+  "areaLine": "Cheongdam · Gangnam-gu, Seoul",
+  "field": "Non-surgical face work: thread lifting, collagen boosters, energy-based lifting and skin boosters.",
+  "tagline": "Thread lifting, collagen boosters and lifting devices. No surgery.",
+  "lead": "A Cheongdam clinic that opened in 2026, about 250 m from Apgujeong Rodeo Station. Two doctors: one who lectures on thread lifting and skin boosters, and an anaesthesiology and pain medicine specialist.",
+  "specialties": [
+   "Thread lifting",
+   "Collagen boosters",
+   "Lifting devices",
+   "Skin boosters",
+   "Pain care"
+  ],
+  "address": "5F, 428 Dosan-daero, Cheongdam-dong, Gangnam-gu, Seoul",
+  "nearestStation": "Apgujeong Rodeo Station, exit 4 (Suin-Bundang Line)",
+  "hours": "Mon–Thu 10:00–19:00 · Fri 10:00–21:00 · Sat–Sun 10:00–16:00 · Public holidays: confirm with the clinic",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Dr Hong Seo-young · Dr Oh Han-seul (anaesthesiology and pain medicine board)"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Apgujeong Rodeo, exit 4 · about 250 m"
+   },
+   {
+    "label": "Open",
+    "value": "Seven days, by appointment"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/maison-piv-about-hero.webp",
+   "alt": "Maison PIV Clinic interior, Cheongdam",
+   "caption": "Clinic interior · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/maison-piv-facilities-space-1.webp",
+    "alt": "Corridor at Maison PIV Clinic"
+   },
+   {
+    "src": "/img/photo/partners/maison-piv-about-space-1.webp",
+    "alt": "Interior at Maison PIV Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Hong Seo-young",
+    "koName": "홍서영",
+    "photo": "/img/photo/partners/maison-piv-about-hong.webp",
+    "board": null,
+    "boardNote": "The profile the clinic published does not state a specialty board, so we have not printed one. The clinic lists conference lectures and hands-on teaching on thread lifting, skin boosters and energy devices, 2023–2026."
+   },
+   {
+    "name": "Oh Han-seul",
+    "koName": "오한슬",
+    "photo": "/img/photo/partners/maison-piv-about-oh.webp",
+    "board": "Anaesthesiology and Pain Medicine",
+    "boardNote": "Specialist training at Yonsei University Severance Hospital, as the clinic states. In Korea any licensed physician may perform aesthetic treatments regardless of board, so ask how often the doctor performs the treatment you want."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Thread lifting",
+    "text": "Threads combined with collagen boosters, with the clinic's pain-care steps.",
+    "items": "Silhouette Soft · MINT"
+   },
+   {
+    "title": "Collagen boosters",
+    "text": "Injections that work on volume and firmness over time.",
+    "items": "Ellansé · Sculptra · Radiesse"
+   },
+   {
+    "title": "Energy-based lifting",
+    "text": "Ultrasound and radiofrequency devices for firmness and the jawline.",
+    "items": "Ultherapy PRIME · Thermage FLX · Sofwave"
+   },
+   {
+    "title": "Skin boosters",
+    "text": "Injections for texture, fine lines and hydration.",
+    "items": "Rejuran · Juvelook · CellREDM"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://www.maisonpiv.com",
+  "checked": "2026-12-04",
+  "treatmentSlugs": [
+   "thread-lift",
+   "sculptra",
+   "ultherapy",
+   "thermage",
+   "sofwave",
+   "rejuran",
+   "juvelook"
+  ]
  }
 ];
 
 export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === slug);
 export const partnersFor = (treatment: string) => PARTNERS.filter((p) => p.treatmentSlugs.includes(treatment));
+// 메종피브는 코메디 병원 목록에 아직 없어(listed:false) 병원 외국인 사이트의 접수 쪽으로 보낸다.
 export const comediConsult = (slug: string, treatment?: string) =>
+  slug === "maison-piv" ? "https://cheongdamlift.com/book/?utm_source=kbeautyprice" :
   `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;
