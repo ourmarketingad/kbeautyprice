@@ -11,7 +11,10 @@ export type CategorySlug =
   | "fat-dissolving"
   | "body"
   | "dental"
-  | "hair-transplant";
+  | "hair-transplant"
+  | "vision"
+  | "korean-medicine"
+  | "health-check";
 
 export interface Category {
   slug: CategorySlug;
@@ -39,4 +42,7 @@ export const categories: Category[] = [
   { slug: "dental", en: "Dental", ko: "치과", ja: "歯科", "zh-TW": "牙齒整形", "zh-CN": "牙科", es: "Odontología", emoji: "🦷", description: "Veneers, whitening, implant, Invisalign" },
   { slug: "hair-transplant", en: "Hair Transplant", ko: "모발이식", ja: "植毛", "zh-TW": "植髮", "zh-CN": "植发", es: "Injerto capilar", emoji: "💈", description: "FUE, DHI hair transplant" },
   { slug: "body", en: "Liposuction", ko: "지방흡입", ja: "脂肪吸引", "zh-TW": "抽脂", "zh-CN": "吸脂", es: "Liposucción", emoji: "", description: "Liposuction" },
+  { slug: "vision", en: "Vision Correction", ko: "시력교정·안과", ja: "視力矯正", "zh-TW": "視力矯正", "zh-CN": "视力矫正", es: "Corrección visual", emoji: "", description: "SMILE, LASIK, LASEK, ICL, cataract" },
+  { slug: "korean-medicine", en: "Korean Medicine", ko: "한의원", ja: "韓方", "zh-TW": "韓醫", "zh-CN": "韩医", es: "Medicina coreana", emoji: "", description: "Acupuncture, pharmacopuncture" },
+  { slug: "health-check", en: "Health Check", ko: "검진", ja: "健康診断", "zh-TW": "健康檢查", "zh-CN": "体检", es: "Chequeo médico", emoji: "", description: "Women's health check" },
 ];

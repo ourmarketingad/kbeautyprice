@@ -9,6 +9,7 @@ import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { categories } from "@/data/categories";
 import { guides } from "@/data/guides";
 import { treatments } from "@/data/treatments";
+import { PARTNERS } from "@/data/partners";
 import { guideImage, treatmentImage } from "@/lib/images";
 import { bandPhoto } from "@/lib/images";
 import { COLLECTED, EVIDENCE, PRICES, VAT_LABEL, range, usd, won } from "@/lib/prices";
@@ -154,6 +155,29 @@ export default function HomePage() {
                         <br />
                         {VAT_LABEL[row.vat] ?? VAT_LABEL.unknown}
                       </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="partners">
+            <div className="sec-row">
+              <h2 id="partners">Clinics you can ask for a quote</h2>
+              <Link href="/clinics">See all</Link>
+            </div>
+            <p className="sec-sub">
+              {PARTNERS.length} partner clinics of COMEDI · written quote after consultation · advertising information
+            </p>
+            <ul className="partner-list">
+              {PARTNERS.filter((p) => p.hero).slice(0, 6).map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/clinics/${p.slug}`}>
+                    <img src={p.hero!.src} alt="" width={640} height={420} loading="lazy" />
+                    <span className="partner-meta">
+                      <strong>{p.name}</strong>
+                      <span className="note">{p.tagline}</span>
                     </span>
                   </Link>
                 </li>

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Odometer, RangeBar } from "@/components/Motion";
 import PriceCard from "@/components/PriceCard";
-import QuoteBar from "@/components/QuoteBar";
+import QuoteBar, { WHATSAPP } from "@/components/QuoteBar";
+import { partnersFor } from "@/data/partners";
 import { bandPhoto, treatmentImage } from "@/lib/images";
 import { publishedItemsFor } from "@/lib/listing";
 import { categories } from "@/data/categories";
@@ -144,6 +145,10 @@ export default async function TreatmentPage({ params }: Props) {
   const max = rows.length ? Math.max(...rows.map((r) => r.high)) : 0;
   const lead = rows.find((r) => r.kind === "list") ?? rows[0];
   const faq = faqFor(t.en, rows);
+  const partners = partnersFor(slug);
+  // 가격 옆 「이 가격으로 서면 견적」: 어떤 항목을 보고 물었는지 메시지에 담는다.
+  const ask = (what: string) =>
+    `${WHATSAPP}?text=${encodeURIComponent(`Hello, I saw "${what}" on KBeautyPrice and would like a written quote.`)}`;
   const reading = [
     ...guides.filter((g) => g.slug.startsWith(t.slug.split("-")[0])),
     ...guides.filter((g) =>
@@ -248,7 +253,7 @@ export default async function TreatmentPage({ params }: Props) {
             Fewer than {MIN_CLINICS} clinics we checked publish the same item,
             so we show no number rather than a guess.
           </p>
-          <a className="btn" href={COMEDI_QUOTE}>
+          <a className="btn" href={ask(t.en)}>
             Ask for a written quote
           </a>
         </div>
@@ -288,6 +293,9 @@ export default async function TreatmentPage({ params }: Props) {
                       <dd>{shortDate(p.seenOn)}</dd>
                     </div>
                   </dl>
+                  <a className="price-ask" href={ask(`${p.spec}, ${range(p.low, p.high, won)}`)}>
+                    Get a written quote for this
+                  </a>
                 </div>
               </li>
             ))}
@@ -324,6 +332,30 @@ export default async function TreatmentPage({ params }: Props) {
                     </span>
                   </span>
                   <span className="price-val">{won(i.price_krw)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {partners.length > 0 && (
+        <section className="section" aria-labelledby="partners">
+          <h2 id="partners">Clinics that list {t.en}</h2>
+          <p className="note">
+            Partner clinics of COMEDI (same company) that name this treatment in their
+            own materials. Advertising information; not ranked. Their prices come as a
+            written quote after consultation.
+          </p>
+          <ul className="partner-list compact">
+            {partners.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/clinics/${c.slug}`}>
+                  {c.hero && <img src={c.hero.src} alt="" width={640} height={420} loading="lazy" />}
+                  <span className="partner-meta">
+                    <strong>{c.name}</strong>
+                    <span className="note">{c.areaLine}</span>
+                  </span>
                 </Link>
               </li>
             ))}

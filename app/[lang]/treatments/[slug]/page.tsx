@@ -6,6 +6,17 @@ import { fitDesc, fitTitle } from "@/lib/meta";
 import { DICTS, LOCALES, LOCALE_META, isLocale, type Locale } from "@/data/i18n";
 import { categories } from "@/data/categories";
 import { treatments } from "@/data/treatments";
+import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
+import { partnersFor } from "@/data/partners";
+
+// 언어별 상담 버튼: 일본어·대만은 LINE, 나머지는 WhatsApp(메시지에 시술 이름을 담는다).
+const ASK: Record<string, { title: string; body: string; btn: string; clinics: string; msg: (n: string) => string }> = {
+  ja: { title: "書面の見積もりをもらう", body: "同じ会社が運営する COMEDI が、クリニックから製品・量・回数・VATの有無を書いた見積もりを取り寄せます。", btn: "LINEで相談（日本語）", clinics: "この施術を掲載している提携クリニック（広告）", msg: (n) => `${n}の見積もりをお願いします。` },
+  "zh-Hant": { title: "索取書面報價", body: "同公司經營的 COMEDI 會向診所索取寫明產品、劑量、次數與是否含稅的書面報價。", btn: "LINE 諮詢（繁體中文）", clinics: "列出此療程的合作診所（廣告）", msg: (n) => `我想索取${n}的報價。` },
+  "zh-Hans": { title: "获取书面报价", body: "同一公司运营的 COMEDI 会向诊所索取写明产品、剂量、次数及是否含税的书面报价。", btn: "WhatsApp 咨询", clinics: "列出此项目的合作诊所（广告）", msg: (n) => `您好，我想获取${n}的书面报价。` },
+  ko: { title: "서면 견적 받기", body: "같은 회사가 운영하는 코메디가 병원에서 제품·용량·회차·부가세 포함 여부를 적은 견적을 받아 드립니다.", btn: "WhatsApp 상담", clinics: "이 시술을 안내하는 협력 병원(광고)", msg: (n) => `${n} 서면 견적 부탁드립니다.` },
+  es: { title: "Pide un presupuesto por escrito", body: "COMEDI, de la misma empresa, pide a la clínica un presupuesto detallado: producto, dosis, sesiones e IVA.", btn: "Consultar por WhatsApp", clinics: "Clínicas asociadas que ofrecen este tratamiento (publicidad)", msg: (n) => `Hola, quisiera un presupuesto por escrito para ${n}.` },
+};
 import {
   COLLECTED,
   KRW_PER_USD,
@@ -215,6 +226,40 @@ export default async function LocalisedTreatment({ params }: Props) {
           </p>
         </>
       )}
+
+      {(() => {
+        const a = ASK[lang] ?? ASK.es;
+        const href = lang === "ja" ? LINE_JA : lang === "zh-Hant" ? LINE_TW : `${WHATSAPP}?text=${encodeURIComponent(a.msg(name))}`;
+        const ps = partnersFor(slug);
+        return (
+          <>
+            <div className="cta-band" style={{ marginTop: 24 }}>
+              <p>
+                <strong>{a.title}</strong>
+                {a.body}
+              </p>
+              <a className="btn" href={href}>
+                {a.btn}
+              </a>
+            </div>
+            {ps.length > 0 && (
+              <>
+                <h2>{a.clinics}</h2>
+                <ul className="term-list">
+                  {ps.map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/clinics/${c.slug}`} hrefLang="en">
+                        {c.name}
+                      </Link>{" "}
+                      <span lang="ko">{c.koName}</span> · {c.areaLine}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </>
+        );
+      })()}
 
       <h2>{d.faqTitle}</h2>
       <dl className="term-list">
