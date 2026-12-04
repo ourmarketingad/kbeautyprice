@@ -157,6 +157,45 @@ export const AREA_L10N: Record<Locale, Record<string, AreaL10n>> = {
       transit: "Ciudad de Busan; desde Seúl en KTX o en avión a Gimhae",
     },
   },
+  id: {
+    "gangnam-station": {
+      name: "Stasiun Gangnam",
+      district: "Distrik Gangnam dan Seocho, Seoul",
+      transit: "Stasiun Gangnam, metro Jalur 2 dan Jalur Shinbundang",
+    },
+    apgujeong: {
+      name: "Apgujeong",
+      district: "Distrik Gangnam, Seoul",
+      transit:
+        "Stasiun Apgujeong (Jalur 3) dan Apgujeong Rodeo (Jalur Suin-Bundang)",
+    },
+    cheongdam: {
+      name: "Cheongdam",
+      district: "Distrik Gangnam, Seoul",
+      transit: "Stasiun Cheongdam, metro Jalur 7",
+    },
+    sinnonhyeon: {
+      name: "Sinnonhyeon",
+      district: "Distrik Gangnam, Seoul",
+      transit: "Stasiun Sinnonhyeon, Jalur 9 dan Jalur Shinbundang",
+    },
+    myeongdong: {
+      name: "Myeongdong",
+      district: "Distrik Jung, Seoul",
+      transit: "Stasiun Myeongdong (Jalur 4) dan Euljiro 1-ga (Jalur 2)",
+    },
+    hongdae: {
+      name: "Hongdae",
+      district: "Distrik Mapo, Seoul",
+      transit:
+        "Stasiun Hongik Univ.: Jalur 2, Airport Railroad, dan Jalur Gyeongui-Jungang",
+    },
+    busan: {
+      name: "Busan",
+      district: "Busan, kota yang berbeda dari Seoul",
+      transit: "Kota Busan; dari Seoul dengan KTX atau pesawat ke Gimhae",
+    },
+  },
   ko: {
     "gangnam-station": {
       name: "강남역",
@@ -237,6 +276,16 @@ export const FIELD_L10N: Record<Locale, Record<string, string>> = {
     korean: "Medicina coreana",
     hospital: "Hospital",
     general: "General y especialidades",
+  },
+  id: {
+    skin: "Kulit dan estetika",
+    surgery: "Bedah plastik",
+    dental: "Gigi",
+    eye: "Mata",
+    women: "Kesehatan wanita",
+    korean: "Pengobatan tradisional Korea",
+    hospital: "Rumah sakit",
+    general: "Umum dan spesialis",
   },
   ko: {
     skin: "피부·미용",

@@ -106,6 +106,29 @@ export const EXTRA: Record<Locale, Extra> = {
     art45A:
       "No. Según el artículo 45 de la Ley de Servicios Médicos de Corea, las clínicas deben mostrar de forma visible las tarifas que no cubre el seguro nacional de salud y no pueden cobrar más de lo que han publicado. Pide el precio publicado o un presupuesto por escrito antes del tratamiento.",
   },
+  id: {
+    quoteTitle: "Yang perlu dicek di penawaran tertulis",
+    quoteItems: [
+      "Nama produk atau alat, dosis (jumlah shot, cc, dan sebagainya), dan jumlah sesi",
+      "Apakah bius, obat, dan kunjungan kontrol sudah termasuk",
+      "Apakah PPN 10% sudah termasuk, dan bagaimana syarat pengembalian uang",
+      "Siapa yang melakukan tindakan, dan sampai kapan penawaran berlaku",
+    ],
+    doctorNote:
+      "Cocok atau tidaknya suatu perawatan ditentukan dokter saat pemeriksaan. Di Korea, klinik tidak boleh menagih lebih dari tarif yang dipajang.",
+    lawLink: "Undang-Undang Pelayanan Medis Korea, pasal 45 (bahasa Korea)",
+    changeTitle: "Mengapa harganya bisa berubah",
+    changeItems: [
+      "Jenis produk atau generasi alatnya",
+      "Dosis: jumlah shot, cc, atau unit",
+      "Yang termasuk dalam paket: krim bius, perawatan tambahan, atau kunjungan kontrol",
+      "Apakah PPN 10% sudah dihitung",
+      "Apakah itu harga promo dengan batas waktu atau syarat tertentu",
+    ],
+    art45Q: "Bolehkah klinik Korea menagih lebih dari harga yang dipajang?",
+    art45A:
+      "Tidak. Menurut pasal 45 Undang-Undang Pelayanan Medis Korea, klinik wajib memajang biaya yang tidak ditanggung asuransi kesehatan nasional agar mudah dilihat pasien, dan tidak boleh menagih lebih dari yang dipajang. Mintalah harga yang dipajang atau penawaran tertulis sebelum perawatan.",
+  },
   ko: {
     quoteTitle: "서면 견적에서 확인할 것",
     quoteItems: [

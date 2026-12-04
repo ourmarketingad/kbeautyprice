@@ -87,8 +87,9 @@ AREA_HONEST = {
     "zh-Hans": "我们宁可这样说",
     "es": "Preferimos decirlo antes que inventar",
     "ko": "숫자를 지어내기보다",
+    "id": "Kami memilih mengatakannya daripada mengarang angka",
 }
-check("언어 5개 찾음", len(LOCALES) == 5 and set(LOCALES) == set(AREA_HONEST), str(LOCALES))
+check("언어 6개 찾음", len(LOCALES) == 6 and set(LOCALES) == set(AREA_HONEST), str(LOCALES))
 for lg in LOCALES:
     for a in AREA_SLUGS:
         st, h = get(f"/{lg}/in/{a}")

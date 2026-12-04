@@ -9,6 +9,7 @@ export interface Treatment {
   "zh-TW": string;
   "zh-CN": string;
   es: string;
+  id: string;
   aka: string[];
   popularityRank?: number;
 }
@@ -24,6 +25,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "極線音波 Ultherapy Prime",
     "zh-CN": "美版超声刀 Ulthera",
     es: "Ultherapy Prime",
+    id: "Ultherapy Prime",
     aka: ["ultherapy korea price", "ulthera seoul", "ウルセラ 韓国 値段", "韓國 音波拉提 價格"],
     popularityRank: 1,
   },
@@ -36,6 +38,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "鳳凰電波 Thermage FLX",
     "zh-CN": "热玛吉 Thermage FLX",
     es: "Thermage FLX",
+    id: "Thermage FLX",
     aka: ["thermage korea price", "thermage flx seoul", "サーマージ 韓国 値段", "韓國 鳳凰電波 價格"],
     popularityRank: 2,
   },
@@ -48,6 +51,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "舒緹緊 Shurink",
     "zh-CN": "舒丽可 Shurink",
     es: "Shurink (HIFU)",
+    id: "Shurink (HIFU)",
     aka: ["shurink korea price", "budget hifu seoul", "シュリンク 韓国 値段"],
   },
   {
@@ -59,6 +63,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Sofwave 索夫波",
     "zh-CN": "索芙波 Sofwave",
     es: "Sofwave",
+    id: "Sofwave",
     aka: ["sofwave korea price", "ソフウェーブ 韓国"],
   },
   // ─── BOTOX ───────────────────────────────────────────────
@@ -71,6 +76,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "國字臉瘦臉針",
     "zh-CN": "瘦脸针",
     es: "Bótox de maseteros",
+    id: "Botox rahang",
     aka: ["jaw botox korea price", "masseter botox seoul", "エラ ボトックス 韓国 値段", "韓國 瘦臉針 價格"],
     popularityRank: 3,
   },
@@ -83,6 +89,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "皮膚肉毒·毛孔緊緻",
     "zh-CN": "水光肉毒",
     es: "Microbótox facial",
+    id: "Skin botox",
     aka: ["skin botox korea price", "glass skin botox", "肌ボトックス 韓国 値段"],
   },
   // ─── SKIN BOOSTER ────────────────────────────────────────
@@ -95,6 +102,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "逆時針 Rejuran",
     "zh-CN": "丽珠兰 Rejuran",
     es: "Rejuran (polinucleótidos)",
+    id: "Rejuran Healer",
     aka: ["rejuran korea price", "pdrn injection seoul", "リジュラン 韓国 値段", "韓國 逆時針 價格"],
     popularityRank: 4,
   },
@@ -107,6 +115,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Juvelook 膠原蛋白",
     "zh-CN": "Juvelook 胶原针",
     es: "Juvelook (PDLLA)",
+    id: "Juvelook",
     aka: ["juvelook korea price", "collagen booster seoul", "ジュベルック 韓国 値段"],
   },
   // ─── DOUBLE EYELID ───────────────────────────────────────
@@ -119,6 +128,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙眼皮 縫線法",
     "zh-CN": "埋线双眼皮",
     es: "Doble párpado sin incisión",
+    id: "Kelopak mata ganda tanpa sayatan",
     aka: ["double eyelid korea price", "non-incision eyelid seoul", "埋没 二重 韓国 値段", "韓國 雙眼皮 縫線 價格"],
     popularityRank: 5,
   },
@@ -131,6 +141,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙眼皮 切開法",
     "zh-CN": "全切双眼皮",
     es: "Doble párpado con incisión",
+    id: "Kelopak mata ganda dengan sayatan",
     aka: ["double eyelid incision korea", "切開 二重 韓国 値段"],
   },
   // ─── HAIR REMOVAL ───────────────────────────────────────
@@ -143,6 +154,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雷射除毛",
     "zh-CN": "激光脱毛",
     es: "Depilación láser",
+    id: "Laser hair removal",
     aka: ["laser hair removal korea price", "hair removal seoul", "レーザー脱毛 韓国 値段", "韓國 雷射除毛 價格"],
   },
   {
@@ -154,6 +166,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "皮秒淨膚",
     "zh-CN": "皮秒净肤",
     es: "Láser de picosegundos",
+    id: "Pico toning",
     aka: ["pico toning korea price", "ピコトーニング 韓国", "韓國 皮秒 價格"],
   },
   {
@@ -165,6 +178,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Potenza 微針電波",
     "zh-CN": "Potenza 黄金射频微针",
     es: "Potenza (microagujas con radiofrecuencia)",
+    id: "Potenza",
     aka: ["potenza korea price", "ポテンツァ 韓国", "韓國 Potenza 價格"],
   },
   {
@@ -176,6 +190,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "玻尿酸",
     "zh-CN": "玻尿酸填充",
     es: "Ácido hialurónico",
+    id: "Filler asam hialuronat",
     aka: ["filler korea price", "フィラー 韓国 値段", "韓國 玻尿酸 價格"],
   },
   {
@@ -187,6 +202,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "抽脂",
     "zh-CN": "吸脂",
     es: "Liposucción",
+    id: "Sedot lemak",
     aka: ["liposuction korea price", "脂肪吸引 韓国 値段", "韓國 抽脂 價格"],
   },
   {
@@ -198,6 +214,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "隆鼻",
     "zh-CN": "隆鼻",
     es: "Rinoplastia",
+    id: "Operasi hidung",
     aka: ["rhinoplasty korea price", "鼻整形 韓国 値段", "韓國 隆鼻 價格"],
   },
   // ─── 2026-12-04 추가: 외국인이 많이 찾는 시술·협력 병원 진료 (가격 범위는 3곳 이상 공개될 때만) ───
@@ -210,6 +227,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "XERF 賽爾芙",
     "zh-CN": "XERF 赛尔芙",
     es: "XERF",
+    id: "XERF",
     aka: ["xerf korea price", "セルフ (XERF) 韓国 値段", "韓國 XERF 賽爾芙 價格"],
   },
   {
@@ -221,6 +239,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Oligio 歐麗肌",
     "zh-CN": "Oligio 欧丽肌",
     es: "Oligio",
+    id: "Oligio",
     aka: ["oligio korea price", "オリジオ 韓国 値段", "韓國 Oligio 歐麗肌 價格"],
   },
   {
@@ -232,6 +251,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Onda 微波拉提",
     "zh-CN": "Onda 微波提升",
     es: "Onda",
+    id: "Onda Lifting",
     aka: ["onda lifting korea price", "オンダリフト 韓国 値段", "韓國 Onda 微波拉提 價格"],
   },
   {
@@ -243,6 +263,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Density 電波拉提",
     "zh-CN": "Density 射频提升",
     es: "Density",
+    id: "Density",
     aka: ["density korea price", "デンシティ 韓国 値段", "韓國 Density 電波拉提 價格"],
   },
   {
@@ -254,6 +275,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "額頭肉毒桿菌",
     "zh-CN": "额头肉毒素",
     es: "Bótox de frente",
+    id: "Botox dahi",
     aka: ["forehead botox korea price", "おでこボトックス 韓国 値段", "韓國 額頭肉毒桿菌 價格"],
   },
   {
@@ -265,6 +287,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "眼尾肉毒桿菌",
     "zh-CN": "眼周肉毒素",
     es: "Bótox de patas de gallo",
+    id: "Botox sudut mata",
     aka: ["crow's feet botox korea price", "目尻ボトックス 韓国 値段", "韓國 眼尾肉毒桿菌 價格"],
   },
   {
@@ -276,6 +299,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "斜方肌肉毒",
     "zh-CN": "斜方肌肉毒素",
     es: "Bótox de trapecio",
+    id: "Botox trapezius (bahu)",
     aka: ["trapezius botox korea price", "肩ボトックス 韓国 値段", "韓國 斜方肌肉毒 價格"],
   },
   {
@@ -287,6 +311,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "唇部玻尿酸",
     "zh-CN": "唇部玻尿酸",
     es: "Relleno de labios",
+    id: "Filler bibir",
     aka: ["lip filler korea price", "唇ヒアルロン酸 韓国 値段", "韓國 唇部玻尿酸 價格"],
   },
   {
@@ -298,6 +323,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "鼻部玻尿酸",
     "zh-CN": "鼻部玻尿酸",
     es: "Relleno de nariz",
+    id: "Filler hidung",
     aka: ["nose filler korea price", "鼻ヒアルロン酸 韓国 値段", "韓國 鼻部玻尿酸 價格"],
   },
   {
@@ -309,6 +335,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "淚溝玻尿酸",
     "zh-CN": "泪沟玻尿酸",
     es: "Relleno de ojeras",
+    id: "Filler bawah mata",
     aka: ["under-eye filler korea price", "目の下ヒアルロン酸 韓国 値段", "韓國 淚溝玻尿酸 價格"],
   },
   {
@@ -320,6 +347,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "下巴玻尿酸",
     "zh-CN": "下巴玻尿酸",
     es: "Relleno de mentón",
+    id: "Filler dagu",
     aka: ["chin filler korea price", "顎ヒアルロン酸 韓国 値段", "韓國 下巴玻尿酸 價格"],
   },
   {
@@ -331,6 +359,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "外泌體",
     "zh-CN": "外泌体",
     es: "Exosomas",
+    id: "Exosome",
     aka: ["exosome skin booster korea price", "エクソソーム 韓国 値段", "韓國 外泌體 價格"],
   },
   {
@@ -342,6 +371,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "PDRN 鮭魚針",
     "zh-CN": "PDRN 三文鱼针",
     es: "Inyección de PDRN",
+    id: "Suntik PDRN",
     aka: ["pdrn injection korea price", "PDRN注射 韓国 値段", "韓國 PDRN 鮭魚針 價格"],
   },
   {
@@ -353,6 +383,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "Sculptra 舒顏萃",
     "zh-CN": "Sculptra 塑然雅",
     es: "Sculptra",
+    id: "Sculptra",
     aka: ["sculptra korea price", "スカルプトラ 韓国 値段", "韓國 Sculptra 舒顏萃 價格"],
   },
   {
@@ -364,6 +395,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "SkinVive 水光",
     "zh-CN": "SkinVive 水光针",
     es: "SkinVive",
+    id: "SkinVive",
     aka: ["skinvive korea price", "スキンバイブ 韓国 値段", "韓國 SkinVive 水光 價格"],
   },
   {
@@ -375,6 +407,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "水光針",
     "zh-CN": "水光针",
     es: "Inyección hidratante (Mulgwang)",
+    id: "Suntik water-glow",
     aka: ["water-glow injection korea price", "mulgwang injection seoul", "水光注射 韓国 値段", "韓國 水光針 價格"],
   },
   {
@@ -386,6 +419,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "飛梭雷射",
     "zh-CN": "点阵激光",
     es: "Fraxel",
+    id: "Fraxel",
     aka: ["fraxel korea price", "フラクセル 韓国 値段", "韓國 飛梭雷射 價格"],
   },
   {
@@ -397,6 +431,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "脈衝光 IPL",
     "zh-CN": "光子嫩肤 IPL",
     es: "IPL",
+    id: "IPL",
     aka: ["ipl photofacial korea price", "IPL光治療 韓国 値段", "韓國 脈衝光 IPL 價格"],
   },
   {
@@ -408,6 +443,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雷射淨膚",
     "zh-CN": "激光嫩肤",
     es: "Laser toning",
+    id: "Laser toning",
     aka: ["laser toning korea price", "レーザートーニング 韓国 値段", "韓國 雷射淨膚 價格"],
   },
   {
@@ -419,6 +455,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "BBL 光療",
     "zh-CN": "BBL 光疗",
     es: "BBL",
+    id: "BBL (BroadBand Light)",
     aka: ["bbl korea price", "BBL 韓国 値段", "韓國 BBL 光療 價格"],
   },
   {
@@ -430,6 +467,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雷射除痣",
     "zh-CN": "激光点痣",
     es: "Eliminación de lunares",
+    id: "Laser tahi lalat (CO2)",
     aka: ["mole removal korea price", "ほくろ除去 韓国 値段", "韓國 雷射除痣 價格"],
   },
   {
@@ -441,6 +479,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "埋線拉提",
     "zh-CN": "线雕提升",
     es: "Hilos tensores",
+    id: "Tanam benang (thread lift)",
     aka: ["thread lift korea price", "糸リフト 韓国 値段", "韓國 埋線拉提 價格"],
   },
   {
@@ -452,6 +491,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "雙下巴溶脂針",
     "zh-CN": "双下巴溶脂针",
     es: "Lipólisis de papada",
+    id: "Suntik lemak dagu ganda",
     aka: ["double-chin fat-dissolving injection korea price", "二重あご脂肪溶解注射 韓国 値段", "韓國 雙下巴溶脂針 價格"],
   },
   {
@@ -463,6 +503,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "身體溶脂針",
     "zh-CN": "身体溶脂针",
     es: "Lipólisis corporal",
+    id: "Suntik penghancur lemak badan",
     aka: ["body fat-dissolving injection korea price", "ボディ脂肪溶解注射 韓国 値段", "韓國 身體溶脂針 價格"],
   },
   {
@@ -474,6 +515,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "提眼肌手術",
     "zh-CN": "提肌矫正",
     es: "Corrección de ptosis",
+    id: "Koreksi ptosis",
     aka: ["ptosis correction korea price", "眼瞼下垂手術 韓国 値段", "韓國 提眼肌手術 價格"],
   },
   {
@@ -485,6 +527,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "淚溝脂肪移位",
     "zh-CN": "眼袋脂肪重置",
     es: "Reposición de grasa bajo los ojos",
+    id: "Operasi kantung mata (reposisi lemak)",
     aka: ["under-eye fat repositioning korea price", "目の下の脂肪再配置 韓国 値段", "韓國 淚溝脂肪移位 價格"],
   },
   {
@@ -496,6 +539,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "牙齒美白",
     "zh-CN": "牙齿美白",
     es: "Blanqueamiento dental",
+    id: "Pemutihan gigi",
     aka: ["teeth whitening korea price", "ホワイトニング 韓国 値段", "韓國 牙齒美白 價格"],
   },
   {
@@ -507,6 +551,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "陶瓷貼片",
     "zh-CN": "瓷贴面",
     es: "Carillas",
+    id: "Veneer gigi",
     aka: ["laminate veneers korea price", "ラミネートベニア 韓国 値段", "韓國 陶瓷貼片 價格"],
   },
   {
@@ -518,6 +563,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "植牙",
     "zh-CN": "种植牙",
     es: "Implante dental",
+    id: "Implan gigi",
     aka: ["dental implant korea price", "インプラント 韓国 値段", "韓國 植牙 價格"],
   },
   {
@@ -529,6 +575,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "隱適美",
     "zh-CN": "隐适美",
     es: "Invisalign",
+    id: "Invisalign",
     aka: ["invisalign korea price", "インビザライン 韓国 値段", "韓國 隱適美 價格"],
   },
   {
@@ -540,6 +587,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "植髮",
     "zh-CN": "植发",
     es: "Injerto capilar (FUE)",
+    id: "Tanam rambut (FUE)",
     aka: ["hair transplant korea price", "植毛 韓国 値段", "韓國 植髮 價格"],
   },
   {
@@ -551,6 +599,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "SMILE 全飛秒",
     "zh-CN": "全飞秒 SMILE",
     es: "SMILE",
+    id: "SMILE LASIK",
     aka: ["smile korea price", "スマイルレーシック 韓国 値段", "韓國 SMILE 全飛秒 價格"],
   },
   {
@@ -562,6 +611,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "LASIK 雷射近視",
     "zh-CN": "半飞秒 LASIK",
     es: "LASIK",
+    id: "LASIK",
     aka: ["lasik korea price", "レーシック 韓国 値段", "韓國 LASIK 雷射近視 價格"],
   },
   {
@@ -573,6 +623,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "LASEK 表層雷射",
     "zh-CN": "表层激光 LASEK",
     es: "LASEK",
+    id: "LASEK",
     aka: ["lasek korea price", "ラゼック 韓国 値段", "韓國 LASEK 表層雷射 價格"],
   },
   {
@@ -584,6 +635,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "ICL 植入式隱形眼鏡",
     "zh-CN": "ICL 晶体植入",
     es: "ICL (lente implantable)",
+    id: "ICL (lensa tanam)",
     aka: ["icl korea price", "ICL 眼内コンタクトレンズ 韓国 値段", "韓國 ICL 植入式隱形眼鏡 價格"],
   },
   {
@@ -595,6 +647,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "白內障手術",
     "zh-CN": "白内障手术",
     es: "Cirugía de cataratas",
+    id: "Operasi katarak",
     aka: ["cataract surgery korea price", "白内障手術 韓国 値段", "韓國 白內障手術 價格"],
   },
   {
@@ -606,6 +659,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "針灸",
     "zh-CN": "针灸",
     es: "Acupuntura",
+    id: "Akupunktur",
     aka: ["acupuncture korea price", "鍼治療 韓国 値段", "韓國 針灸 價格"],
   },
   {
@@ -617,6 +671,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "藥針",
     "zh-CN": "药针",
     es: "Farmacopuntura",
+    id: "Farmakopunktur",
     aka: ["pharmacopuncture korea price", "薬鍼 韓国 値段", "韓國 藥針 價格"],
   },
   {
@@ -628,6 +683,7 @@ export const treatments: Treatment[] = [
     "zh-TW": "婦科檢查",
     "zh-CN": "妇科体检",
     es: "Chequeo ginecológico",
+    id: "Medical check up wanita",
     aka: ["women's health check korea price", "婦人科検診 韓国 値段", "韓國 婦科檢查 價格"],
   },
 ];
