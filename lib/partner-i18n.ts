@@ -6,7 +6,7 @@ import { PARTNERS, partnerBySlug, type Partner } from "@/data/partners";
 type Tr = Partial<Pick<Partner, "areaLine" | "field" | "tagline" | "lead" | "specialties" | "nearestStation" | "hours" | "facts" | "treatments" | "steps" | "faq">> & {
   hero?: { alt: string; caption: string } | null;
   gallery?: { alt: string }[];
-  doctors?: { board: string | null; boardNote?: string }[];
+  doctors?: { name?: string; board: string | null; boardNote?: string }[];
 };
 export const PARTNER_LOCALES = ["ja", "zh-Hant"] as const;
 export type PartnerLocale = (typeof PARTNER_LOCALES)[number];
