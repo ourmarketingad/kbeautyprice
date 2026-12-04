@@ -7,6 +7,7 @@ import { AREAS, AREA_TREATMENTS } from "@/lib/areas";
 import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
+import { PARTNERS } from "@/data/partners";
 
 // 쪽 목록. 로그인·관리·제보 확인 쪽은 넣지 않는다(robots.ts 와 같은 기준).
 
@@ -25,6 +26,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${SITE}/clinics`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...PARTNERS.map((p) => ({
+      url: `${SITE}/clinics/${p.slug}`,
+      lastModified: new Date(p.checked),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE}/hospitals`,
       lastModified: checked,

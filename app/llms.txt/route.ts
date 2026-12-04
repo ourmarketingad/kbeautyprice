@@ -1,4 +1,5 @@
 import { treatments } from "@/data/treatments";
+import { PARTNERS } from "@/data/partners";
 import { guides } from "@/data/guides";
 import { GLOSSARY_CATEGORY, glossary } from "@/data/glossary";
 import providers from "@/data/registered-providers.json";
@@ -37,6 +38,7 @@ Operated by OUR Marketing (아워마케팅), Seoul. Foreign patient attraction r
 ## Pages
 
 - [Treatment prices](${SITE}/treatments): ${treatments.length} treatments, ${withPrice.length} with a published range.
+- [Partner clinics](${SITE}/clinics): ${PARTNERS.length} clinics you can ask for a written, itemised quote through COMEDI (same company). Their prices are not published here; each page lists doctors, treatments, hours and location. Advertising information.
 - [How prices work](${SITE}/how-prices-work): the collection rules above, in full.
 - [Registered clinics](${SITE}/hospitals): ${providers.items.length} providers from the official Medical Korea maintained registry of institutions permitted to receive foreign patients, checked ${providers.checked}. Listed alphabetically. A listing is not a recommendation.
 - [Guides](${SITE}/guides): ${guides.length} articles on reading Korean clinic prices and quotes.
@@ -51,6 +53,10 @@ ${treatments
   .filter((t) => withPrice.includes(t.slug))
   .map((t) => `- [${t.en}](${SITE}/treatments/${t.slug})`)
   .join("\n")}
+
+## Partner clinics (quote after consultation)
+
+${PARTNERS.map((p) => `- [${p.name}](${SITE}/clinics/${p.slug}) (${p.koName}): ${p.tagline} ${p.areaLine}.`).join(String.fromCharCode(10))}
 
 ## Areas, with registered clinic counts
 

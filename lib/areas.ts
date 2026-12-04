@@ -117,6 +117,9 @@ const CATEGORY_FIELDS: Record<CategorySlug, string[]> = {
   body: ["surgery"],
   dental: ["dental"],
   "hair-transplant": ["skin", "surgery"],
+  vision: ["eye"],
+  "korean-medicine": ["korean"],
+  "health-check": ["women"],
 };
 
 export const fieldsForCategory = (c: CategorySlug) => CATEGORY_FIELDS[c] ?? [];

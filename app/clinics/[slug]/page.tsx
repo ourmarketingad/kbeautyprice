@@ -3,12 +3,23 @@ import { notFound } from "next/navigation";
 import QuoteBar from "@/components/QuoteBar";
 import { publishedClinic } from "@/lib/listing";
 import { VAT_LABEL, won } from "@/lib/prices";
+import { fitDesc, fitTitle } from "@/lib/meta";
+import PartnerClinic from "@/components/PartnerClinic";
+import { partnerBySlug } from "@/data/partners";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = await publishedClinic((await params).slug);
+  const { slug } = await params;
+  const partner = partnerBySlug(slug);
+  if (partner)
+    return {
+      title: fitTitle([partner.name, partner.area === "busan" ? "Busan" : "Seoul", "written quote"]),
+      description: fitDesc(`${partner.tagline} ${partner.areaLine}. Ask for a written quote after consultation.`),
+      alternates: { canonical: `/clinics/${slug}` },
+    };
+  const data = await publishedClinic(slug);
   if (!data) return {};
   return {
     title: `${data.clinic.name_en} prices`,
@@ -17,7 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ClinicPage({ params }: Props) {
-  const data = await publishedClinic((await params).slug);
+  const { slug } = await params;
+  const partner = partnerBySlug(slug);
+  if (partner) return <PartnerClinic p={partner} />;
+  const data = await publishedClinic(slug);
   if (!data) notFound();
   const { clinic, items } = data;
   return (
