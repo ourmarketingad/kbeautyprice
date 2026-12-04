@@ -267,7 +267,7 @@ export default function HomePage() {
               {doctors.map(({ d, c }, i) => (
                 <li key={c.slug + d.name}>
                   <Link href={`/clinics/${c.slug}`}>
-                    <img src={d.photo!} alt={`${d.name}, ${c.name}`} width={600} height={800} loading={i > 3 ? "lazy" : undefined} />
+                    <img src={d.photo!} alt={`${d.name}, ${c.name}`} width={600} height={800} loading="lazy" />
                     <span className="doc-meta">
                       <strong>{d.name}</strong>
                       <span>{c.name}</span>

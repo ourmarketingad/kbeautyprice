@@ -35,7 +35,12 @@ export function fitDesc(s: string, max = DESC_MAX): string {
   if (t.length <= max) return t;
   const head = t.slice(0, max + 1);
   const lastStop = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
-  if (lastStop >= max * 0.55) return t.slice(0, lastStop + 1);
+  if (lastStop >= max * 0.4) return t.slice(0, lastStop + 1);
+  // 일본어·중국어는 글자 폭이 넓어 40자만 넘어도 문장 끝에서 끊는다.
+  const cjkStop = head.lastIndexOf("。");
+  if (cjkStop >= 40) return t.slice(0, cjkStop + 1);
+  const comma = head.lastIndexOf(", ");
+  if (comma >= max * 0.5) return t.slice(0, comma) + ".";
   return cutAtWord(t, max);
 }
 

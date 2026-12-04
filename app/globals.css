@@ -35,6 +35,16 @@ body {
   word-break: normal;
   overflow-wrap: anywhere;
 }
+/* 일본어·중국어 화면은 기기 글꼴로: 프리텐다드에는 한자가 일부만 있어 글자 굵기가 섞이고 글꼴 묶음을 많이 받는다. */
+:lang(ja) {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif;
+}
+:lang(zh-Hant) {
+  font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+}
+:lang(zh-Hans) {
+  font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
 a {
   color: var(--accent);
 }
@@ -2893,4 +2903,77 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
   position: absolute;
   top: 8px;
   left: calc(50% + 13px);
+}
+
+/* ===== 언어 고르기(2026-12-05) ===== */
+.lang-menu {
+  position: relative;
+}
+.lang-menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+.lang-menu summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.lang-menu[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.lang-menu ul {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 110;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 28, 51, 0.14);
+}
+.lang-menu li {
+  margin: 0;
+}
+.site-head .site-nav .lang-menu li a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: var(--fg);
+}
+.site-head .site-nav .lang-menu li a:hover {
+  background: var(--card);
+}
+.site-head .site-nav .lang-menu li a[aria-current] {
+  font-weight: 700;
+}
+.site-head.on-brand .lang-menu summary {
+  color: #fff;
+}
+
+/* 언어판·동네·용어 쪽은 소제목이 본문과 같은 16px 이었다 → 영어 시술 쪽 소제목과 같은 크기(2026-12-05) */
+.page-top > h2 {
+  margin: 32px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.page-top > .page-title + .sub {
+  margin-top: 8px;
 }

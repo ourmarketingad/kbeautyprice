@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import ChromeLink from "@/components/ChromeLink";
 import HeaderAuth from "@/components/HeaderAuth";
 import { Logo } from "@/components/Icons";
+import LangMenu from "@/components/LangMenu";
 import { CHROME, chromeLang } from "@/data/chrome";
 
 export default function SiteHeader() {
@@ -42,6 +43,7 @@ export default function SiteHeader() {
             {t.report}
           </ChromeLink>
           <HeaderAuth />
+          <LangMenu />
         </nav>
       </div>
     </header>
