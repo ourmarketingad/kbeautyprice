@@ -3,7 +3,7 @@ import { treatments } from "@/data/treatments";
 import { guides } from "@/data/guides";
 import { glossary } from "@/data/glossary";
 import { LOCALES } from "@/data/i18n";
-import { localizedPartnerSlugs } from "@/lib/partner-i18n";
+import { PARTNER_LOCALES, localizedPartnerSlugs } from "@/lib/partner-i18n";
 import { AREAS, AREA_TREATMENTS } from "@/lib/areas";
 import providers from "@/data/registered-providers.json";
 import prices from "@/data/prices.json";
@@ -60,9 +60,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${SITE}/ja/clinics`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.8 },
-    ...PARTNERS.filter((p) => localizedPartnerSlugs("ja").includes(p.slug)).map((p) => ({
-      url: `${SITE}/ja/clinics/${p.slug}`,
+    ...PARTNER_LOCALES.map((l) => ({ url: `${SITE}/${l}/clinics`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...PARTNER_LOCALES.flatMap((l) => PARTNERS.filter((p) => localizedPartnerSlugs(l).includes(p.slug)).map((p) => ({ l, p }))).map(({ l, p }) => ({
+      url: `${SITE}/${l}/clinics/${p.slug}`,
       lastModified: new Date(p.checked),
       changeFrequency: "monthly" as const,
       priority: 0.7,

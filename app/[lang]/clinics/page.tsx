@@ -1,10 +1,10 @@
-// 협력 병원 목록 일본어판(/ja/clinics).
+// 협력 병원 목록 일본어·번체판(/ja/clinics, /zh-Hant/clinics).
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LINE_JA } from "@/components/QuoteBar";
+import { LINE_JA, LINE_TW } from "@/components/QuoteBar";
 import { treatments } from "@/data/treatments";
-import { PARTNER_LOCALES, isPartnerLocale, localizedPartner, localizedPartnerSlugs } from "@/lib/partner-i18n";
+import { PARTNER_LOCALES, isPartnerLocale, localizedPartner, localizedPartnerSlugs, partnerAlternates } from "@/lib/partner-i18n";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -13,59 +13,79 @@ export function generateStaticParams() {
   return PARTNER_LOCALES.map((lang) => ({ lang }));
 }
 
-export const metadata: Metadata = {
-  title: "ソウル・釜山の提携クリニック",
-  description: "COMEDI を通して書面の見積もりを頼めるクリニック。肌、目、韓方、婦人科、整形外科、植毛。医師・診療時間・場所を掲載しています。",
-  alternates: { canonical: "/ja/clinics", languages: { en: "/clinics", ja: "/ja/clinics", "x-default": "/clinics" } },
+const C = {
+  ja: {
+    title: "ソウル・釜山の提携クリニック",
+    desc: "COMEDI を通して書面の見積もりを頼めるクリニック。肌、目、韓方、婦人科、整形外科、植毛。医師・診療時間・場所を掲載しています。",
+    note: "COMEDI の提携クリニック · 広告", h1: "提携クリニック",
+    intro: (n: number) => `KBeautyPrice と同じ会社が運営する COMEDI を通して、項目ごとの書面見積もりを頼めるソウル・釜山の${n}院です。料金の掲載や順位付けはしていません。各ページに医師、診療内容、診療時間、アクセスを載せています。`,
+    fee: "クリニックから COMEDI に紹介料が支払われることがあり、予約前に書面でお知らせします。施術が合うかどうかは、カウンセリングで医師が判断します。",
+    btn: "LINEで相談（日本語）", line: LINE_JA, nameKey: "ja" as const,
+    area: { gangnam: "江南", cheongdam: "清潭", seocho: "瑞草", sinsa: "新沙", gwanak: "冠岳", busan: "釜山" } as Record<string, string>,
+  },
+  "zh-Hant": {
+    title: "首爾、釜山的合作診所",
+    desc: "可透過 COMEDI 索取書面報價的診所：皮膚、眼科、韓醫、婦科、骨科與植髮。列出醫師、看診時間與地點。",
+    note: "COMEDI 合作診所 · 廣告", h1: "合作診所",
+    intro: (n: number) => `首爾與釜山共${n}家診所，可透過與 KBeautyPrice 同公司經營的 COMEDI 索取逐項書面報價。本站不刊登價格，也不排名；每頁列出醫師、診療內容、看診時間與交通方式。`,
+    fee: "診所可能支付 COMEDI 介紹費，預約前會以書面說明。療程是否適合你，由醫師在諮詢時判斷。",
+    btn: "LINE 諮詢（繁體中文）", line: LINE_TW, nameKey: "zh-TW" as const,
+    area: { gangnam: "江南", cheongdam: "清潭", seocho: "瑞草", sinsa: "新沙", gwanak: "冠岳", busan: "釜山" } as Record<string, string>,
+  },
 };
 
-const AREA: Record<string, string> = { gangnam: "江南", cheongdam: "清潭", seocho: "瑞草", sinsa: "新沙", gwanak: "冠岳", busan: "釜山" };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isPartnerLocale(lang)) return {};
+  return {
+    title: C[lang].title,
+    description: C[lang].desc,
+    alternates: { canonical: `/${lang}/clinics`, languages: partnerAlternates() },
+  };
+}
 
 export default async function LocalizedClinicsPage({ params }: Props) {
   const { lang } = await params;
   if (!isPartnerLocale(lang)) notFound();
+  const c = C[lang];
   const ps = localizedPartnerSlugs(lang).map((s) => localizedPartner(s, lang)!);
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "提携クリニック",
-    inLanguage: "ja",
-    itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/ja/clinics/${p.slug}`, name: p.name })),
+    name: c.h1,
+    inLanguage: lang,
+    itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/${lang}/clinics/${p.slug}`, name: p.name })),
   };
   return (
-    <div className="wrap detail" lang="ja">
+    <div className="wrap detail" lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <p className="note">COMEDI の提携クリニック · 広告</p>
-      <h1 className="detail-title">提携クリニック</h1>
-      <p>
-        KBeautyPrice と同じ会社が運営する COMEDI を通して、項目ごとの書面見積もりを頼めるソウル・釜山の{ps.length}院です。料金の掲載や順位付けはしていません。各ページに医師、診療内容、診療時間、アクセスを載せています。
-      </p>
+      <p className="note">{c.note}</p>
+      <h1 className="detail-title">{c.h1}</h1>
+      <p>{c.intro(ps.length)}</p>
       <ul className="partner-list">
         {ps.map((p) => (
           <li key={p.slug}>
-            <Link href={`/ja/clinics/${p.slug}`}>
+            <Link href={`/${lang}/clinics/${p.slug}`}>
               {p.hero ? (
                 <img src={p.hero.src} alt="" width={640} height={420} loading="lazy" />
               ) : (
                 <span className="partner-noimg" aria-hidden="true">{p.name.slice(0, 1)}</span>
               )}
               <span className="partner-meta">
-                <span className="note">{AREA[p.area] ?? p.area}</span>
+                <span className="note">{c.area[p.area] ?? p.area}</span>
                 <strong>{p.name}</strong>
                 <span>{p.tagline}</span>
                 <span className="note">
-                  {p.treatmentSlugs.slice(0, 4).map((s) => { const t = treatments.find((x) => x.slug === s); return t ? t.ja || t.en : null; }).filter(Boolean).join(" · ")}
+                  {p.treatmentSlugs.slice(0, 4).map((s) => { const t = treatments.find((x) => x.slug === s); return t ? t[c.nameKey] || t.en : null; }).filter(Boolean).join(" · ")}
                 </span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="note">
-        クリニックから COMEDI に紹介料が支払われることがあり、予約前に書面でお知らせします。施術が合うかどうかは、カウンセリングで医師が判断します。
-      </p>
+      <p className="note">{c.fee}</p>
       <p className="btn-pair">
-        <a className="btn" href={LINE_JA}>LINEで相談（日本語）</a>
+        <a className="btn" href={c.line}>{c.btn}</a>
       </p>
     </div>
   );

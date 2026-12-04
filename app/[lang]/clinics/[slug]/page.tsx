@@ -1,9 +1,14 @@
-// 협력 병원 쪽 일본어판(/ja/clinics/<slug>). 영어판과 같은 화면, 글자만 data/partners-i18n.
+// 협력 병원 쪽 일본어·번체판(/ja|/zh-Hant/clinics/<slug>). 영어판과 같은 화면, 글자만 data/partners-i18n.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PartnerClinic from "@/components/PartnerClinic";
 import { fitDesc, fitTitle } from "@/lib/meta";
-import { PARTNER_LOCALES, isPartnerLocale, localizedPartner, localizedPartnerSlugs } from "@/lib/partner-i18n";
+import { PARTNER_LOCALES, isPartnerLocale, localizedPartner, localizedPartnerSlugs, partnerAlternates } from "@/lib/partner-i18n";
+
+const M = {
+  ja: { busan: "釜山", seoul: "ソウル", quote: "書面見積もり", desc: "カウンセリング後に書面の見積もりをもらえます。", sep: "。" },
+  "zh-Hant": { busan: "釜山", seoul: "首爾", quote: "書面報價", desc: "諮詢後可索取書面報價。", sep: "。" },
+};
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 export const dynamicParams = false;
@@ -14,20 +19,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const p = isPartnerLocale(lang) ? localizedPartner(slug, lang) : undefined;
-  if (!p) return {};
+  if (!p || !isPartnerLocale(lang)) return {};
+  const m = M[lang];
   return {
-    title: fitTitle([p.name, p.area === "busan" ? "釜山" : "ソウル", "書面見積もり"]),
-    description: fitDesc(`${p.tagline} ${p.areaLine}。カウンセリング後に書面の見積もりをもらえます。`),
-    alternates: {
-      canonical: `/${lang}/clinics/${slug}`,
-      languages: { en: `/clinics/${slug}`, ja: `/ja/clinics/${slug}`, "x-default": `/clinics/${slug}` },
-    },
+    title: fitTitle([p.name, p.area === "busan" ? m.busan : m.seoul, m.quote]),
+    description: fitDesc(`${p.tagline} ${p.areaLine}${m.sep}${m.desc}`),
+    alternates: { canonical: `/${lang}/clinics/${slug}`, languages: partnerAlternates(slug) },
   };
 }
 
 export default async function LocalizedClinicPage({ params }: Props) {
   const { lang, slug } = await params;
   const p = isPartnerLocale(lang) ? localizedPartner(slug, lang) : undefined;
-  if (!p) notFound();
-  return <PartnerClinic p={p} lang="ja" />;
+  if (!p || !isPartnerLocale(lang)) notFound();
+  return <PartnerClinic p={p} lang={lang} />;
 }

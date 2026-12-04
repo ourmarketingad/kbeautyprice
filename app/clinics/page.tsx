@@ -4,12 +4,13 @@ import QuoteBar from "@/components/QuoteBar";
 import { PARTNERS } from "@/data/partners";
 import { treatments } from "@/data/treatments";
 import { SITE } from "@/lib/site";
+import { partnerAlternates } from "@/lib/partner-i18n";
 
 export const metadata: Metadata = {
   title: "Partner clinics in Seoul and Busan",
   description:
     "Clinics you can ask for a written quote through COMEDI: skin, eye, Korean medicine, women's health, orthopaedics and hair transplant. Doctors, hours, location.",
-  alternates: { canonical: "/clinics", languages: { en: "/clinics", ja: "/ja/clinics", "x-default": "/clinics" } },
+  alternates: { canonical: "/clinics", languages: partnerAlternates() },
 };
 
 const AREA: Record<string, string> = {
