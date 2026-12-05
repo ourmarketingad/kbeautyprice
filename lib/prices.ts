@@ -45,6 +45,10 @@ const SPEC_ID: Record<string, string> = {
   "Rejuran Healer, 2cc": "Rejuran Healer, 2 cc",
   "Thermage FLX, 600 shots": "Thermage FLX, 600 shot",
   "Ultherapy Prime, 300 shots": "Ultherapy Prime, 300 shot",
+  "Shurink Universe, 300 shots": "Shurink Universe, 300 shot",
+  "Oligio, 300 shots": "Oligio, 300 shot",
+  "Toxin, 100 units, trapezius (brand differs by clinic)": "Botox trapezius, 100 unit (merek berbeda tiap klinik)",
+  "CO2 laser, one small mole (size limit differs by clinic)": "Laser CO2, satu tahi lalat kecil (batas ukuran berbeda tiap klinik)",
 };
 /** 언어별 숫자·항목 표기. 값은 같고 적는 방식만 다르다. */
 export function priceFormat(lang: string) {

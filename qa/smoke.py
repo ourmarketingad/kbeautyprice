@@ -46,7 +46,9 @@ check("금액 묶음마다 병원 3곳 이상", all(p["clinics"] >= 3 for p in p
 check("금액 묶음의 시술이 목록에 있음", all(p["slug"] in slugs for p in prices))
 check("금액 범위 최저≤최고", all(0 < p["low"] <= p["high"] for p in prices))
 
-AUDIT = "D:/아워마케팅/OUR-Marketing-KB/80_work/ourmarketing/web/2026-11-06-kbeautyprice/price-groups-audit.json"
+import os
+# 사무실 컴 기본 경로, 맥은 KBP_AUDIT 로 지식창고 경로를 준다
+AUDIT = os.environ.get("KBP_AUDIT", "D:/아워마케팅/OUR-Marketing-KB/80_work/ourmarketing/web/2026-11-06-kbeautyprice/price-groups-audit.json")
 CLINICS = sorted({r["clinic"].split(" ")[0] for g in json.load(open(AUDIT, encoding="utf-8")) for r in g["rows"]})
 BANNED = re.compile(r"real visitors|No fake|No ads|Submit a real|\bbest\b|cheapest|★|before and after photos of|guarantee", re.I)
 guides = re.findall(r'slug: "([^"]+)"', open("data/guides.ts", encoding="utf-8").read())
