@@ -69,6 +69,12 @@ function onClick(e: MouseEvent) {
   } catch {
     // 클래리티 미로드·차단. 무시한다.
   }
+  // 브라우저 GA4 에도 채널별 이름(click_whatsapp·click_line 등)으로 남긴다 — 보고서 문의 경로용(2026-12-08).
+  try {
+    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", `click_${ch}`, { contact_method: ch, link_location: loc });
+  } catch {
+    // GA 미설치·차단.
+  }
   try {
     const body = JSON.stringify({ channel: ch, location: loc, page: location.pathname });
     const sent =
