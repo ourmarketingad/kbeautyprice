@@ -48,6 +48,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ),
     // 같은 이름·같은 지역 쪽이 여럿이면 대표주소를 한 쪽으로 모은다(쪽은 지우지 않는다).
     alternates: { canonical: `/hospitals/${groupLeadSlug(c)}` },
+    // 2026-12-08: 명부만 옮긴 얇은 쪽이 사이트의 70%라 12-01부터 사이트 전체 노출이 1/50로 떨어졌다.
+    // 쪽은 남기고(사람·AI 검색용) 구글 색인에서만 뺀다. 가격·후기 등 고유 내용이 생기면 다시 연다.
+    robots: { index: false, follow: true },
   };
 }
 

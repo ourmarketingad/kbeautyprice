@@ -10,7 +10,6 @@ import prices from "@/data/prices.json";
 import { SITE } from "@/lib/site";
 import { PARTNERS } from "@/data/partners";
 import { MAG_LOCALES, articles } from "@/data/magazine";
-import { CLINICS, CONTACTS_CHECKED, groupLeadSlug } from "@/lib/clinics";
 
 // 쪽 목록. 로그인·관리·제보 확인 쪽은 넣지 않는다(robots.ts 와 같은 기준).
 
@@ -184,15 +183,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]);
 
-  // 병원 쪽 내용(명부 전화·주소·유치 국가)은 연락처 확인일에 바뀌었다. 두 확인일 중 늦은 날.
-  const clinicUpdated = new Date([providers.checked, CONTACTS_CHECKED].sort().at(-1)!);
-  const clinicPages: MetadataRoute.Sitemap = CLINICS.filter((p) => groupLeadSlug(p) === p.slug).map((p) => ({
-    url: `${SITE}/hospitals/${p.slug}`,
-    lastModified: clinicUpdated,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }));
-
   return [
     ...fixed,
     ...treatmentPages,
@@ -201,6 +191,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localePages,
     ...areaPages,
     ...localeAreaPages,
-    ...clinicPages,
+    // 병원 쪽은 2026-12-08부터 noindex(명부만 옮긴 얇은 쪽) — 사이트맵에서 뺀다.
   ];
 }
