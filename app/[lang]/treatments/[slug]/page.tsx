@@ -175,7 +175,7 @@ export default async function LocalisedTreatment({ params }: Props) {
   };
 
   return (
-    <div className="wrap page-top" lang={LOCALE_META[lang].htmlLang}>
+    <div className="wrap page-top has-quote-bar" lang={LOCALE_META[lang].htmlLang}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
@@ -247,6 +247,15 @@ export default async function LocalisedTreatment({ params }: Props) {
               <a className="btn" href={href}>
                 {a.btn}
               </a>
+            </div>
+            {/* 휴대폰 하단 고정 상담 버튼(영어 쪽 QuoteBar 와 같은 자리·같은 링크). PC 에서는 CSS 로 숨긴다 */}
+            <div className="quote-bar one" role="region" aria-label={a.title}>
+              <p>{a.title}</p>
+              <div>
+                <a className="btn" href={href}>
+                  {a.btn}
+                </a>
+              </div>
             </div>
             {ps.length > 0 && (
               <>

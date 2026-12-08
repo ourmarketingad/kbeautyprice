@@ -762,6 +762,9 @@ a.price-row:hover .price-name {
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 6px;
   }
+  .quote-bar.one div {
+    grid-template-columns: 1fr;
+  }
   .quote-bar a {
     text-align: center;
     padding: 12px 4px;

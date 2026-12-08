@@ -15,7 +15,9 @@ const TABS = [
 export default function TabBar() {
   const path = usePathname();
   const lang = chromeLang(path);
-  if (/^\/(treatments|guides)\/./.test(path)) return null;
+  // 언어판 시술 쪽(/ja/treatments/…)도 상담 버튼이 이 자리를 쓴다
+  const rest = lang === "en" ? path : path.slice(lang.length + 1);
+  if (/^\/(treatments|guides)\/./.test(rest)) return null;
   return (
     <nav className="tab-bar" aria-label="Main tabs">
       {TABS.map(([href, label, icon]) => {
