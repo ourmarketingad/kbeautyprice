@@ -22,7 +22,7 @@ const GUIDE_UI = {
 // 화면 글자. 일본어(/ja)·번체(/zh-Hant) 쪽은 LINE 상담, 시술 칩은 같은 언어의 시술 쪽으로.
 const UI = {
   en: {
-    list: "Clinics", crumb: "Partner clinic of COMEDI · Advertising information",
+    list: "Clinics", crumb: "Partner clinic of COMEDI · Advertising information", crumbArranged: "Clinic arranged through COMEDI (not yet a contracted partner) · Advertising information",
     askTitle: "Price: written quote after consultation",
     askBody: "We do not publish this clinic\u2019s prices. Send your plan and the clinic replies with an itemised written quote: product, amount, sessions, and whether 10% VAT is included.",
     askBtn: "Ask on WhatsApp", form: "Consultation form",
@@ -33,7 +33,7 @@ const UI = {
     src1: "Information from the clinic\u2019s own materials", src2: " and website (", src3: ")", src4: (d: string) => `, checked ${d}.`,
   },
   ja: {
-    list: "提携クリニック", crumb: "COMEDI の提携クリニック · 広告",
+    list: "提携クリニック", crumb: "COMEDI の提携クリニック · 広告", crumbArranged: "COMEDI が手配するクリニック（まだ契約前） · 広告",
     askTitle: "料金：カウンセリング後の書面見積もり",
     askBody: "このクリニックの料金は掲載していません。ご希望の内容を送ると、クリニックが製剤・量・回数・10%の付加価値税の有無を書いた見積もりを書面で返します。",
     askBtn: "LINEで相談（日本語）", form: "相談フォーム",
@@ -44,7 +44,7 @@ const UI = {
     src1: "クリニック提供の資料", src2: "と公式サイト（", src3: "）", src4: (d: string) => `をもとに作成。確認日 ${d}。`,
   },
   "zh-Hant": {
-    list: "合作診所", crumb: "COMEDI 合作診所 · 廣告",
+    list: "合作診所", crumb: "COMEDI 合作診所 · 廣告", crumbArranged: "由 COMEDI 安排的診所（尚未簽約） · 廣告",
     askTitle: "價格：諮詢後提供書面報價",
     askBody: "本站不刊登這家診所的價格。傳送你想做的療程後，診所會回覆寫明產品、劑量、次數，以及是否含10%加值稅的逐項書面報價。",
     askBtn: "LINE 諮詢（繁體中文）", form: "諮詢表單",
@@ -106,7 +106,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
     <div className={loc ? "wrap detail partner" : "wrap detail has-quote-bar partner"} lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="note">
-        <Link href={`${base}/clinics`}>{u.list}</Link> · {p.arranged ? "Clinic arranged through COMEDI (not yet a contracted partner) · Advertising information" : u.crumb}
+        <Link href={`${base}/clinics`}>{u.list}</Link> · {p.arranged ? u.crumbArranged : u.crumb}
       </p>
       <h1 className="detail-title">{p.name}</h1>
       <p className="sub">

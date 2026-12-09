@@ -21,7 +21,8 @@ const C = {
     intro: (n: number) => `KBeautyPrice と同じ会社が運営する COMEDI を通して、項目ごとの書面見積もりを頼めるソウル・釜山の${n}院です。料金の掲載や順位付けはしていません。各ページに医師、診療内容、診療時間、アクセスを載せています。`,
     fee: "クリニックから COMEDI に紹介料が支払われることがあり、予約前に書面でお知らせします。施術が合うかどうかは、カウンセリングで医師が判断します。",
     btn: "LINEで相談（日本語）", line: LINE_JA, nameKey: "ja" as const,
-    area: { gangnam: "江南", cheongdam: "清潭", seocho: "瑞草", sinsa: "新沙", gwanak: "冠岳", busan: "釜山" } as Record<string, string>,
+    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鴎亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山" } as Record<string, string>,
+    arranged: "COMEDI が手配（契約前）",
   },
   "zh-Hant": {
     title: "首爾、釜山的合作診所",
@@ -30,7 +31,8 @@ const C = {
     intro: (n: number) => `首爾與釜山共${n}家診所，可透過與 KBeautyPrice 同公司經營的 COMEDI 索取逐項書面報價。本站不刊登價格，也不排名；每頁列出醫師、診療內容、看診時間與交通方式。`,
     fee: "診所可能支付 COMEDI 介紹費，預約前會以書面說明。療程是否適合你，由醫師在諮詢時判斷。",
     btn: "LINE 諮詢（繁體中文）", line: LINE_TW, nameKey: "zh-TW" as const,
-    area: { gangnam: "江南", cheongdam: "清潭", seocho: "瑞草", sinsa: "新沙", gwanak: "冠岳", busan: "釜山" } as Record<string, string>,
+    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鷗亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山" } as Record<string, string>,
+    arranged: "由 COMEDI 安排（尚未簽約）",
   },
 };
 
@@ -72,7 +74,7 @@ export default async function LocalizedClinicsPage({ params }: Props) {
                 <span className="partner-noimg" aria-hidden="true">{p.name.slice(0, 1)}</span>
               )}
               <span className="partner-meta">
-                <span className="note">{c.area[p.area] ?? p.area}</span>
+                <span className="note">{c.area[p.area] ?? p.area}{p.arranged ? ` · ${c.arranged}` : ""}</span>
                 <strong>{p.name}</strong>
                 <span>{p.tagline}</span>
                 <span className="note">
