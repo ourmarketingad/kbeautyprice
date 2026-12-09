@@ -36,9 +36,9 @@ export default function AboutPage() {
         The same company runs COMEDI, a consultation service for foreign patients.
         When you ask for a written quote through KBeautyPrice, COMEDI handles it.
         Clinics may pay COMEDI a referral fee; any fee to you is explained in
-        writing before you book. The {PARTNERS.length} clinics on the{" "}
-        <Link href="/clinics">partner clinics</Link> pages are COMEDI partners, and
-        those pages are marked as advertising information.
+        writing before you book. The {PARTNERS.length} clinics you can book on the{" "}
+        <Link href="/clinics">clinics</Link> pages are COMEDI partners or clinics COMEDI
+        arranges visits with, and those pages are marked as advertising information.
       </p>
       <p>
         Partner status does not change the price ranges. Ranges come only from

@@ -14,10 +14,18 @@ export type Partner = {
   steps: { title: string; text: string }[];
   faq: { q: string; a: string }[];
   photoSource?: string | null; checked: string; treatmentSlugs: string[];
+  /** 병원 찾기 분야 — registered-providers.json 의 field 와 같은 말 */
+  category: "skin" | "surgery" | "dental" | "eye" | "women" | "korean" | "general";
+  /** 병원 공식 사이트가 밝힌 상담 언어만 */
+  languages?: string[];
+  website?: string | null;
+  /** 아직 코메디와 계약 전(대표 지정, 10-19) — 「협력」이라 쓰지 않고 「코메디가 연결」로 보인다 */
+  arranged?: boolean;
 };
 export const PARTNERS: Partner[] = [
  {
   "slug": "aurora",
+  "category": "surgery",
   "name": "Aurora Clinic",
   "koName": "오로라의원",
   "area": "gangnam",
@@ -55,6 +63,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "lunn",
+  "category": "skin",
   "name": "LUNN Dermatology Clinic",
   "koName": "룬피부과의원",
   "area": "cheongdam",
@@ -172,6 +181,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "clear-seoul-eye",
+  "category": "eye",
   "name": "Clear Seoul Eye Clinic",
   "koName": "클리어서울안과의원",
   "area": "seocho",
@@ -218,6 +228,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "boncure",
+  "category": "korean",
   "name": "Boncure Korean Medicine Clinic",
   "koName": "본큐어한의원",
   "area": "gangnam",
@@ -312,6 +323,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "lewell",
+  "category": "skin",
   "name": "Lewell Clinic",
   "koName": "르웰의원",
   "area": "seocho",
@@ -430,6 +442,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "cell365well",
+  "category": "general",
   "name": "Cell365 Well Clinic",
   "koName": "셀365웰 신사",
   "area": "sinsa",
@@ -554,6 +567,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "bona",
+  "category": "korean",
   "name": "Bona Korean Medicine Clinic",
   "koName": "본아한의원",
   "area": "gwanak",
@@ -635,6 +649,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "blanc",
+  "category": "women",
   "name": "Blanc OB-GYN",
   "koName": "블랑산부인과",
   "area": "seocho",
@@ -739,6 +754,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "jryn-eye",
+  "category": "eye",
   "name": "Jryn Eye Clinic",
   "koName": "제이린안과",
   "area": "busan",
@@ -867,6 +883,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "maison-piv",
+  "category": "skin",
   "name": "Maison PIV Clinic",
   "koName": "메종피브의원",
   "area": "cheongdam",
@@ -967,6 +984,7 @@ export const PARTNERS: Partner[] = [
  },
  {
   "slug": "vital",
+  "category": "surgery",
   "name": "VITAL Plastic Surgery",
   "koName": "바이탈성형외과의원",
   "area": "apgujeong",
@@ -1078,14 +1096,2025 @@ export const PARTNERS: Partner[] = [
    "rhinoplasty",
    "liposuction"
   ]
+ },
+ {
+  "slug": "laurel",
+  "name": "Laurel Clinic",
+  "koName": "로렐의원",
+  "area": "cheongdam",
+  "areaLine": "Cheongdam · Gangnam-gu, Seoul",
+  "category": "skin",
+  "field": "Non-surgical lifting and skin work: ultrasound and radiofrequency devices, skin boosters, fillers and toxin, plus scalp care.",
+  "tagline": "A Cheongdam clinic built around device lifting and skin boosters.",
+  "lead": "A non-surgical clinic on the 7th floor of a building in Cheongdam-dong, a short walk from Apgujeong Rodeo Station. The clinic says the doctor does the consultation directly, and that it plans treatment around facial expression and movement as well as the face at rest.",
+  "specialties": [
+   "Lifting",
+   "Skin boosters",
+   "Filler",
+   "Botox",
+   "Scalp care"
+  ],
+  "address": "7F, 88-37 Cheongdam-dong, Gangnam-gu, Seoul",
+  "nearestStation": "Apgujeong Rodeo Station, exit 4 (Suin-Bundang Line)",
+  "hours": "Mon–Wed 10:00–19:00 · Thu–Fri 10:00–20:30 (lunch 13:00–14:00) · Sat 10:00–17:00, no lunch break · Closed Sun and public holidays",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Three: Dr Hur Joonhyuk (chief) and two associate doctors"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Apgujeong Rodeo, exit 4"
+   },
+   {
+    "label": "Saturday",
+    "value": "10:00–17:00, no lunch break"
+   },
+   {
+    "label": "International patients",
+    "value": "English consultation support via WhatsApp, per the clinic"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/laurel-lounge.webp",
+   "alt": "Lounge at Laurel Clinic",
+   "caption": "Lounge · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/laurel-waiting.webp",
+    "alt": "Waiting lounge at Laurel Clinic"
+   },
+   {
+    "src": "/img/photo/partners/laurel-room.webp",
+    "alt": "Private treatment room at Laurel Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Hur Joonhyuk",
+    "koName": "허준혁",
+    "board": "Family medicine",
+    "boardNote": "The clinic's English site lists Dr Hur as a family medicine specialist. That is not a dermatology or plastic surgery board; in Korea any licensed physician may perform these treatments regardless of their board."
+   },
+   {
+    "name": "Seok Hyun-Jae",
+    "koName": "현재석",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Lee Seung-hoon",
+    "koName": "이승훈",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting and firmness",
+    "text": "Ultrasound and radiofrequency lifting for the face, eyes and neck, alone or in combination.",
+    "items": "Ultherapy · Thermage FLX · Sofwave · XERF · Titanium lifting · Thread lift"
+   },
+   {
+    "title": "Skin boosters and volume",
+    "text": "Injectables for skin quality and facial volume.",
+    "items": "Rejuran Healer · Rejuran HB Plus · Juvelook · Re2O · Radiesse · Exosome · Dermal fillers"
+   },
+   {
+    "title": "Toxin",
+    "text": "Botox for expression lines (forehead, between the brows, around the eyes) and the jaw muscle, assessed at consultation.",
+    "items": "Botulinum toxin"
+   },
+   {
+    "title": "Scalp",
+    "text": "Scalp programmes and scalp micropigmentation.",
+    "items": "Mesotherapy · SMP"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Message before your trip",
+    "text": "Send your treatment interests and travel dates on WhatsApp or KakaoTalk."
+   },
+   {
+    "title": "Booking confirmed",
+    "text": "The clinic checks availability, confirms the date and time, then sends a deposit link with the booking terms."
+   },
+   {
+    "title": "Consultation",
+    "text": "The doctor examines you and explains the plan."
+   },
+   {
+    "title": "Tell them your flight date",
+    "text": "The clinic asks you to confirm with the doctor how much time to leave before flying home."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do I need to speak Korean?",
+    "a": "The clinic says consultation support in English is available, and suggests confirming current language support when you get in touch."
+   }
+  ],
+  "photoSource": "https://laurelclinicseoul.com/en",
+  "website": "https://www.laurelclinic.com",
+  "languages": [
+   "English"
+  ],
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "sofwave",
+   "xerf",
+   "thread-lift",
+   "rejuran",
+   "juvelook",
+   "exosome",
+   "dermal-filler",
+   "forehead-botox",
+   "crows-feet-botox",
+   "jaw-botox"
+  ]
+ },
+ {
+  "slug": "forever-myeongdong",
+  "name": "4EVER Clinic Myeongdong",
+  "koName": "포에버의원 명동점",
+  "area": "myeongdong",
+  "areaLine": "Myeongdong · Jung-gu, Seoul",
+  "field": "Non-surgical aesthetic clinic: lifting devices, injectables, skin boosters, laser and hair removal.",
+  "tagline": "The Myeongdong branch of the 4EVER clinic group, open seven days.",
+  "lead": "One of more than 20 4EVER branches in Korea, on the first and second floors of the Timewalk Building on Namdaemun-ro. The branch lists three doctors and is open on both Saturday and Sunday.",
+  "specialties": [
+   "Lifting",
+   "Thread lift",
+   "Botox",
+   "Filler",
+   "Skin boosters",
+   "Pigment",
+   "Pores and acne",
+   "Hair removal"
+  ],
+  "address": "1st–2nd Floors, Timewalk Building, 78 Namdaemun-ro, Jung-gu, Seoul",
+  "nearestStation": null,
+  "hours": "Mon–Fri 10:00–20:30 · Sat–Sun 10:00–18:00",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Three listed for this branch"
+   },
+   {
+    "label": "Weekends",
+    "value": "Sat–Sun 10:00–18:00"
+   },
+   {
+    "label": "Group",
+    "value": "4EVER clinic group, 20+ branches in Korea"
+   },
+   {
+    "label": "Phone",
+    "value": "+82 2-779-7771"
+   }
+  ],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "Lee Chanjong",
+    "koName": "이찬종",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Lee Jiwoon",
+    "koName": "이지운",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Khan",
+    "koName": "김건",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting",
+    "text": "Ultrasound and radiofrequency lifting, plus thread lifting.",
+    "items": "Ultherapy Prime · Thermage FLX · XERF · Alltite · Onda · InMode · Duotite · Thread lifting"
+   },
+   {
+    "title": "Pigment, pores and acne",
+    "text": "Laser and energy devices for spots, tone, pores and acne.",
+    "items": "Pico Toning (Pico K) · CO2 laser · Derma V · Accento N · AccuToning · Potenza · Sylfirm X"
+   },
+   {
+    "title": "Injectables and boosters",
+    "text": "Toxin, filler and skin boosters.",
+    "items": "Botox · Skin Botox · Filler · Rejuran · Juvelook · SkinVive · Sculptra · Re2O · GOURI"
+   },
+   {
+    "title": "Hair removal",
+    "text": "Laser hair removal for men and women.",
+    "items": "GentleMax Pro Plus"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://4-ever.co.kr/en/myeongdong/brand",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "xerf",
+   "onda",
+   "thread-lift",
+   "pico-toning",
+   "potenza",
+   "skin-botox",
+   "dermal-filler",
+   "rejuran",
+   "juvelook",
+   "skinvive",
+   "sculptra",
+   "laser-hair-removal"
+  ],
+  "website": "https://4-ever.co.kr/en/myeongdong",
+  "languages": [],
+  "category": "skin"
+ },
+ {
+  "slug": "gowa",
+  "name": "GOWA Clinic",
+  "koName": "고와의원",
+  "area": "gangnam",
+  "areaLine": "Sinnonhyeon · Seocho-gu, Seoul (by Gangnam)",
+  "field": "Non-surgical aesthetic clinic: lifting devices, injectables, skin boosters, pigment and hair-removal lasers. No surgery.",
+  "tagline": "A non-surgical aesthetic clinic at Sinnonhyeon Station, with English consultations directly with the doctor.",
+  "lead": "An aesthetic clinic on the 12th floor of the Duo Sinnonhyeon Building, in front of Sinnonhyeon Station exit 9. The clinic says consultations are held in English directly with the doctor, without an interpreter, and that aftercare is explained in English before you leave.",
+  "specialties": [
+   "Lifting",
+   "Filler",
+   "Skin boosters",
+   "Botox",
+   "Pigment",
+   "Acne and pores",
+   "Hair removal"
+  ],
+  "address": "12F, Duo Sinnonhyeon Building, 368 Sapyeong-daero, Seocho-gu, Seoul",
+  "nearestStation": "Sinnonhyeon Station, exit 9 (Line 9)",
+  "hours": "Mon, Tue, Thu, Fri 10:00–20:00 · Sat, Sun and public holidays 10:00–17:00 · Closed Wed",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Dr Kang Hyunwook (medical director), Dr Kim Sangyun, Dr Park Hyesun"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Sinnonhyeon, exit 9 · building with Twosome Place"
+   },
+   {
+    "label": "Closed",
+    "value": "Wednesdays"
+   },
+   {
+    "label": "International patients",
+    "value": "English consultation with the doctor; booking by WhatsApp, LINE, WeChat or KakaoTalk"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/gowa-reception.webp",
+   "alt": "GOWA Clinic reception desk",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/gowa-lounge.webp",
+    "alt": "Waiting lounge at GOWA Clinic"
+   },
+   {
+    "src": "/img/photo/partners/gowa-powder-room.webp",
+    "alt": "Powder room at GOWA Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Kang Hyunwook",
+    "koName": "강현욱",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Sangyun",
+    "koName": "김상윤",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Park Hyesun",
+    "koName": "박혜선",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting and firmness",
+    "text": "Ultrasound, radiofrequency and microwave lifting for the face.",
+    "items": "Ulthera Prime · Thermage FLX · Shrink Universe · Onda"
+   },
+   {
+    "title": "Pigment, texture and hair removal",
+    "text": "Laser work for spots, tattoo removal, pores, acne scars and hair removal.",
+    "items": "PicoSure · Genesis toning · Clarity II · CO2 · Potenza · Clear Coco laser"
+   },
+   {
+    "title": "Injectables and boosters",
+    "text": "Fillers, collagen stimulators, boosters, toxin and stem-cell treatments.",
+    "items": "Rejuran · Juvelook · Radiesse · Exosome · water-glow injection · Xeomin · Coretox · Allergan"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Book by message",
+    "text": "Send your preferred date, time and treatment by WhatsApp, LINE, WeChat or KakaoTalk. Walk-ins are also accepted."
+   },
+   {
+    "title": "Consultation in English",
+    "text": "The doctor talks through your concerns and options in English."
+   },
+   {
+    "title": "Treatment",
+    "text": "Same-day treatment is often possible, depending on your skin and the treatment; some need time for numbing cream."
+   },
+   {
+    "title": "Aftercare",
+    "text": "The doctor explains aftercare in English before you leave; questions can be sent by message afterwards."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can I have my consultation in English?",
+    "a": "The clinic says yes: consultations are held in English directly with the doctor, without an interpreter."
+   },
+   {
+    "q": "Can I pay by card?",
+    "a": "The clinic lists international credit cards, cash (KRW), Alipay and WeChat Pay."
+   }
+  ],
+  "photoSource": "https://gowaclinic.com",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "shurink",
+   "onda",
+   "potenza",
+   "pico-toning",
+   "mole-removal",
+   "laser-hair-removal",
+   "rejuran",
+   "juvelook",
+   "exosome",
+   "water-glow-injection",
+   "dermal-filler",
+   "lip-filler",
+   "under-eye-filler",
+   "chin-filler",
+   "jaw-botox",
+   "skin-botox",
+   "forehead-botox",
+   "crows-feet-botox",
+   "trap-botox"
+  ],
+  "website": "https://gowaclinic.com",
+  "languages": [
+   "English"
+  ],
+  "category": "skin",
+  "checked": "2026-12-09"
+ },
+ {
+  "slug": "barog",
+  "name": "Barog Clinic Gangnam",
+  "koName": "바로그의원 강남점",
+  "area": "gangnam",
+  "areaLine": "Gangnam-daero · Gangnam-gu, Seoul",
+  "field": "Non-surgical aesthetic clinic: toxin, fillers, lifting devices, thread lifts, laser toning, skin boosters and hair removal. Part of the Barog network of clinics across Korea.",
+  "tagline": "A multi-doctor aesthetic clinic on Gangnam-daero, open weekends.",
+  "lead": "The Gangnam branch of Barog, a network with about twenty clinics across Korea. The branch lists ten doctors and publishes contact channels for Chinese, Japanese, English and Thai speakers.",
+  "specialties": [
+   "Lifting",
+   "Botox",
+   "Filler",
+   "Thread lift",
+   "Skin boosters",
+   "Laser toning",
+   "Hair removal"
+  ],
+  "address": "2–3F, Woosin Building, 410 Gangnam-daero, Gangnam-gu, Seoul",
+  "nearestStation": null,
+  "hours": "Mon–Fri 11:00–20:00 · Sat, Sun and public holidays 10:00–17:00",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "10 listed for the Gangnam branch"
+   },
+   {
+    "label": "Weekends",
+    "value": "Sat, Sun and holidays 10:00–17:00"
+   },
+   {
+    "label": "Phone",
+    "value": "+82 2 565 7779"
+   },
+   {
+    "label": "Foreign-language contact",
+    "value": "Chinese (LINE, WeChat), Japanese (LINE), English (WhatsApp), Thai (LINE)"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/barog-reception.webp",
+   "alt": "Reception desk at Barog Clinic Gangnam",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/barog-lounge.webp",
+    "alt": "Waiting lounge and stairs at Barog Clinic Gangnam"
+   },
+   {
+    "src": "/img/photo/partners/barog-waiting.webp",
+    "alt": "Waiting area at Barog Clinic Gangnam"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Park Jeongnam",
+    "koName": "박정남",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Bae Geunwoo",
+    "koName": "배근우",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Jeong Jini",
+    "koName": "정진이",
+    "board": "Family medicine",
+    "boardNote": "The site lists a family medicine board, not dermatology. In Korea any licensed physician may perform aesthetic treatments regardless of board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting",
+    "text": "Ultrasound and radiofrequency lifting devices, plus thread lifts.",
+    "items": "Ulthera Prime · Thermage · Onda · Oligio · Shurink Universe · Doublo Gold · InMode · Thread lift"
+   },
+   {
+    "title": "Toxin and filler",
+    "text": "Several toxin brands and hyaluronic acid filler.",
+    "items": "Hightox · Botulax · Coretox · Xeomin · Allergan · Juvederm"
+   },
+   {
+    "title": "Skin and toning",
+    "text": "Laser programmes for pigment, pores, scars and acne, and skin boosters.",
+    "items": "Pico toning · Dual toning · Toning · Rejuran Healer · Filorga 135 · Neuramis"
+   },
+   {
+    "title": "Hair removal",
+    "text": "Laser hair removal for women and men.",
+    "items": "Women's hair removal · Men's hair removal"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://barogclinic.com/gangnam/",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "onda",
+   "oligio",
+   "shurink",
+   "thread-lift",
+   "dermal-filler",
+   "pico-toning",
+   "laser-toning",
+   "rejuran",
+   "laser-hair-removal"
+  ],
+  "website": "https://barogclinic.com/gangnam/",
+  "languages": [
+   "Chinese",
+   "Japanese",
+   "English",
+   "Thai"
+  ],
+  "category": "skin"
+ },
+ {
+  "slug": "node",
+  "name": "Nohd Clinic",
+  "koName": "노드의원",
+  "area": "gangnam",
+  "areaLine": "Gangnam Station · Gangnam-gu, Seoul",
+  "field": "Non-surgical aesthetic clinic: lifting devices, skin boosters, fillers, thread lifting and toxin. No surgery.",
+  "tagline": "A non-surgical aesthetic clinic a short walk from Gangnam Station.",
+  "lead": "An aesthetic clinic on the 4th floor of the F&F Building near Gangnam Station, with five doctors listed on its site. The building's ground-floor gate needs a QR code, which the clinic sends by KakaoTalk before your appointment.",
+  "specialties": [
+   "Lifting",
+   "Skin boosters",
+   "Filler",
+   "Thread lifting",
+   "Botox",
+   "Pores and scars",
+   "Skin care"
+  ],
+  "address": "4F, F&F Building, 8 Teheran-ro 8-gil, Gangnam-gu, Seoul",
+  "nearestStation": "Gangnam Station, exit 1 (about 6 minutes on foot)",
+  "hours": "Mon–Fri 10:00–19:00 · Sat 10:00–17:00 · Closed Sun and public holidays",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Five doctors, led by Dr Park Bongjae"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Gangnam, exit 1 · about 6 minutes"
+   },
+   {
+    "label": "Saturday",
+    "value": "10:00–17:00"
+   },
+   {
+    "label": "Building entry",
+    "value": "QR code sent by KakaoTalk before your visit"
+   }
+  ],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "Park Bongjae",
+    "koName": "박봉재",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Cho Woosung",
+    "koName": "조우성",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Minso",
+    "koName": "김민소",
+    "board": null,
+    "boardNote": "The site lists family medicine specialist training at Seoul National University Hospital; it does not state a dermatology or plastic surgery board."
+   },
+   {
+    "name": "Chae Eunyoung",
+    "koName": "채은영",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Bangju",
+    "koName": "김방주",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting and firmness",
+    "text": "Ultrasound, radiofrequency and microwave lifting.",
+    "items": "Ultherapy Prime · Thermage FLX · Onda · Shrink Universe · Alltite · Potenza"
+   },
+   {
+    "title": "Skin boosters",
+    "text": "Injected and needle-free boosters for texture and hydration.",
+    "items": "Rejuran · Juvelook · Retigen · SkinVive · Belotero Revive · Exosome · CureJet"
+   },
+   {
+    "title": "Filler, threads and toxin",
+    "text": "Volume, contour and wrinkle work.",
+    "items": "Sculptra · Juvelook Volume · Radiesse · area fillers · Mint and Jamber threads · jaw, wrinkle and skin botox"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://nohdclinic.com",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "onda",
+   "shurink",
+   "potenza",
+   "rejuran",
+   "juvelook",
+   "skinvive",
+   "exosome",
+   "sculptra",
+   "dermal-filler",
+   "under-eye-filler",
+   "nose-filler",
+   "lip-filler",
+   "chin-filler",
+   "thread-lift",
+   "jaw-botox",
+   "skin-botox"
+  ],
+  "website": "https://nohdclinic.com",
+  "languages": [],
+  "category": "skin",
+  "checked": "2026-12-09"
+ },
+ {
+  "slug": "vmoment",
+  "name": "V MOMENT Clinic",
+  "koName": "브이모먼트클리닉",
+  "area": "apgujeong",
+  "areaLine": "Sinsa-dong, Apgujeong area · Gangnam-gu, Seoul",
+  "category": "skin",
+  "field": "Non-surgical skin and body care: skin boosters, device lifting, body contouring devices and hair removal. Sedation is offered for treatments.",
+  "tagline": "Skin, lifting and body care, open every day of the year.",
+  "lead": "A skin and body clinic on Dosan-daero 49-gil in the Apgujeong area. The clinic says it is open 365 days a year, including public holidays, and that it offers sedation to make treatment less stressful.",
+  "specialties": [
+   "Skin boosters",
+   "Lifting",
+   "Body contouring",
+   "Hair removal",
+   "Sedation"
+  ],
+  "address": "4F, 22 Dosan-daero 49-gil, Gangnam-gu, Seoul",
+  "nearestStation": null,
+  "hours": "Mon–Fri 10:00–20:00 · Sat–Sun 10:00–16:00 · Lunch 13:00–14:00 · Open on public holidays",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Dr Choi Seungwoon (chief) and Dr Cha Hyunseo"
+   },
+   {
+    "label": "Open",
+    "value": "365 days a year, per the clinic"
+   },
+   {
+    "label": "Weekends",
+    "value": "Sat–Sun 10:00–16:00"
+   },
+   {
+    "label": "Sedation",
+    "value": "Offered, per the clinic"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/vmoment-lounge.webp",
+   "alt": "Lounge at V MOMENT Clinic",
+   "caption": "Lounge · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/vmoment-waiting.webp",
+    "alt": "Waiting area at V MOMENT Clinic"
+   },
+   {
+    "src": "/img/photo/partners/vmoment-entrance.webp",
+    "alt": "Reception entrance at V MOMENT Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Choi Seungwoon",
+    "koName": "최승운",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Cha Hyunseo",
+    "koName": "차현서",
+    "board": "Pathology",
+    "boardNote": "The clinic's site lists Dr Cha as a pathology specialist (Gangnam Severance Hospital). That is not a dermatology board; in Korea any licensed physician may perform these treatments regardless of their board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Skin boosters",
+    "text": "Injectables for hydration, texture and firmness.",
+    "items": "Rejuran · SkinVive · Juvelook · Revive · Byryzn · Fillmed · Ultracol"
+   },
+   {
+    "title": "Lifting",
+    "text": "Ultrasound, radiofrequency and microneedle RF devices for the face and jawline.",
+    "items": "Ulthera Prime · Thermage FLX · Titanium · Tuneface · Density · Oligio X · Potenza · Opus RF · V-OLET"
+   },
+   {
+    "title": "Body and hair removal",
+    "text": "Body contouring devices and laser hair removal.",
+    "items": "Ulthera · Tune Body · Body HIFU · LaseMD · LPG Endermologie · Oligio X"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://vmoment.co.kr",
+  "website": "https://vmoment.co.kr",
+  "languages": [],
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "rejuran",
+   "skinvive",
+   "juvelook",
+   "ultherapy",
+   "thermage",
+   "density",
+   "oligio",
+   "potenza",
+   "laser-hair-removal"
+  ]
+ },
+ {
+  "slug": "thecell",
+  "name": "Cheongdam Park Cell Clinic",
+  "koName": "청담박셀의원",
+  "area": "cheongdam",
+  "areaLine": "Cheongdam · Gangnam-gu, Seoul",
+  "category": "general",
+  "field": "Regenerative and anti-ageing care (stem cell, PRF/PRP, IV therapy, hyperbaric oxygen) alongside device lifting and injectables.",
+  "tagline": "A single-doctor regenerative clinic that also offers device lifting.",
+  "lead": "A clinic on Dosan-daero in Cheongdam built around stem-cell and regenerative programmes. The clinic says the same doctor handles diagnosis, planning, treatment and follow-up, and that stem-cell consultations are done by the chief doctor in person. Appointments are by reservation.",
+  "specialties": [
+   "Stem cell",
+   "PRF / PRP",
+   "Lifting",
+   "Skin boosters",
+   "Botox",
+   "Filler",
+   "IV therapy"
+  ],
+  "address": "3F, 412 Dosan-daero, Gangnam-gu, Seoul",
+  "nearestStation": "Apgujeong Rodeo Station (Suin-Bundang Line) or Gangnam-gu Office Station (Line 7, Suin-Bundang Line)",
+  "hours": "Mon–Fri 10:10–19:00 · Sat 10:00–16:00 · Closed Sun and public holidays",
+  "facts": [
+   {
+    "label": "Doctor",
+    "value": "Dr Park Kibeom, chief doctor"
+   },
+   {
+    "label": "Saturday",
+    "value": "10:00–16:00"
+   },
+   {
+    "label": "Parking",
+    "value": "In the building"
+   },
+   {
+    "label": "International patients",
+    "value": "Coordinator and interpretation in English, Chinese and Japanese, per the clinic"
+   },
+   {
+    "label": "Also known as",
+    "value": "Cheongdam The Cell Clinic (청담더셀의원)"
+   }
+  ],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "Park Kibeom",
+    "koName": "박기범",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Regenerative care",
+    "text": "Stem-cell and blood-derived programmes, assessed at consultation.",
+    "items": "CGP stem cell · SVF (adipose-derived) · PRF · PRP · IV therapy · Hyperbaric oxygen"
+   },
+   {
+    "title": "Lifting",
+    "text": "Ultrasound, radiofrequency and microwave devices for the face and body.",
+    "items": "Ultherapy Prime · Thermage FLX · Sofwave · ONDA · Virtue RF"
+   },
+   {
+    "title": "Injectables",
+    "text": "Collagen stimulators, skin boosters, filler and toxin.",
+    "items": "Sculptra · Juvelook · Gouri · Rejuran · Re2O · Revive · Xeomin · Hyaluronic acid filler · V-OLET"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Video pre-consultation",
+    "text": "Your condition and goals are discussed by video before you travel."
+   },
+   {
+    "title": "Interpretation",
+    "text": "Language support is provided through consultation and treatment."
+   },
+   {
+    "title": "Schedule planning",
+    "text": "Visits are planned around your stay; appointments are by reservation."
+   },
+   {
+    "title": "Aftercare from home",
+    "text": "The clinic continues to answer questions about your progress after you return home."
+   }
+  ],
+  "faq": [],
+  "photoSource": null,
+  "website": "https://cheongdamthecell.com",
+  "languages": [
+   "English",
+   "Chinese",
+   "Japanese"
+  ],
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "sofwave",
+   "onda",
+   "sculptra",
+   "juvelook",
+   "rejuran",
+   "dermal-filler",
+   "skin-botox",
+   "jaw-botox",
+   "forehead-botox",
+   "crows-feet-botox",
+   "trap-botox",
+   "body-fat-injection"
+  ]
+ },
+ {
+  "slug": "balancelab",
+  "name": "Balance Lab Clinic",
+  "koName": "밸런스랩의원",
+  "area": "sinsa",
+  "areaLine": "Sinsa · Gangnam-gu, Seoul",
+  "field": "Face and neck lifting (thread, device and surgical), liposuction and fat grafting, injectables, and a medical weight-management centre.",
+  "tagline": "Lifting and body-contouring clinic run with board-certified plastic surgeons and an internist.",
+  "lead": "On the 3rd and 4th floors of the Dongwon Building on Dosan-daero, in front of Sinsa Station exit 8. Three plastic surgeons, a general surgeon and an internal-medicine specialist are listed; the clinic also runs a weight-management centre.",
+  "specialties": [
+   "Facelift",
+   "Mini lift",
+   "Neck lift",
+   "Thread lift",
+   "Liposuction",
+   "Fat grafting",
+   "Lifting devices",
+   "Skin boosters",
+   "Weight management"
+  ],
+  "address": "3F–4F, Dongwon Building, 109 Dosan-daero, Gangnam-gu, Seoul",
+  "nearestStation": "Sinsa Station, exit 8 (Line 3 · Shinbundang Line)",
+  "hours": "Mon–Fri 10:00–20:00 · Sat 10:00–16:30 · Closed Sun",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Three plastic surgery board, one general surgery, one internal medicine"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Sinsa, exit 8 · in front of the exit"
+   },
+   {
+    "label": "Saturday",
+    "value": "10:00–16:30"
+   },
+   {
+    "label": "Parking",
+    "value": "Valet parking behind the building"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/balancelab-lobby.webp",
+   "alt": "Lobby and reception at Balance Lab Clinic",
+   "caption": "Lobby · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/balancelab-reception.webp",
+    "alt": "Reception desk at Balance Lab Clinic"
+   },
+   {
+    "src": "/img/photo/partners/balancelab-corridor.webp",
+    "alt": "Corridor at Balance Lab Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Leem Soo-seong",
+    "koName": "임수성",
+    "board": "Plastic surgery",
+    "boardNote": "The clinic's site states that Dr Leem is a board-certified plastic surgeon."
+   },
+   {
+    "name": "Lee Jang-won",
+    "koName": "이장원",
+    "board": "Plastic surgery",
+    "boardNote": "The clinic's site states that Dr Lee is a board-certified plastic surgeon."
+   },
+   {
+    "name": "Kim Jae-hoon",
+    "koName": "김재훈",
+    "board": "Plastic surgery",
+    "boardNote": "The clinic's site states that Dr Kim is a board-certified plastic surgeon."
+   },
+   {
+    "name": "Kang Min-koo",
+    "koName": "강민구",
+    "board": "Internal medicine",
+    "boardNote": "The clinic's site states that Dr Kang is a board-certified internist; he leads the weight-management side, not surgery."
+   },
+   {
+    "name": "Shin A-reum",
+    "koName": "신아름",
+    "board": "General surgery",
+    "boardNote": "The clinic's site states that Dr Shin is a board-certified general surgeon."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Surgical lifting",
+    "text": "Mini lift, SMAS facelift, neck lift, double-chin and neck-line surgery, brow and forehead lifts, and revision lifting.",
+    "items": "Mini lift · SMAS facelift · Neck lift · Endoscopic forehead lift · Lower brow lift"
+   },
+   {
+    "title": "Thread and device lifting",
+    "text": "Thread lifting and ultrasound/radiofrequency devices.",
+    "items": "APTOS threads · Thread lifting · Ultherapy Prime · Thermage · Onda"
+   },
+   {
+    "title": "Body contouring",
+    "text": "Liposuction, liposuction revision, face liposuction, abdominal lifts and fat grafting.",
+    "items": "Liposuction · Face liposuction · Buccal fat removal · Abdominoplasty · Fat grafting"
+   },
+   {
+    "title": "Injectables and boosters",
+    "text": "Fillers and skin boosters.",
+    "items": "Rejuran · Juvelook · Exosome ASCE+ · Potenza · Re2O · Lip filler · Body filler"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://balancelab.kr/sub/interior.php",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "thread-lift",
+   "ultherapy",
+   "thermage",
+   "onda",
+   "liposuction",
+   "rejuran",
+   "juvelook",
+   "exosome",
+   "potenza",
+   "dermal-filler",
+   "lip-filler"
+  ],
+  "website": "https://balancelab.kr/",
+  "languages": [],
+  "category": "surgery"
+ },
+ {
+  "slug": "vc-plastic",
+  "name": "VC Plastic Surgery",
+  "koName": "VC성형외과의원",
+  "area": "cheongdam",
+  "areaLine": "Cheongdam · Gangnam-gu, Seoul",
+  "category": "surgery",
+  "field": "Eye and lower-face surgery and liposuction, plus device lifting, skin boosters, fillers and toxin under one roof.",
+  "tagline": "A Cheongdam plastic surgery clinic led by a board-certified plastic surgeon.",
+  "lead": "A plastic surgery clinic on Apgujeong-ro 80-gil in Cheongdam-dong. The clinic says a board-certified plastic surgeon does the consultation, surgery and follow-up himself, and that waiting, consultation, treatment and recovery take place in one private space.",
+  "specialties": [
+   "Under-eye fat repositioning",
+   "Lower blepharoplasty",
+   "Double eyelid",
+   "Double chin",
+   "Liposuction",
+   "Lifting",
+   "Skin boosters",
+   "Filler",
+   "Botox"
+  ],
+  "address": "2F–3F, 31 Apgujeong-ro 80-gil, Gangnam-gu, Seoul (Cheongdam-dong)",
+  "nearestStation": null,
+  "hours": "Mon, Wed, Thu 10:00–19:00 · Tue, Fri 10:00–20:00 · Lunch 13:00–14:00 · Sat 10:00–16:30",
+  "facts": [
+   {
+    "label": "Doctor",
+    "value": "Dr Choi Minseok, plastic surgery board"
+   },
+   {
+    "label": "Saturday",
+    "value": "10:00–16:30"
+   },
+   {
+    "label": "Late days",
+    "value": "Tue and Fri until 20:00"
+   },
+   {
+    "label": "Anaesthesia",
+    "value": "Sedation for eye and double-chin surgery, per the clinic"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/vc-plastic-reception.webp",
+   "alt": "Reception at VC Plastic Surgery",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/vc-plastic-room.webp",
+    "alt": "Private lounge at VC Plastic Surgery"
+   },
+   {
+    "src": "/img/photo/partners/vc-plastic-corridor.webp",
+    "alt": "Corridor at VC Plastic Surgery"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Choi Minseok",
+    "koName": "최민석",
+    "board": "Plastic surgery",
+    "boardNote": "A board-certified plastic surgeon, trained at Asan Medical Center according to the clinic. Any licensed physician in Korea may perform cosmetic procedures, so the board is worth checking; here it is on the record."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Eye surgery",
+    "text": "Under-eye fat repositioning with septum reinforcement, lower blepharoplasty with midface lift, and double eyelid surgery (incisional or non-incisional).",
+    "items": "Under-eye fat repositioning · Lower blepharoplasty · Midface lift · Double eyelid"
+   },
+   {
+    "title": "Lower face and body",
+    "text": "A ten-step double-chin procedure under sedation, and manual liposuction combined with laser skin tightening.",
+    "items": "Double-chin repositioning · Liposuction"
+   },
+   {
+    "title": "Devices",
+    "text": "Ultrasound, radiofrequency and laser devices for lifting, pigment, scars and hair removal.",
+    "items": "Ultherapy Prime · Thermage FLX · Potenza · Finewave · Dermashine · Blue toning · Hyperbaric oxygen chamber"
+   },
+   {
+    "title": "Injectables and threads",
+    "text": "Skin boosters, fillers, toxin, fat-dissolving injections and thread lifting.",
+    "items": "Rejuran · Juvelook · Re2O · Radiesse · SkinVive · Exosome · Restylane · Belotero · Juvederm · Neuramis · Coretox · Xeomin · V-OLET · Thread lift"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://vcps.kr",
+  "website": "https://vcps.kr",
+  "languages": [],
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "under-eye-fat-repositioning",
+   "double-eyelid-incision",
+   "double-eyelid-non-incision",
+   "liposuction",
+   "ultherapy",
+   "thermage",
+   "potenza",
+   "rejuran",
+   "juvelook",
+   "skinvive",
+   "exosome",
+   "dermal-filler",
+   "jaw-botox",
+   "thread-lift",
+   "double-chin-injection",
+   "laser-hair-removal"
+  ]
+ },
+ {
+  "slug": "mod-dental",
+  "name": "MODE Dental Clinic Gangnam",
+  "koName": "모드치과의원 강남",
+  "area": "gangnam",
+  "areaLine": "Sinnonhyeon · Seocho-gu, Seoul",
+  "field": "Cosmetic and general dentistry with a focus on laminate veneers; also whitening, orthodontics, implants, check-ups, cavity treatment and wisdom-tooth extraction.",
+  "tagline": "A laminate-focused dental clinic near Sinnonhyeon, opened in October 2026.",
+  "lead": "A dental clinic on the fifth floor of a building on Gangnam-daero that opened in October 2026. The clinic says it works by appointment only, shows a wax-up and mock-up of the planned shape before treatment, and goes ahead only once you have agreed.",
+  "specialties": [
+   "Laminate veneers",
+   "Whitening",
+   "Orthodontics",
+   "Implants",
+   "Check-ups",
+   "Cavity treatment",
+   "Wisdom teeth"
+  ],
+  "address": "5F, 475 Gangnam-daero, Seocho-gu, Seoul",
+  "nearestStation": "Sinnonhyeon Station, exit 2",
+  "hours": "Mon, Wed, Fri 10:00–19:00 · Tue, Thu 10:00–21:00 · Sat 10:00–14:00, no lunch break · Weekday lunch 13:00–14:30 · Closed Sun and public holidays",
+  "facts": [
+   {
+    "label": "Lead dentist",
+    "value": "Dr Park Jeongho"
+   },
+   {
+    "label": "Late hours",
+    "value": "Tue and Thu until 21:00"
+   },
+   {
+    "label": "Booking",
+    "value": "Appointment only"
+   },
+   {
+    "label": "Foreign-language contact",
+    "value": "WhatsApp (global), Japanese LINE, WeChat"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/mod-dental-private-room.webp",
+   "alt": "Private treatment room at MODE Dental Clinic Gangnam",
+   "caption": "Private treatment room · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/mod-dental-treatment-area.webp",
+    "alt": "Treatment area at MODE Dental Clinic Gangnam"
+   },
+   {
+    "src": "/img/photo/partners/mod-dental-corridor.webp",
+    "alt": "Glass corridor to the treatment rooms at MODE Dental Clinic Gangnam"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Park Jeongho",
+    "koName": "박정호",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Baek Jina",
+    "koName": "백진아",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Laminate veneers",
+    "text": "Veneers planned with photo analysis, a wax-up and a mock-up before treatment, including re-treatment of older veneers.",
+    "items": "Lithium disilicate · Porcelain · Resin hybrid · Zirconia"
+   },
+   {
+    "title": "Whitening",
+    "text": "The cause of discolouration and any existing crowns or fillings are checked first.",
+    "items": "Whitening · Non-vital tooth whitening"
+   },
+   {
+    "title": "Orthodontics",
+    "text": "Fixed braces and clear aligners.",
+    "items": "Metal · Ceramic · Self-ligating · Clear aligners"
+   },
+   {
+    "title": "General dentistry",
+    "text": "Routine and restorative care.",
+    "items": "Check-ups · Cavity treatment · Implants · Wisdom-tooth extraction"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Consultation and diagnosis",
+    "text": "Photos, examination and an explanation of what treatment is and is not needed."
+   },
+   {
+    "title": "Preview",
+    "text": "A wax-up and mock-up show the planned shape before any work starts."
+   },
+   {
+    "title": "Treatment",
+    "text": "Goes ahead once you have understood and agreed to the plan."
+   },
+   {
+    "title": "Aftercare",
+    "text": "Follow-up under the clinic's warranty programme."
+   }
+  ],
+  "faq": [],
+  "photoSource": "https://modedentalclinic.com/facilities/",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "laminate-veneers",
+   "teeth-whitening",
+   "dental-implant"
+  ],
+  "website": "https://modedentalclinic.com/",
+  "languages": [
+   "Japanese"
+  ],
+  "category": "dental"
+ },
+ {
+  "slug": "mind-dental-ansan",
+  "name": "Mind Dental Clinic",
+  "koName": "마인드치과의원",
+  "area": "ansan",
+  "areaLine": "Gojan-dong · Danwon-gu, Ansan, Gyeonggi",
+  "field": "General and cosmetic dentistry: implants, laminate veneers, whitening, crowns, root canal, gum and jaw-joint treatment.",
+  "tagline": "A multi-dentist practice in Ansan with implant, prosthodontic and endodontic dentists.",
+  "lead": "A dental clinic in Ansan, open since 2018, a short walk from Jungang Station. The clinic lists seven dentists across implant, prosthetic and conservative care, and says the lead dentist plans and places implants himself. Open seven days.",
+  "specialties": [
+   "Implants",
+   "Laminate veneers",
+   "Whitening",
+   "Crowns and bridges",
+   "Root canal",
+   "Gum treatment",
+   "Jaw joint"
+  ],
+  "address": "4F, Central Tower, 72 Gojan-ro, Danwon-gu, Ansan, Gyeonggi-do",
+  "nearestStation": "Jungang Station, exit 1 (Line 4 / Suin-Bundang Line) · about 500 m",
+  "hours": "Mon–Thu 10:00–20:00 · Fri 10:00–18:00 · Sat, Sun and public holidays 10:00–16:00 · Lunch 13:00–14:00",
+  "facts": [
+   {
+    "label": "Dentists",
+    "value": "7 listed"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Jungang, exit 1 · about 500 m"
+   },
+   {
+    "label": "Weekends",
+    "value": "Sat, Sun and holidays 10:00–16:00"
+   },
+   {
+    "label": "Parking",
+    "value": "Basement car park in the building"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/mind-dental-ansan-lobby.webp",
+   "alt": "Reception and waiting area at Mind Dental Clinic, Ansan",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/mind-dental-ansan-room.webp",
+    "alt": "Treatment chairs at Mind Dental Clinic, Ansan"
+   },
+   {
+    "src": "/img/photo/partners/mind-dental-ansan-private-room.webp",
+    "alt": "Private treatment room at Mind Dental Clinic, Ansan"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Yang Jaemin",
+    "koName": "양재민",
+    "board": "Advanced general dentistry",
+    "boardNote": "The site lists him as a Ministry of Health and Welfare certified specialist in advanced general dentistry (통합치의학)."
+   },
+   {
+    "name": "Lee Dongwon",
+    "koName": "이동원",
+    "board": "Advanced general dentistry",
+    "boardNote": "The site lists him as a Ministry of Health and Welfare certified specialist in advanced general dentistry (통합치의학)."
+   },
+   {
+    "name": "Lee Junghwa",
+    "koName": "이정화",
+    "board": "Conservative dentistry; advanced general dentistry",
+    "boardNote": "The site lists Ministry of Health and Welfare certification in conservative dentistry and in advanced general dentistry."
+   },
+   {
+    "name": "Joo Sungwoo",
+    "koName": "주성우",
+    "board": "Prosthodontics; advanced general dentistry",
+    "boardNote": "The site lists Ministry of Health and Welfare certification in prosthodontics and in advanced general dentistry."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Implants",
+    "text": "Implant placement, including guided surgery, bone grafting and sedation.",
+    "items": "Same-day implant · Navigation implant · Bone graft · Full-arch implant vs denture · Sedation implant"
+   },
+   {
+    "title": "Cosmetic dentistry",
+    "text": "Veneers, reshaping, whitening and crowns.",
+    "items": "No-prep laminate (Zero Lami) · Tooth reshaping · One-day whitening · Cosmetic crowns"
+   },
+   {
+    "title": "General care",
+    "text": "Treatment aimed at keeping natural teeth.",
+    "items": "Cavity treatment · Root canal · Gum treatment · Jaw-joint therapy"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "photoSource": "https://minddental.co.kr/about-hospital/facilities/",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "dental-implant",
+   "laminate-veneers",
+   "teeth-whitening"
+  ],
+  "website": "https://minddental.co.kr/",
+  "languages": [],
+  "category": "dental"
+ },
+ {
+  "slug": "rare-derm",
+  "name": "Rare Dermatology Clinic",
+  "koName": "레어피부과의원",
+  "area": "cheongdam",
+  "areaLine": "Cheongdam · Gangnam-gu, Seoul",
+  "field": "Non-surgical dermatology: lifting devices, skin boosters, injectables, thread lifts, body contouring and laser work.",
+  "tagline": "Single-doctor dermatology with consultations in English.",
+  "lead": "A dermatology clinic on the third floor of the Wolfgang Steakhouse building in Cheongdam, about five minutes on foot from Apgujeong Rodeo Station. The clinic says Dr Kim leads every first consultation in English and performs the treatments herself, except HydraFacial and medical facials.",
+  "specialties": [
+   "Lifting",
+   "Skin boosters",
+   "Botox",
+   "Filler",
+   "Thread lift",
+   "Body contouring",
+   "Laser"
+  ],
+  "address": "3F, 21 Seolleung-ro 152-gil, Gangnam-gu, Seoul",
+  "nearestStation": "Apgujeong Rodeo Station, exit 4 (Suin-Bundang Line) · about 5 minutes on foot",
+  "hours": "Mon–Fri 10:00–19:00 (lunch 13:00–14:00) · Sat 10:00–16:00",
+  "facts": [
+   {
+    "label": "Doctor",
+    "value": "Dr Kim Dong Young, dermatology board"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Apgujeong Rodeo, exit 4 · 5 minutes"
+   },
+   {
+    "label": "Language",
+    "value": "Doctor consults in English; team replies in English on Instagram, WhatsApp and LINE"
+   },
+   {
+    "label": "International patients",
+    "value": "Registered with the Ministry of Health and Welfare to treat international patients"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/rare-derm-reception.webp",
+   "alt": "Reception at Rare Dermatology Clinic, Cheongdam",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/rare-derm-room.webp",
+    "alt": "Private treatment room at Rare Dermatology Clinic"
+   },
+   {
+    "src": "/img/photo/partners/rare-derm-consultation.webp",
+    "alt": "Consultation room at Rare Dermatology Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Kim Dong Young",
+    "koName": "김동영",
+    "board": "Dermatology",
+    "boardNote": "A board-certified dermatologist, which is not a given in Korean aesthetic clinics — any licensed physician may perform these treatments regardless of their board. The site states she trained and holds a PhD in dermatology at Seoul National University."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting",
+    "text": "Ultrasound and radiofrequency lifting, and thread lifts.",
+    "items": "Ultherapy Prime · Thermage FLX · Sofwave · ONDA · Aptos thread lift"
+   },
+   {
+    "title": "Skin boosters and injectables",
+    "text": "Boosters, toxin and fillers.",
+    "items": "HILO WAVE · Re2O (Elravie) · Juvelook · Rejuran · Anti-wrinkle injections · Dermal filler · Radiesse"
+   },
+   {
+    "title": "Laser and RF",
+    "text": "Tone, texture and resurfacing.",
+    "items": "Potenza · PicoSure · Clarity II · CO2 laser"
+   },
+   {
+    "title": "Body, skin care and regeneration",
+    "text": "Body contouring, facials performed by skin therapists, and an exosome-based programme from your own blood.",
+    "items": "ONDA Body · RareFit injection · HydraFacial · Medical facials · MCT MetaCell"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Consultation",
+    "text": "Dr Kim discusses your concerns in English and examines your skin, with skin imaging."
+   },
+   {
+    "title": "Practical details",
+    "text": "A clinic coordinator then goes through the practical side of the plan."
+   },
+   {
+    "title": "Treatment",
+    "text": "Performed by Dr Kim, except HydraFacial and medical facials."
+   },
+   {
+    "title": "Aftercare",
+    "text": "Aftercare instructions by text or messenger; you can message the team after returning home."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do I need to speak Korean?",
+    "a": "No. The clinic says the dermatologist consults in English herself and the team answers in English on Instagram, WhatsApp and LINE."
+   },
+   {
+    "q": "Do I need to choose a treatment before the consultation?",
+    "a": "No. The clinic says you can come with a concern and the doctor explains which options may suit you, including whether treatment is needed at all."
+   }
+  ],
+  "photoSource": "https://raredermatology.com/",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "sofwave",
+   "onda",
+   "thread-lift",
+   "juvelook",
+   "rejuran",
+   "dermal-filler",
+   "forehead-botox",
+   "crows-feet-botox",
+   "potenza",
+   "exosome"
+  ],
+  "website": "https://raredermatology.com/",
+  "languages": [
+   "English"
+  ],
+  "category": "skin",
+  "arranged": true
+ },
+ {
+  "slug": "classone",
+  "name": "Class One Clinic",
+  "koName": "클래스원의원",
+  "area": "gangnam",
+  "areaLine": "Gangnam Station · Gangnam-gu, Seoul",
+  "field": "Non-surgical aesthetic clinic: lifting devices, skin boosters, fillers and laser work, planned after a skin scan. No surgery.",
+  "tagline": "A doctor-led skin clinic one minute from Gangnam Station exit 1, open seven days.",
+  "lead": "An aesthetic clinic on the 10th floor of Mijin Plaza, the Starbucks building at Gangnam Station exit 1. The clinic says it scans the skin first and a doctor confirms every plan, and that its staff speak English, with help in several other languages.",
+  "specialties": [
+   "Lifting",
+   "Skin boosters",
+   "Filler",
+   "Body lifting",
+   "Pigment",
+   "Hair removal"
+  ],
+  "address": "10F Mijin Plaza, 390 Gangnam-daero, Gangnam-gu, Seoul",
+  "nearestStation": "Gangnam Station, exit 1 (Line 2) · 1 minute",
+  "hours": "Mon–Fri 10:00–20:00 · Sat 10:00–17:00 · Sun 10:00–16:00 · no lunch break",
+  "facts": [
+   {
+    "label": "Doctors",
+    "value": "Six doctors, led by Dr Kim Jae-woo; Dr Hong Won-kyu is a board-certified dermatologist"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Gangnam, exit 1 · 1 minute"
+   },
+   {
+    "label": "Open",
+    "value": "Seven days, no lunch break"
+   },
+   {
+    "label": "International patients",
+    "value": "Registered under Korean law to receive international patients"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/classone-reception.webp",
+   "alt": "Class One Clinic reception desk",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/classone-lounge.webp",
+    "alt": "Patient lounge at Class One Clinic"
+   },
+   {
+    "src": "/img/photo/partners/classone-waiting-room.webp",
+    "alt": "Private waiting room at Class One Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Kim Jae-woo",
+    "koName": "김재우",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Hong Won-kyu",
+    "koName": "홍원규",
+    "board": "Dermatology",
+    "boardNote": "The clinic's site lists him as a board-certified dermatologist."
+   },
+   {
+    "name": "Han Ji Young",
+    "koName": "한지영",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board. The site says she speaks English and Chinese."
+   },
+   {
+    "name": "Sun Shan Liang",
+    "koName": "손선량",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Choi Se Eun",
+    "koName": "최세은",
+    "board": "Family medicine",
+    "boardNote": "The clinic's site lists her as a family medicine specialist."
+   },
+   {
+    "name": "Yoon Hyun-jung",
+    "koName": "윤현정",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting and firmness",
+    "text": "Ultrasound, radiofrequency and microwave lifting for the face and body.",
+    "items": "Ultherapy Prime · Thermage FLX · Onda · Oligio XM · XERF · Titanium · Shrink Universe · Volnewmer · Alltite"
+   },
+   {
+    "title": "Skin boosters and filler",
+    "text": "Boosters placed at different depths, plus filler and collagen stimulators.",
+    "items": "Crêpe injection · Rejuran · Juvelook · SkinVive · Radiesse · Synerjet"
+   },
+   {
+    "title": "Laser work",
+    "text": "Pigment, texture and hair-removal lasers.",
+    "items": "PicoHi · Pico Alex · Pastelle · Re:pot · V laser · Avio CO2 · Potenza · GentleMax Pro Plus"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Check in",
+    "text": "At reception on the 10th floor."
+   },
+   {
+    "title": "Skin scan",
+    "text": "About three minutes, no needles."
+   },
+   {
+    "title": "Talk to the doctor",
+    "text": "Goals, budget and flight date; the doctor sets the plan from the scan."
+   },
+   {
+    "title": "Treatment",
+    "text": "Same day for some treatments, with numbing cream before lifting and injections."
+   }
+  ],
+  "faq": [
+   {
+    "q": "What languages are spoken?",
+    "a": "The clinic says its staff speak English, and that it also helps in Chinese, Japanese, Thai, Indonesian and Vietnamese."
+   }
+  ],
+  "photoSource": "https://classoneclinicseoul.com/your-visit/",
+  "treatmentSlugs": [
+   "ultherapy",
+   "thermage",
+   "onda",
+   "oligio",
+   "xerf",
+   "shurink",
+   "potenza",
+   "laser-hair-removal",
+   "rejuran",
+   "juvelook",
+   "skinvive",
+   "dermal-filler"
+  ],
+  "website": "https://classoneclinic.com",
+  "languages": [
+   "English",
+   "Chinese",
+   "Japanese",
+   "Thai",
+   "Indonesian",
+   "Vietnamese"
+  ],
+  "category": "skin",
+  "checked": "2026-12-09",
+  "arranged": true
+ },
+ {
+  "slug": "da-myeongdong",
+  "name": "DA Clinic Myeongdong",
+  "koName": "명동더그랜드롯데호텔디에이의원",
+  "area": "myeongdong",
+  "areaLine": "Myeongdong · Jung-gu, Seoul",
+  "field": "Non-surgical aesthetic clinic: lifting devices, toxin and filler, laser, skin boosters and hair removal.",
+  "tagline": "A skin clinic on the 8th floor of THE GRAND LOTTE SEOUL hotel.",
+  "lead": "Inside the hotel on Eulji-ro, reached by the lobby lift; you do not need to be a hotel guest. The clinic says it explains what it recommends and why, and that it does not push for same-day payment.",
+  "specialties": [
+   "Lifting",
+   "Botox",
+   "Filler",
+   "Skin boosters",
+   "Pigment",
+   "Redness",
+   "Acne",
+   "Hair removal"
+  ],
+  "address": "8F, THE GRAND LOTTE SEOUL, 30 Eulji-ro, Jung-gu, Seoul",
+  "nearestStation": "Euljiro 1-ga Station, exit 5 or 6 (Line 2), 3 minutes · Myeongdong Station, exit 8 (Line 4), 5 minutes",
+  "hours": "Mon–Fri 10:00–21:00 · Sat–Sun 10:00–19:00 · Public holidays 10:00–17:00",
+  "facts": [
+   {
+    "label": "Location",
+    "value": "8th floor, THE GRAND LOTTE SEOUL hotel"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Euljiro 1-ga, exit 5 or 6 · 3 minutes"
+   },
+   {
+    "label": "Weekends",
+    "value": "Sat–Sun 10:00–19:00"
+   },
+   {
+    "label": "Doctors",
+    "value": "Five listed, led by Dr Kwon Si-jin"
+   }
+  ],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "Kwon Si-jin",
+    "koName": "권시진",
+    "photo": "/img/photo/partners/da-myeongdong-dr-kwon.webp",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Moon Ji-eun",
+    "koName": "문지은",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Yoon Ju-hyeon",
+    "koName": "윤주현",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Beom-seok",
+    "koName": "김범석",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
+    "name": "Kim Seong-min",
+    "koName": "김성민",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Lifting and firmness",
+    "text": "Ultrasound and radiofrequency lifting, and thread lifting.",
+    "items": "Ultherapy Prime · Sofwave · Shurink Universe · LinearZ · Thermage FLX · XERF · Density · InMode · Volnewmer · Onda · Titanium"
+   },
+   {
+    "title": "Toxin and filler",
+    "text": "Toxin for expression lines and the jaw, filler and collagen stimulators.",
+    "items": "Botox · Filler · Juvelook Volume · Radiesse · Sculptra"
+   },
+   {
+    "title": "Skin and laser",
+    "text": "Pigment, redness, acne, pores and scars, tattoo and mole removal.",
+    "items": "PicoSure Pro · PicoPlus · Clarity II · Derma V · Agnes · Potenza"
+   },
+   {
+    "title": "Boosters and hair removal",
+    "text": "Skin boosters, plus laser hair removal for men and women.",
+    "items": "Rejuran · Juvelook Skin · Water Glow · Novastem · GentleMax Pro Plus"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Pre-arrival intake",
+    "text": "Send your concerns and travel dates online; the clinic separates what can be done on the day from what is better left for a later visit."
+   },
+   {
+    "title": "Skin check and consultation",
+    "text": "The first visit includes about 30–40 minutes of skin analysis and one-to-one consultation."
+   },
+   {
+    "title": "Plan around your departure",
+    "text": "Treatments that need recovery are placed early in the trip, lighter ones later."
+   },
+   {
+    "title": "Follow-up",
+    "text": "A note the next day, and check-ins at 30 and 90 days."
+   }
+  ],
+  "faq": [],
+  "photoSource": "https://daclinicmd.com/en/about",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "ultherapy",
+   "sofwave",
+   "shurink",
+   "thermage",
+   "xerf",
+   "density",
+   "onda",
+   "thread-lift",
+   "jaw-botox",
+   "dermal-filler",
+   "juvelook",
+   "sculptra",
+   "pico-toning",
+   "potenza",
+   "mole-removal",
+   "rejuran",
+   "water-glow-injection",
+   "laser-hair-removal"
+  ],
+  "website": "https://daclinicmd.com/en",
+  "languages": [],
+  "category": "skin",
+  "arranged": true
+ },
+ {
+  "slug": "ceramic-dental",
+  "name": "Ceramic Dental Clinic",
+  "koName": "세라믹치과의원",
+  "area": "gangnam",
+  "areaLine": "Nonhyeon · Gangnam-gu, Seoul",
+  "field": "Orthodontics (including clear aligners), laminate veneers, implants and gum treatment, general dentistry and jaw-joint care.",
+  "tagline": "A dental clinic where each treating dentist is a board-certified specialist.",
+  "lead": "A three-dentist clinic 30 m from Hakdong Station exit 9. The clinic says the dentist who examines you also treats you, and that each works in their own specialty: orthodontics, periodontics, and advanced general dentistry.",
+  "specialties": [
+   "Orthodontics",
+   "Invisalign",
+   "Lingual braces",
+   "Laminate veneers",
+   "Implants",
+   "Gum treatment",
+   "Teeth whitening",
+   "Jaw joint"
+  ],
+  "address": "3F, K-Square Building, 207 Hakdong-ro, Gangnam-gu, Seoul",
+  "nearestStation": "Hakdong Station, exit 9 (Line 7) · 30 m",
+  "hours": "Mon, Wed, Fri 10:00–19:00 · Tue, Thu 10:00–21:00 · Sat 10:00–14:00 · Lunch 13:00–14:30 (none on Sat) · Closed Sun and public holidays",
+  "facts": [
+   {
+    "label": "Dentists",
+    "value": "Three, all board-certified specialists"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Hakdong, exit 9 · 30 m"
+   },
+   {
+    "label": "Late hours",
+    "value": "Tue and Thu until 21:00"
+   },
+   {
+    "label": "International patients",
+    "value": "Registered foreign-patient facility (Ministry of Health and Welfare)"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/ceramic-dental-waiting.webp",
+   "alt": "Waiting area at Ceramic Dental Clinic",
+   "caption": "Waiting area · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/ceramic-dental-room.webp",
+    "alt": "Corridor and treatment chairs at Ceramic Dental Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Kim Sun-min",
+    "koName": "김선민",
+    "photo": "/img/photo/partners/ceramic-dental-dr-kim.webp",
+    "board": "Orthodontics",
+    "boardNote": "The clinic's site states that Dr Kim is a board-certified orthodontist (Ministry of Health and Welfare). He trained at Tokyo Medical and Dental University and consults in Japanese."
+   },
+   {
+    "name": "Ahn Il-seop",
+    "koName": "안일섭",
+    "board": "Periodontics",
+    "boardNote": "The clinic's site states that Dr Ahn is board-certified in periodontics and in advanced general dentistry (Ministry of Health and Welfare)."
+   },
+   {
+    "name": "Lee Jae-yong",
+    "koName": "이재용",
+    "board": "Advanced general dentistry",
+    "boardNote": "The clinic's site states that Dr Lee is board-certified in advanced general dentistry (Ministry of Health and Welfare)."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Orthodontics",
+    "text": "Braces for adults, teens and children, including re-treatment after relapse.",
+    "items": "Invisalign / clear aligners · Lingual and combination braces · Ceramic braces"
+   },
+   {
+    "title": "Front teeth",
+    "text": "Laminate veneers with no or minimal tooth reduction, crowns and whitening.",
+    "items": "Laminate veneers (Ceranate) · Front-tooth crowns · Teeth whitening · Gummy-smile treatment"
+   },
+   {
+    "title": "Implants and gums",
+    "text": "Implants, bone grafting and sinus lift, gum grafting and periodontal treatment.",
+    "items": "Implants · Bone graft · Sinus lift · Gum graft · Scaling"
+   },
+   {
+    "title": "General and jaw joint",
+    "text": "Cavities, inlays, crowns, root canals, wisdom teeth, TMJ and grinding.",
+    "items": "Resin · Inlay · Crown · Root canal · TMJ · Botox for grinding"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Photo consultation first",
+    "text": "Before you come, you can send photos by KakaoTalk, LINE or WhatsApp for a rough direction and timeline."
+   },
+   {
+    "title": "Examination",
+    "text": "Face and mouth photos, X-rays and an intraoral scan; an orthodontic consultation takes about an hour."
+   },
+   {
+    "title": "Explanation the same day",
+    "text": "Cause, method, duration, limits, alternatives and cost are explained on screen."
+   },
+   {
+    "title": "Consultation only is fine",
+    "text": "You do not have to start treatment on the first day."
+   }
+  ],
+  "faq": [],
+  "photoSource": "https://www.ceramicdental.co.kr/",
+  "checked": "2026-12-09",
+  "treatmentSlugs": [
+   "invisalign",
+   "laminate-veneers",
+   "teeth-whitening",
+   "dental-implant"
+  ],
+  "website": "https://www.ceramicdental.co.kr/",
+  "languages": [
+   "English",
+   "Japanese"
+  ],
+  "category": "dental",
+  "arranged": true
+ },
+ {
+  "slug": "lineon",
+  "name": "LINE ON Clinic",
+  "koName": "라인온의원",
+  "area": "gangnam",
+  "areaLine": "Gangnam Station · Gangnam-gu, Seoul",
+  "field": "Body and face contouring: liposuction, fat transfer, Renuvion, plus fillers, thread lifting and skin treatments.",
+  "tagline": "Liposuction, fat transfer and contouring, 30 seconds from Gangnam Station exit 3.",
+  "lead": "A contouring clinic on the 7th floor of the Krispy Kreme building at Gangnam Station exit 3, opened on 5 October 2026. The clinic says it is registered with Seoul to receive international patients, and that you can send photos before you travel to hear what is possible and plan the schedule.",
+  "specialties": [
+   "Liposuction",
+   "Fat transfer",
+   "Renuvion",
+   "Filler",
+   "Thread lifting",
+   "Skin boosters"
+  ],
+  "address": "7F, 376 Gangnam-daero, Gangnam-gu, Seoul",
+  "nearestStation": "Gangnam Station, exit 3 · 30 seconds on foot",
+  "hours": "Mon–Wed 10:00–19:00 · Thu–Fri 10:00–21:00 · Sat 10:00–17:00 · Closed Sun",
+  "facts": [
+   {
+    "label": "Doctor",
+    "value": "Dr Oh Hae Seok, medical director"
+   },
+   {
+    "label": "Nearest station",
+    "value": "Gangnam, exit 3 · 30 seconds"
+   },
+   {
+    "label": "Late opening",
+    "value": "Thu–Fri until 21:00"
+   },
+   {
+    "label": "International patients",
+    "value": "Registered with Seoul (No. M-2026-01-08-709648)"
+   }
+  ],
+  "hero": {
+   "src": "/img/photo/partners/lineon-reception.webp",
+   "alt": "LINE ON Clinic reception",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/lineon-lounge.webp",
+    "alt": "Lounge at LINE ON Clinic"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Oh Hae Seok",
+    "koName": "오해석",
+    "photo": "/img/photo/partners/lineon-dr-oh.webp",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Liposuction",
+    "text": "Arms, abdomen, thighs, flanks and face.",
+    "items": "Area liposuction · face liposuction · Heo-line-on"
+   },
+   {
+    "title": "Fat transfer and Renuvion",
+    "text": "Fat grafting to breast, hip and face; helium-plasma skin tightening alongside or on its own.",
+    "items": "Breast fat graft · hip and hip-dip · face fat graft · Renuvion body · Renuvion face and neck"
+   },
+   {
+    "title": "Face and skin",
+    "text": "Filler, threads and skin treatments.",
+    "items": "Face filler · LSCO · Radiesse · thread lifting · XERF · PRP · Rejuran · skin botox · Potenza"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Send photos first",
+    "text": "Send photos and the look you want by KakaoTalk or LINE (Japanese page) to hear what is possible and plan dates."
+   },
+   {
+    "title": "Consultation and same-day surgery",
+    "text": "Surgery is possible on the day of consultation; discharge is 2–3 hours after."
+   },
+   {
+    "title": "Stitch removal",
+    "text": "On day 7 or 14, depending on the procedure."
+   },
+   {
+    "title": "Follow-up",
+    "text": "Checks around 1, 2 and 3 months, fitted to your trips to Korea."
+   }
+  ],
+  "faq": [],
+  "photoSource": "https://lineonclinic.com",
+  "treatmentSlugs": [
+   "liposuction",
+   "dermal-filler",
+   "thread-lift",
+   "xerf",
+   "rejuran",
+   "skin-botox",
+   "potenza"
+  ],
+  "website": "https://lineonclinic.com",
+  "languages": [],
+  "category": "surgery",
+  "checked": "2026-12-09",
+  "arranged": true
  }
 ];
 
 export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === slug);
 export const partnersFor = (treatment: string) => PARTNERS.filter((p) => p.treatmentSlugs.includes(treatment));
+// 코메디 사이트에 병원 쪽(/clinics/<slug>)이 있는 곳. 나머지 협력 병원은 kbp+name 으로 코메디 방문 신청을 연다.
+const ON_COMEDI = new Set(["aurora", "lunn", "clear-seoul-eye", "boncure", "lewell", "cell365well", "bona", "blanc", "jryn-eye"]);
 // 메종피브·바이탈은 코메디 병원 목록에 아직 없어(listed:false) 병원 외국인 사이트의 접수 쪽으로 보낸다.
 export const comediConsult = (slug: string, treatment?: string, lang: "en" | "ja" | "zh-Hant" = "en") =>
   slug === "maison-piv" ? "https://cheongdamlift.com/book/?utm_source=kbeautyprice" :
   // 바이탈은 7개 언어 사이트라 보는 언어의 예약 화면으로 보낸다.
   slug === "vital" ? `https://vitalplasticsurgery.com/${lang === "ja" ? "ja" : lang === "zh-Hant" ? "zh-TW" : "en"}/consultation/booking?utm_source=kbeautyprice` :
-  `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;
+  ON_COMEDI.has(slug)
+    ? `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`
+    : `https://koreabeautyconsultant.com/connect?lang=en&kbp=${slug}&name=${encodeURIComponent(partnerBySlug(slug)?.name ?? slug)}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;

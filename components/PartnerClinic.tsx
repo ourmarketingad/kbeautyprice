@@ -106,7 +106,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
     <div className={loc ? "wrap detail partner" : "wrap detail has-quote-bar partner"} lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="note">
-        <Link href={`${base}/clinics`}>{u.list}</Link> · {u.crumb}
+        <Link href={`${base}/clinics`}>{u.list}</Link> · {p.arranged ? "Clinic arranged through COMEDI (not yet a contracted partner) · Advertising information" : u.crumb}
       </p>
       <h1 className="detail-title">{p.name}</h1>
       <p className="sub">
