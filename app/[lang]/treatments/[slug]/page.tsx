@@ -1,3 +1,4 @@
+import { GUIDE_I18N, GUIDE_LANGS, type GuideLang } from "@/data/guides-i18n";
 import { SITE } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -310,6 +311,20 @@ export default async function LocalisedTreatment({ params }: Props) {
           </div>
         ))}
       </dl>
+
+      {/* 이 시술이 들어간 비교 글(일·번체·간체판만 있음) */}
+      {(GUIDE_LANGS as readonly string[]).includes(lang) &&
+        Object.keys(GUIDE_I18N).some((g) => g.split("-").includes(slug.split("-")[0])) && (
+          <ul className="term-list">
+            {Object.keys(GUIDE_I18N)
+              .filter((g) => g.split("-").includes(slug.split("-")[0]))
+              .map((g) => (
+                <li key={g}>
+                  <Link href={`/${lang}/guides/${g}`}>{GUIDE_I18N[g][lang as GuideLang].seoTitle}</Link>
+                </li>
+              ))}
+          </ul>
+        )}
 
       {related.length > 0 && (
         <>
