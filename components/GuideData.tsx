@@ -142,11 +142,46 @@ function Single({ slug }: { slug: string }) {
   );
 }
 
+// 리프팅 장비 3종을 같은 샷 수끼리 나란히. 3곳 이상이 공개한 정가 범위만(PRICES 가 이미 그 기준).
+const LIFT = ["ultherapy", "thermage", "shurink"];
+function LiftingCompare() {
+  const shots = [300, 600];
+  const rows = shots.flatMap((n) =>
+    LIFT.flatMap((slug) => {
+      const p = PRICES.find((r) => r.slug === slug && r.kind === "list" && r.spec.endsWith(`, ${n} shots`));
+      return p ? [{ n, p }] : [];
+    }),
+  );
+  // 글 첫 답(data/guides.ts)이 「같은 샷 수면 슈링크가 아래, 울쎄라·써마지는 겹침」이라고 쓴다.
+  // 가격을 새로 모아 그 말이 틀리게 되면 빌드를 멈춰 글을 고치게 한다.
+  for (const n of shots) {
+    const at = (slug: string) => rows.find((r) => r.n === n && r.p.slug === slug)?.p;
+    const [u, t, s] = LIFT.map(at);
+    if (!u || !t || !s || s.high >= Math.min(u.low, t.low) || u.low > t.high || t.low > u.high)
+      throw new Error(`ultherapy-vs-thermage-vs-shurink-cost: answer text no longer matches prices at ${n} shots`);
+  }
+  return (
+    <>
+      <p>Published regular prices, same shot count side by side:</p>
+      <Table
+        head={["Item", "Published range", "About (USD)", "Clinics", "VAT"]}
+        rows={rows.map(({ p }) => ({
+          key: p.spec,
+          item: itemCell(p),
+          cells: [range(p.low, p.high, won), range(p.low, p.high, usd), p.clinics, vatOf(p)],
+        }))}
+      />
+      <p>Other shot counts and event prices are on each treatment page.</p>
+    </>
+  );
+}
+
 const BY_SLUG: Record<string, () => React.ReactNode> = {
   "why-same-treatment-different-price": Spread,
   "is-the-lowest-price-the-final-price": EventVsList,
   "what-a-written-quote-should-include": Vat,
   "questions-before-you-pay": Vat,
+  "ultherapy-vs-thermage-vs-shurink-cost": LiftingCompare,
 };
 
 export default function GuideData({ slug, priceSlug }: { slug: string; priceSlug?: string }) {

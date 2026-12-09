@@ -156,7 +156,7 @@ export default async function TreatmentPage({ params }: Props) {
   const ask = (what: string) =>
     `${WHATSAPP}?text=${encodeURIComponent(`Hello, I saw "${what}" on KBeautyPrice and would like a written quote.`)}`;
   const reading = [
-    ...guides.filter((g) => g.slug.startsWith(t.slug.split("-")[0])),
+    ...guides.filter((g) => g.slug.split("-").includes(t.slug.split("-")[0])),
     ...guides.filter((g) =>
       ["why-same-treatment-different-price", "is-the-lowest-price-the-final-price"].includes(g.slug),
     ),

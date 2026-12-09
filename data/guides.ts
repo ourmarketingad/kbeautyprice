@@ -249,6 +249,60 @@ export const guides: Guide[] = [
     ],
   },
   {
+    slug: "ultherapy-vs-thermage-vs-shurink-cost",
+    group: "Published prices",
+    title: "Ultherapy vs Thermage vs Shurink: what each costs in Seoul, shot for shot",
+    seoTitle: "Ultherapy vs Thermage vs Shurink cost in Seoul",
+    answer:
+      "At the same shot count, the Shurink prices Seoul clinics publish sit far below Ultherapy and Thermage, and Ultherapy and Thermage ranges overlap. A shot is a different unit on each device, so the table compares packages, not value per shot. Which device suits you is for a doctor to decide.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        h: "Three devices, three different products",
+        p: [
+          "Ultherapy Prime (Merz) is a focused-ultrasound device with real-time imaging. Thermage FLX (Solta Medical) is a monopolar radiofrequency device. Shurink Universe (Classys, Korea) is a focused-ultrasound (HIFU) device. The prices below are for these named versions only; older versions and other brands are priced differently.",
+          "A shot is not the same unit across devices: 300 Thermage shots and 300 Ultherapy shots deliver different energy to different depths. Compare like with like, and do not divide by shots to find the better deal.",
+        ],
+      },
+      {
+        h: "Why the price gap is not a quality ranking",
+        p: [
+          "Cosmetic treatments are not covered by Korean national health insurance, so each clinic sets its own price. We do not know each clinic's costs, and a lower price does not tell you how a treatment will go for you.",
+          "What the data does show is that the gap between clinics is large for all three, so a written quote matters more than the device name.",
+        ],
+      },
+      {
+        h: "What to get in writing, whichever you choose",
+        items: [
+          "The exact device and version (for example, Ultherapy Prime rather than \"Ulthera\").",
+          "Shots per area: face, under the chin, neck or around the eyes.",
+          "Who performs it: ask whether a doctor performs the procedure.",
+          "Anaesthetic cream or sedation, and whether it costs extra.",
+          "Whether the total includes 10% VAT.",
+          "If you are offered two devices in one session, the price of each one separately.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is Thermage or Ultherapy cheaper in Seoul?",
+        a: "At 300 and 600 shots, the ranges Seoul clinics publish for the two overlap, so one clinic's Thermage can cost less than another clinic's Ultherapy. See the table on this page for the current ranges and clinic counts.",
+      },
+      {
+        q: "Can I compare the price per shot between devices?",
+        a: "No. A shot is a different unit on each device, so a lower price per shot does not mean a better deal.",
+      },
+      {
+        q: "Which one should I get?",
+        a: "We publish prices, not treatment advice. Whether any of these suits you, and how many shots, is for a doctor to decide at consultation.",
+      },
+      {
+        q: "Are event prices lower?",
+        a: "Sometimes. We show event ranges separately on each treatment page, and only when at least three clinics show one for the same item.",
+      },
+    ],
+  },
+  {
     slug: "ultherapy-300-shots-published-prices",
     group: "Published prices",
     title: "Ultherapy Prime 300 shots: what Seoul clinics publish",
