@@ -132,7 +132,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
               <a className="btn" href={wa}>
                 {u.askBtn}
               </a>
-              <a className="btn-line" href={loc ? comediConsult(p.slug, undefined, lang).replace("lang=en", lang === "ja" ? "lang=ja" : "lang=zh-tw") : comediConsult(p.slug)}>
+              <a className="btn-line" href={loc ? comediConsult(p.slug).replace("lang=en", lang === "ja" ? "lang=ja" : "lang=zh-tw") : comediConsult(p.slug)}>
                 {u.form}
               </a>
             </span>
@@ -270,7 +270,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
 
       <p className="note">
         {u.src1}
-        {p.photoSource ? <>{u.src2}<a href={p.photoSource} rel="noopener">{p.photoSource.replace(/^https?:\/\//, "")}</a>{u.src3}</> : null}
+        {p.photoSource ? <>{u.src2}{p.photoSource.replace(/^https?:\/\//, "").replace(/\/.*$/, "")}{u.src3}</> : null}
         {u.src4(p.checked)} {u.tail}
       </p>
       {!loc && <QuoteBar treatment={`a consultation at ${p.name}`} />}
