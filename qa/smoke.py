@@ -48,7 +48,7 @@ check("금액 범위 최저≤최고", all(0 < p["low"] <= p["high"] for p in pr
 
 import os
 # 사무실 컴 기본 경로, 맥은 KBP_AUDIT 로 지식창고 경로를 준다
-AUDIT = os.environ.get("KBP_AUDIT", "D:/아워마케팅/OUR-Marketing-KB/80_work/ourmarketing/web/2026-11-06-kbeautyprice/price-groups-audit.json")
+AUDIT = os.environ.get("KBP_AUDIT", "D:/아워마케팅/OUR-Marketing-KB/80_work/ourmarketing/web/2026-12-09-가격표확대/price-groups-audit.json")
 CLINICS = sorted({r["clinic"].split(" ")[0] for g in json.load(open(AUDIT, encoding="utf-8")) for r in g["rows"]})
 BANNED = re.compile(r"real visitors|No fake|No ads|Submit a real|\bbest\b|cheapest|★|before and after photos of|guarantee", re.I)
 guides = re.findall(r'slug: "([^"]+)"', open("data/guides.ts", encoding="utf-8").read())
@@ -228,7 +228,7 @@ with sync_playwright() as p:
     fails = []
     for h in sorted(seen):
         try:
-            with urllib.request.urlopen(BASE + urllib.parse.quote(h, safe="/?=&"), timeout=30) as r:
+            with urllib.request.urlopen(BASE + urllib.parse.quote(h.split("#")[0], safe="/?=&"), timeout=30) as r:
                 if r.status != 200:
                     fails.append(h)
         except Exception as e:
@@ -381,6 +381,27 @@ def warn_declared_host():
         print(f"WARN 사이트가 검색엔진에 알려주는 주소 {url} 가 응답하지 않는다 ({type(ex).__name__}). "
               f"지금 열리는 주소는 {BASE} 다. DNS 를 고치거나 대표주소를 바꿔야 색인이 잡힌다.")
 
+
+# 한 쪽 가격표(2026-12-09): 영어·6개 언어 모두 같은 줄 수, 줄마다 숫자는 prices.json 과 같다.
+LINES = len({(p["slug"], p["spec"]) for p in prices})
+TITLES = {"": "Seoul clinic price list 2026", "/ja": "ソウルのクリニック料金表 2026", "/zh-Hant": "首爾診所價格表 2026",
+          "/zh-Hans": "首尔诊所价格表 2026", "/es": "Lista de precios de clínicas de Seúl 2026",
+          "/id": "Daftar harga klinik Seoul 2026", "/ko": "서울 병원 시술 가격표 2026"}
+for pre, title in TITLES.items():
+    st, h = get(pre + "/treatments")
+    check(f"{pre or '/en'} 가격표 200", st == 200)
+    check(f"{pre or '/en'} 가격표 제목", title in h)
+    body = h[h.find('class="pl-table"'):]
+    n = len(re.findall(r'<th scope="row"', body))
+    check(f"{pre or '/en'} 가격표 줄 수 {LINES}", n == LINES, str(n))
+    check(f"{pre or '/en'} 가격표 병원명 없음", not any(c in re.sub(r"<[^>]+>", " ", h) for c in CLINICS))
+# 대표 가격 몇 줄은 숫자를 그대로 대조
+h = get("/treatments")[1]
+for p in prices[:5]:
+    check(f"가격표에 {p['spec']} {p['kind']} 범위", f"₩{p['low']:,}" in h and f"₩{p['high']:,}" in h)
+check("검색어가 있으면 예전 카드 보기", "Treatment prices in Seoul" in get("/treatments?q=rejuran")[1])
+check("시술 쪽에서 가격표로 가는 길", 'href="/treatments#lifting"' in get("/treatments/ultherapy")[1])
+check("언어판 시술 쪽에서 가격표로 가는 길", 'href="/ja/treatments"' in get("/ja/treatments/ultherapy")[1])
 
 warn_declared_host()
 for x in bad:

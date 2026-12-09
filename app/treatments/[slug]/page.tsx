@@ -311,6 +311,9 @@ export default async function TreatmentPage({ params }: Props) {
             {KRW_PER_USD.toLocaleString("en-US")} per dollar ({longDate(COLLECTED)});
             clinics charge in won. <Link href="/how-prices-work">How we collect prices</Link>
           </p>
+          <p className="note">
+            <Link href={`/treatments#${t.category}`}>See every treatment in the Seoul clinic price list</Link>
+          </p>
         </section>
       )}
 

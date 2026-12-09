@@ -28,7 +28,11 @@ $port = 4471
 Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
   ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 $server = Start-Process -FilePath 'npx' -ArgumentList 'next','start','-p',"$port" -PassThru -WindowStyle Hidden
-Start-Sleep -Seconds 15
+# 서버가 뜰 때까지 기다린다(15초 고정으로 기다리다 접속 실패로 끝난 일, 2026-12-09)
+for ($i = 0; $i -lt 60; $i++) {
+  try { if ((Invoke-WebRequest "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200) { break } } catch {}
+  Start-Sleep -Seconds 3
+}
 
 # 3) 전수 검사
 "--- QA ---" | Out-File $out -Append -Encoding utf8

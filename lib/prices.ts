@@ -12,6 +12,8 @@ export type PriceRow = {
   clinics: number;
   vat: string;
   seenOn: string;
+  /** 인도네시아어 항목 설명(가격 묶음을 만들 때 같이 만든다) */
+  specId?: string;
 };
 
 export const PRICES = data.items as PriceRow[];
@@ -59,7 +61,7 @@ export function priceFormat(lang: string) {
     usd: dots(usd),
     num: dots((n) => n.toLocaleString("en-US")),
     pricesFor: (slug: string) =>
-      id ? pricesFor(slug).map((p) => ({ ...p, spec: SPEC_ID[p.spec] ?? p.spec })) : pricesFor(slug),
+      id ? pricesFor(slug).map((p) => ({ ...p, spec: p.specId ?? SPEC_ID[p.spec] ?? p.spec })) : pricesFor(slug),
   };
 }
 

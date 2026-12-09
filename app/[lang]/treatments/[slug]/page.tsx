@@ -10,6 +10,7 @@ import { LINE_JA, LINE_TW, WHATSAPP } from "@/components/QuoteBar";
 import { partnersFor } from "@/data/partners";
 import { isPartnerLocale, localizedPartnerSlugs } from "@/lib/partner-i18n";
 import { EXTRA, LAW_ART45 } from "@/data/treatment-extra-i18n";
+import { PRICELIST_TEXT } from "@/data/pricelist-text";
 
 // 언어별 상담 버튼: 일본어·대만은 LINE, 나머지는 WhatsApp(메시지에 시술 이름을 담는다).
 const ASK: Record<string, { title: string; body: string; btn: string; clinics: string; msg: (n: string) => string }> = {
@@ -227,6 +228,9 @@ export default async function LocalisedTreatment({ params }: Props) {
               num(KRW_PER_USD),
               dateIn(COLLECTED, lang),
             )}
+          </p>
+          <p className="note">
+            <Link href={`/${lang}/treatments`}>{PRICELIST_TEXT[lang].title}</Link>
           </p>
         </>
       )}
