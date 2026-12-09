@@ -3,10 +3,10 @@
 import type { ChromeLang } from "@/data/chrome";
 
 export const LANG_CHOICES: { l: ChromeLang; label: string; word: string; href: string }[] = [
-  { l: "en", label: "English", word: "Language", href: "/treatments" },
-  { l: "ja", label: "日本語", word: "言語", href: "/ja/treatments" },
-  { l: "zh-Hant", label: "繁體中文", word: "語言", href: "/zh-Hant/treatments" },
-  { l: "zh-Hans", label: "简体中文", word: "语言", href: "/zh-Hans/treatments" },
+  { l: "en", label: "English", word: "Language", href: "/" },
+  { l: "ja", label: "日本語", word: "言語", href: "/ja" },
+  { l: "zh-Hant", label: "繁體中文", word: "語言", href: "/zh-Hant" },
+  { l: "zh-Hans", label: "简体中文", word: "语言", href: "/zh-Hans" },
   { l: "es", label: "Español", word: "Idioma", href: "/es/treatments" },
   { l: "id", label: "Bahasa Indonesia", word: "Bahasa", href: "/id/treatments" },
   { l: "ko", label: "한국어", word: "언어", href: "/ko/treatments" },

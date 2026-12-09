@@ -25,7 +25,7 @@ const REG = "A-2026-01-02-07119";
 export const metadata: Metadata = {
   title: { absolute: "Find a clinic in Korea, compare published prices, book in English | KBeautyPrice" },
   description: `${PARTNERS.length} Seoul and Korea clinics you can book through one English-speaking coordinator, plus price ranges read from ${EVIDENCE.clinics} clinic websites. Every number shows its source count and date.`,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { en: "/", ja: "/ja", "zh-Hant": "/zh-Hant", "zh-Hans": "/zh-Hans", "x-default": "/" } },
 };
 
 const checked = new Date(COLLECTED + "T00:00:00Z").toLocaleDateString("en-GB", {

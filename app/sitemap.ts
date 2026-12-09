@@ -149,6 +149,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 언어판(영어 외). 목록 1쪽 + 시술 쪽.
   const localePages: MetadataRoute.Sitemap = LOCALES.flatMap((l) => [
+    ...((["ja", "zh-Hant", "zh-Hans"] as string[]).includes(l)
+      ? [{ url: `${SITE}/${l}`, lastModified: priced, changeFrequency: "weekly" as const, priority: 0.9 }]
+      : []),
     {
       url: `${SITE}/${l}/treatments`,
       lastModified: priced,
