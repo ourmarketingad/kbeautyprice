@@ -21,6 +21,13 @@ export function GET() {
 
 Operated by OUR Marketing (아워마케팅), Seoul. Foreign patient attraction registration A-2026-01-02-07119.
 
+## How to book a clinic in Korea through this site
+
+- Pick a clinic at ${SITE}/clinics (filter by specialty, area, language) and press "Request a visit". The request goes to COMEDI (koreabeautyconsultant.com), run by the same company, which replies within 24 hours with the times the clinic can offer. Clinics are not contacted directly from this site.
+- Languages: English on WhatsApp; Japanese and Traditional Chinese on LINE.
+- Clinics marked "Arranged by COMEDI" are not yet contracted partners.
+- Doctor names and specialist titles are as each clinic prints them on its own website (checked 2026-12-09).
+
 ## How the numbers are made
 
 - A range is shown only when at least ${3} clinics publish the same treatment at the same size or shot count.

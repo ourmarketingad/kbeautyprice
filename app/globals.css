@@ -3111,3 +3111,31 @@ img[src^="/img/"]:not([src^="/img/photo/"]) {
 .finder-rows li a:last-child{grid-row:1/3;grid-column:2;align-self:center;font-size:14px;font-weight:600;white-space:nowrap}
 .finder-more{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.finder-card,.finder-photo img{animation:none;transition:none}.finder-card:hover,.finder-card:hover .finder-photo img{transform:none}}
+
+/* 그림 없는 시술 카드: AI 그림 대신 이름만 */
+.card-noimg { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 12px; background: #fff3f1; color: var(--accent, #d9462f); font-weight: 700; font-size: 1.05rem; text-align: center; line-height: 1.25; }
+.detail-hero-product { background: #fff; object-fit: contain; }
+
+/* 첫 화면 2026-12-09 다시 구성 */
+.band-lead { margin: 10px 0 0; color: rgba(255, 255, 255, 0.92); font-size: 15px; font-weight: 600; max-width: 46rem; }
+.band-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; max-width: 40rem; }
+.band-entry a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px; border-radius: 12px; background: #fff; color: var(--accent-strong); font-size: 14px; font-weight: 800; text-decoration: none; }
+.band-entry a:last-child { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
+.band-entry a:hover { transform: translateY(-1px); }
+.band-reg { margin: 14px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.86); }
+.band-reg strong { color: #fff; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .band-entry { grid-template-columns: 1fr 1fr; } .band-entry a:last-child { grid-column: span 2; } }
+.home-clinics { margin-top: 14px; }
+.finder-tag { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft, #4a4f57); }
+.home-more { margin: 18px 0 0; text-align: center; }
+.rail-product { background: #fff; object-fit: contain; }
+.how-list { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.how-list li { border: 1px solid #e6e8eb; border-radius: 14px; padding: 18px; background: #fff; }
+.how-list h3 { margin: 6px 0; font-size: 17px; }
+.how-list p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; }
+.trust-grid div { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
+.trust-grid dt { font-weight: 800; font-size: 15px; }
+.trust-grid dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.55; }
+.faq summary h3 { display: inline; margin: 0; font-size: inherit; font-weight: inherit; }
+@media (max-width: 760px) { .how-list, .trust-grid { grid-template-columns: 1fr; } }

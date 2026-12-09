@@ -21,14 +21,18 @@ export default function PriceCard({
   return (
     <li>
       <Link href={`/treatments/${slug}`}>
-        <img
-          src={treatmentImage(slug)}
-          alt=""
-          width={640}
-          height={480}
-          loading={lazy ? "lazy" : "eager"}
-          decoding="async"
-        />
+        {treatmentImage(slug) ? (
+          <img
+            src={treatmentImage(slug)!}
+            alt=""
+            width={640}
+            height={480}
+            loading={lazy ? "lazy" : "eager"}
+            decoding="async"
+          />
+        ) : (
+          <span className="card-noimg" aria-hidden="true">{name}</span>
+        )}
         <span className="card-body">
           <span className="card-name">{name}</span>
           {sub && <span className="card-spec">{sub}</span>}

@@ -224,13 +224,15 @@ export default async function TreatmentPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
       />
       <header className="detail-head">
-        <img
-          className="detail-hero"
-          src={treatmentImage(t.slug)}
-          alt=""
-          width={640}
-          height={480}
-        />
+        {treatmentImage(t.slug) && (
+          <img
+            className="detail-hero detail-hero-product"
+            src={treatmentImage(t.slug)!}
+            alt={`${t.en} — manufacturer product photo`}
+            width={640}
+            height={480}
+          />
+        )}
         <div className="detail-intro">
           {lead && (
             <p className="detail-answer">
