@@ -48,8 +48,7 @@ export const PARTNERS: Partner[] = [
    {
     "name": "Lee Ji-young",
     "koName": "이지영",
-    "board": "Obstetrics and Gynecology",
-    "boardNote": "In Korea, any licensed physician may perform cosmetic procedures regardless of their specialty board — the licence, not the board, sets the legal scope. Many established aesthetic clinics are run by doctors whose board is in another field. What matters for you is case volume in the specific procedure you want, so ask for that number rather than reading the board alone."
+    "board": null
    }
   ],
   "treatments": [],
@@ -207,10 +206,29 @@ export const PARTNERS: Partner[] = [
   "gallery": [],
   "doctors": [
    {
-    "name": "Lim Tae-hyung",
+    "name": "Taehyung Lim",
     "koName": "임태형",
-    "board": null,
-    "boardNote": "Listed as the clinic’s director. We could not independently confirm the ophthalmology board certification or where the training was done, so we are not printing it as fact. Ask for it — eye surgery is the one field where a foreign patient can and should check the board."
+    "board": "Ophthalmology"
+   },
+   {
+    "name": "Jaehyung Kim",
+    "koName": "김재형",
+    "board": null
+   },
+   {
+    "name": "Jayoung Lee",
+    "koName": "이자영",
+    "board": null
+   },
+   {
+    "name": "Yong Hee Kim",
+    "koName": "김용희",
+    "board": "Ophthalmology"
+   },
+   {
+    "name": "Jeon Hye-won",
+    "koName": "전혜원",
+    "board": null
    }
   ],
   "treatments": [],
@@ -282,18 +300,28 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Song Jung-hyun",
+    "name": "Lee Jaecheol",
+    "koName": "이재철",
+    "photo": "/img/photo/partners/boncure-dr-lee.webp",
+    "board": null,
+    "boardNote": "A Korean Medicine doctor. The clinic says he studied at Tianjin University of Traditional Chinese Medicine and consults in Korean, Chinese and English."
+   },
+   {
+    "name": "Oh Yerin",
+    "koName": "오예린",
+    "board": null
+   },
+   {
+    "name": "Song Jeonghyeon",
     "koName": "송정현",
     "photo": "/img/photo/partners/boncure-dr-song.webp",
     "board": null,
     "boardNote": "A Korean Medicine doctor (한의사). This is a separate national licence from a Western medical doctor in Korea — six years of training, its own exam, its own scope. It is not a lesser version of an MD and it is not the same thing either. If you are coming for tinnitus or facial palsy, that distinction is the first thing to understand."
    },
    {
-    "name": "Lee Jae-cheol",
-    "koName": "이재철",
-    "photo": "/img/photo/partners/boncure-dr-lee.webp",
-    "board": null,
-    "boardNote": "A Korean Medicine doctor. The clinic says he studied at Tianjin University of Traditional Chinese Medicine and consults in Korean, Chinese and English."
+    "name": "Min Jeongjun",
+    "koName": "민정준",
+    "board": null
    }
   ],
   "treatments": [
@@ -347,7 +375,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctor",
-    "value": "Dr Lee Hyun-hee, family medicine board"
+    "value": "Dr Hyunhee Lee, family medicine board"
    },
    {
     "label": "Nearest station",
@@ -384,11 +412,10 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Lee Hyun-hee",
+    "name": "Hyunhee Lee",
     "koName": "이현희",
     "photo": "/img/photo/partners/lewell-dr-lee.webp",
-    "board": "Family Medicine",
-    "boardNote": "The clinic states a Family Medicine board from Severance Hospital. In Korea any licensed physician may perform aesthetic treatments regardless of board, so for device and injection work ask how often the doctor does the specific treatment you want."
+    "board": "Family medicine"
    }
   ],
   "treatments": [
@@ -828,7 +855,7 @@ export const PARTNERS: Partner[] = [
     "boardNote": "Representative director. The board is stated by the clinic."
    },
    {
-    "name": "Lee Jae-jeong",
+    "name": "Lee Jae Jung",
     "koName": "이재정",
     "photo": "/img/photo/partners/jryn-dr-lee.webp",
     "board": "Ophthalmology",
@@ -904,7 +931,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctors",
-    "value": "Dr Hong Seo-young · Dr Oh Han-seul (anaesthesiology and pain medicine board)"
+    "value": "Dr Seoyeong Hong · Dr Hanseul Oh (anaesthesiology and pain medicine board)"
    },
    {
     "label": "Nearest station",
@@ -932,14 +959,14 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Hong Seo-young",
+    "name": "Seoyeong Hong",
     "koName": "홍서영",
     "photo": "/img/photo/partners/maison-piv-about-hong.webp",
     "board": null,
     "boardNote": "The profile the clinic published does not state a specialty board, so we have not printed one. The clinic lists conference lectures and hands-on teaching on thread lifting, skin boosters and energy devices, 2023–2026."
    },
    {
-    "name": "Oh Han-seul",
+    "name": "Hanseul Oh",
     "koName": "오한슬",
     "photo": "/img/photo/partners/maison-piv-about-oh.webp",
     "board": "Anaesthesiology and Pain Medicine",
@@ -1120,7 +1147,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctors",
-    "value": "Three: Dr Hur Joonhyuk (chief) and two associate doctors"
+    "value": "Three: Dr Joonhyuk Hur (chief) and two associate doctors"
    },
    {
     "label": "Nearest station",
@@ -1129,10 +1156,6 @@ export const PARTNERS: Partner[] = [
    {
     "label": "Saturday",
     "value": "10:00–17:00, no lunch break"
-   },
-   {
-    "label": "International patients",
-    "value": "English consultation support via WhatsApp, per the clinic"
    }
   ],
   "hero": {
@@ -1152,19 +1175,19 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Hur Joonhyuk",
+    "name": "Joonhyuk Hur",
     "koName": "허준혁",
     "board": "Family medicine",
     "boardNote": "The clinic's English site lists Dr Hur as a family medicine specialist. That is not a dermatology or plastic surgery board; in Korea any licensed physician may perform these treatments regardless of their board."
    },
    {
-    "name": "Seok Hyun-Jae",
+    "name": "Hyun-Jae Seok",
     "koName": "현재석",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Lee Seung-hoon",
+    "name": "Seung-hoon Lee",
     "koName": "이승훈",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
@@ -1194,12 +1217,12 @@ export const PARTNERS: Partner[] = [
   ],
   "steps": [
    {
-    "title": "Message before your trip",
-    "text": "Send your treatment interests and travel dates on WhatsApp or KakaoTalk."
+    "title": "Ask COMEDI",
+    "text": "Send your treatment interests and travel dates to COMEDI by the form or WhatsApp. We reply within 24 hours."
    },
    {
     "title": "Booking confirmed",
-    "text": "The clinic checks availability, confirms the date and time, then sends a deposit link with the booking terms."
+    "text": "COMEDI checks the clinic’s availability and confirms the date and time with you."
    },
    {
     "title": "Consultation",
@@ -1271,10 +1294,6 @@ export const PARTNERS: Partner[] = [
    {
     "label": "Group",
     "value": "4EVER clinic group, 20+ branches in Korea"
-   },
-   {
-    "label": "Phone",
-    "value": "+82 2-779-7771"
    }
   ],
   "hero": null,
@@ -1369,7 +1388,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctors",
-    "value": "Dr Kang Hyunwook (medical director), Dr Kim Sangyun, Dr Park Hyesun"
+    "value": "Dr Kang Hyun-wook (medical director), Dr Kim Sang-yoon, Dr Park Hye-sun"
    },
    {
     "label": "Nearest station",
@@ -1378,10 +1397,6 @@ export const PARTNERS: Partner[] = [
    {
     "label": "Closed",
     "value": "Wednesdays"
-   },
-   {
-    "label": "International patients",
-    "value": "English consultation with the doctor; booking by WhatsApp, LINE, WeChat or KakaoTalk"
    }
   ],
   "hero": {
@@ -1401,19 +1416,19 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Kang Hyunwook",
+    "name": "Kang Hyun-wook",
     "koName": "강현욱",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Kim Sangyun",
+    "name": "Kim Sang-yoon",
     "koName": "김상윤",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Park Hyesun",
+    "name": "Park Hye-sun",
     "koName": "박혜선",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
@@ -1438,8 +1453,8 @@ export const PARTNERS: Partner[] = [
   ],
   "steps": [
    {
-    "title": "Book by message",
-    "text": "Send your preferred date, time and treatment by WhatsApp, LINE, WeChat or KakaoTalk. Walk-ins are also accepted."
+    "title": "Ask COMEDI",
+    "text": "Send your treatment interests and travel dates to COMEDI by the form or WhatsApp. We reply within 24 hours."
    },
    {
     "title": "Consultation in English",
@@ -1524,14 +1539,6 @@ export const PARTNERS: Partner[] = [
    {
     "label": "Weekends",
     "value": "Sat, Sun and holidays 10:00–17:00"
-   },
-   {
-    "label": "Phone",
-    "value": "+82 2 565 7779"
-   },
-   {
-    "label": "Foreign-language contact",
-    "value": "Chinese (LINE, WeChat), Japanese (LINE), English (WhatsApp), Thai (LINE)"
    }
   ],
   "hero": {
@@ -1551,22 +1558,62 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Park Jeongnam",
+    "name": "Park Jeong-nam",
     "koName": "박정남",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Bae Geunwoo",
+    "name": "Bae Geun-woo",
     "koName": "배근우",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Jeong Jini",
+    "name": "Joo Si-hwan",
+    "koName": "주시환",
+    "board": null
+   },
+   {
+    "name": "Jeong Jin-i",
     "koName": "정진이",
     "board": "Family medicine",
     "boardNote": "The site lists a family medicine board, not dermatology. In Korea any licensed physician may perform aesthetic treatments regardless of board."
+   },
+   {
+    "name": "Kim Seong-hwan",
+    "koName": "김성환",
+    "board": null
+   },
+   {
+    "name": "Lim Sang-yeop",
+    "koName": "임상엽",
+    "board": null
+   },
+   {
+    "name": "Park Seung-woo",
+    "koName": "박승우",
+    "board": null
+   },
+   {
+    "name": "Choi Geun-ho",
+    "koName": "최근호",
+    "board": null
+   },
+   {
+    "name": "Ham Jun-han",
+    "koName": "함준한",
+    "board": null
+   },
+   {
+    "name": "Park Ki-seong",
+    "koName": "박기성",
+    "board": null
+   },
+   {
+    "name": "Yoon Hyeok-gi",
+    "koName": "윤혁기",
+    "board": null
    }
   ],
   "treatments": [
@@ -1625,7 +1672,7 @@ export const PARTNERS: Partner[] = [
   "areaLine": "Gangnam Station · Gangnam-gu, Seoul",
   "field": "Non-surgical aesthetic clinic: lifting devices, skin boosters, fillers, thread lifting and toxin. No surgery.",
   "tagline": "A non-surgical aesthetic clinic a short walk from Gangnam Station.",
-  "lead": "An aesthetic clinic on the 4th floor of the F&F Building near Gangnam Station, with five doctors listed on its site. The building's ground-floor gate needs a QR code, which the clinic sends by KakaoTalk before your appointment.",
+  "lead": "An aesthetic clinic on the 4th floor of the F&F Building near Gangnam Station, with five doctors listed on its site. The building's ground-floor gate needs a QR code, which the clinic sends before your appointment.",
   "specialties": [
    "Lifting",
    "Skin boosters",
@@ -1641,7 +1688,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctors",
-    "value": "Five doctors, led by Dr Park Bongjae"
+    "value": "Five doctors, led by Dr Bongjae Park"
    },
    {
     "label": "Nearest station",
@@ -1653,38 +1700,37 @@ export const PARTNERS: Partner[] = [
    },
    {
     "label": "Building entry",
-    "value": "QR code sent by KakaoTalk before your visit"
+    "value": "QR code sent before your visit"
    }
   ],
   "hero": null,
   "gallery": [],
   "doctors": [
    {
-    "name": "Park Bongjae",
+    "name": "Bongjae Park",
     "koName": "박봉재",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Cho Woosung",
+    "name": "Woosung Cho",
     "koName": "조우성",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Kim Minso",
+    "name": "Minso Kim",
     "koName": "김민소",
-    "board": null,
-    "boardNote": "The site lists family medicine specialist training at Seoul National University Hospital; it does not state a dermatology or plastic surgery board."
+    "board": "Family medicine"
    },
    {
-    "name": "Chae Eunyoung",
+    "name": "Eunyoung Chae",
     "koName": "채은영",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Kim Bangju",
+    "name": "Bangjoo Kim",
     "koName": "김방주",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
@@ -1758,7 +1804,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctors",
-    "value": "Dr Choi Seungwoon (chief) and Dr Cha Hyunseo"
+    "value": "Dr Choi Seung-woon (chief) and Dr Cha Hyun-seo"
    },
    {
     "label": "Open",
@@ -1790,13 +1836,13 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Choi Seungwoon",
+    "name": "Choi Seung-woon",
     "koName": "최승운",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Cha Hyunseo",
+    "name": "Cha Hyun-seo",
     "koName": "차현서",
     "board": "Pathology",
     "boardNote": "The clinic's site lists Dr Cha as a pathology specialist (Gangnam Severance Hospital). That is not a dermatology board; in Korea any licensed physician may perform these treatments regardless of their board."
@@ -1862,7 +1908,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctor",
-    "value": "Dr Park Kibeom, chief doctor"
+    "value": "Dr Park Ki-beom, chief doctor"
    },
    {
     "label": "Saturday",
@@ -1885,7 +1931,7 @@ export const PARTNERS: Partner[] = [
   "gallery": [],
   "doctors": [
    {
-    "name": "Park Kibeom",
+    "name": "Park Ki-beom",
     "koName": "박기범",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
@@ -2010,34 +2056,34 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Leem Soo-seong",
+    "name": "Soo-seong Leem",
     "koName": "임수성",
     "board": "Plastic surgery",
     "boardNote": "The clinic's site states that Dr Leem is a board-certified plastic surgeon."
    },
    {
-    "name": "Lee Jang-won",
+    "name": "Jang-won Lee",
     "koName": "이장원",
     "board": "Plastic surgery",
     "boardNote": "The clinic's site states that Dr Lee is a board-certified plastic surgeon."
    },
    {
-    "name": "Kim Jae-hoon",
-    "koName": "김재훈",
-    "board": "Plastic surgery",
-    "boardNote": "The clinic's site states that Dr Kim is a board-certified plastic surgeon."
-   },
-   {
-    "name": "Kang Min-koo",
+    "name": "Min-koo Kang",
     "koName": "강민구",
     "board": "Internal medicine",
     "boardNote": "The clinic's site states that Dr Kang is a board-certified internist; he leads the weight-management side, not surgery."
    },
    {
-    "name": "Shin A-reum",
+    "name": "Areum Shin",
     "koName": "신아름",
     "board": "General surgery",
     "boardNote": "The clinic's site states that Dr Shin is a board-certified general surgeon."
+   },
+   {
+    "name": "Jae-hoon Kim",
+    "koName": "김재훈",
+    "board": "Plastic surgery",
+    "boardNote": "The clinic's site states that Dr Kim is a board-certified plastic surgeon."
    }
   ],
   "treatments": [
@@ -2110,7 +2156,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctor",
-    "value": "Dr Choi Minseok, plastic surgery board"
+    "value": "Dr Choi Min-seok, plastic surgery board"
    },
    {
     "label": "Saturday",
@@ -2142,7 +2188,7 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Choi Minseok",
+    "name": "Choi Min-seok",
     "koName": "최민석",
     "board": "Plastic surgery",
     "boardNote": "A board-certified plastic surgeon, trained at Asan Medical Center according to the clinic. Any licensed physician in Korea may perform cosmetic procedures, so the board is worth checking; here it is on the record."
@@ -2219,7 +2265,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Lead dentist",
-    "value": "Dr Park Jeongho"
+    "value": "Dr Park Jeong-ho"
    },
    {
     "label": "Late hours",
@@ -2228,10 +2274,6 @@ export const PARTNERS: Partner[] = [
    {
     "label": "Booking",
     "value": "Appointment only"
-   },
-   {
-    "label": "Foreign-language contact",
-    "value": "WhatsApp (global), Japanese LINE, WeChat"
    }
   ],
   "hero": {
@@ -2251,13 +2293,13 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Park Jeongho",
+    "name": "Park Jeong-ho",
     "koName": "박정호",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
    },
    {
-    "name": "Baek Jina",
+    "name": "Baek Jin-a",
     "koName": "백진아",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board."
@@ -2373,28 +2415,43 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Yang Jaemin",
+    "name": "Yang Jae-min",
     "koName": "양재민",
     "board": "Advanced general dentistry",
     "boardNote": "The site lists him as a Ministry of Health and Welfare certified specialist in advanced general dentistry (통합치의학)."
    },
    {
-    "name": "Lee Dongwon",
+    "name": "Lee Dong-won",
     "koName": "이동원",
     "board": "Advanced general dentistry",
     "boardNote": "The site lists him as a Ministry of Health and Welfare certified specialist in advanced general dentistry (통합치의학)."
    },
    {
-    "name": "Lee Junghwa",
+    "name": "Lee Jeong-hwa",
     "koName": "이정화",
     "board": "Conservative dentistry; advanced general dentistry",
     "boardNote": "The site lists Ministry of Health and Welfare certification in conservative dentistry and in advanced general dentistry."
    },
    {
-    "name": "Joo Sungwoo",
+    "name": "Oh Ju-hyeon",
+    "koName": "오주현",
+    "board": null
+   },
+   {
+    "name": "Joo Seong-woo",
     "koName": "주성우",
     "board": "Prosthodontics; advanced general dentistry",
     "boardNote": "The site lists Ministry of Health and Welfare certification in prosthodontics and in advanced general dentistry."
+   },
+   {
+    "name": "Lee Jun-seok",
+    "koName": "이준석",
+    "board": null
+   },
+   {
+    "name": "Lim Sang-mi",
+    "koName": "임상미",
+    "board": "Advanced general dentistry"
    }
   ],
   "treatments": [
@@ -2451,7 +2508,7 @@ export const PARTNERS: Partner[] = [
   "facts": [
    {
     "label": "Doctor",
-    "value": "Dr Kim Dong Young, dermatology board"
+    "value": "Dr Dong Young Kim, dermatology board"
    },
    {
     "label": "Nearest station",
@@ -2459,7 +2516,7 @@ export const PARTNERS: Partner[] = [
    },
    {
     "label": "Language",
-    "value": "Doctor consults in English; team replies in English on Instagram, WhatsApp and LINE"
+    "value": "Doctor consults in English"
    },
    {
     "label": "International patients",
@@ -2483,7 +2540,7 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Kim Dong Young",
+    "name": "Dong Young Kim",
     "koName": "김동영",
     "board": "Dermatology",
     "boardNote": "A board-certified dermatologist, which is not a given in Korean aesthetic clinics — any licensed physician may perform these treatments regardless of their board. The site states she trained and holds a PhD in dermatology at Seoul National University."
@@ -2532,7 +2589,7 @@ export const PARTNERS: Partner[] = [
   "faq": [
    {
     "q": "Do I need to speak Korean?",
-    "a": "No. The clinic says the dermatologist consults in English herself and the team answers in English on Instagram, WhatsApp and LINE."
+    "a": "No. The clinic says the dermatologist consults in English herself, and COMEDI arranges interpretation if you need it."
    },
    {
     "q": "Do I need to choose a treatment before the consultation?",
@@ -2629,19 +2686,19 @@ export const PARTNERS: Partner[] = [
     "boardNote": "The clinic's site lists him as a board-certified dermatologist."
    },
    {
+    "name": "Son Seon-ryang",
+    "koName": "손선량",
+    "board": null,
+    "boardNote": "The clinic's site does not state a specialty board."
+   },
+   {
     "name": "Han Ji Young",
     "koName": "한지영",
     "board": null,
     "boardNote": "The clinic's site does not state a specialty board. The site says she speaks English and Chinese."
    },
    {
-    "name": "Sun Shan Liang",
-    "koName": "손선량",
-    "board": null,
-    "boardNote": "The clinic's site does not state a specialty board."
-   },
-   {
-    "name": "Choi Se Eun",
+    "name": "Choi Se-eun",
     "koName": "최세은",
     "board": "Family medicine",
     "boardNote": "The clinic's site lists her as a family medicine specialist."
@@ -2918,20 +2975,19 @@ export const PARTNERS: Partner[] = [
   ],
   "doctors": [
    {
-    "name": "Kim Sun-min",
+    "name": "Sunmin Kim",
     "koName": "김선민",
     "photo": "/img/photo/partners/ceramic-dental-dr-kim.webp",
     "board": "Orthodontics",
     "boardNote": "The clinic's site states that Dr Kim is a board-certified orthodontist (Ministry of Health and Welfare). He trained at Tokyo Medical and Dental University and consults in Japanese."
    },
    {
-    "name": "Ahn Il-seop",
+    "name": "Ilsub Ahn",
     "koName": "안일섭",
-    "board": "Periodontics",
-    "boardNote": "The clinic's site states that Dr Ahn is board-certified in periodontics and in advanced general dentistry (Ministry of Health and Welfare)."
+    "board": "Periodontics; advanced general dentistry"
    },
    {
-    "name": "Lee Jae-yong",
+    "name": "Jaeyong Lee",
     "koName": "이재용",
     "board": "Advanced general dentistry",
     "boardNote": "The clinic's site states that Dr Lee is board-certified in advanced general dentistry (Ministry of Health and Welfare)."
@@ -2961,8 +3017,8 @@ export const PARTNERS: Partner[] = [
   ],
   "steps": [
    {
-    "title": "Photo consultation first",
-    "text": "Before you come, you can send photos by KakaoTalk, LINE or WhatsApp for a rough direction and timeline."
+    "title": "Send photos first",
+    "text": "Send photos and what you want to COMEDI by the form or WhatsApp. We get the clinic’s rough direction and timeline for you."
    },
    {
     "title": "Examination",
@@ -3072,7 +3128,7 @@ export const PARTNERS: Partner[] = [
   "steps": [
    {
     "title": "Send photos first",
-    "text": "Send photos and the look you want by KakaoTalk or LINE (Japanese page) to hear what is possible and plan dates."
+    "text": "Send photos and what you want to COMEDI by the form or WhatsApp. We get the clinic’s rough direction and timeline for you."
    },
    {
     "title": "Consultation and same-day surgery",
@@ -3110,11 +3166,8 @@ export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === s
 export const partnersFor = (treatment: string) => PARTNERS.filter((p) => p.treatmentSlugs.includes(treatment));
 // 코메디 사이트에 병원 쪽(/clinics/<slug>)이 있는 곳. 나머지 협력 병원은 kbp+name 으로 코메디 방문 신청을 연다.
 const ON_COMEDI = new Set(["aurora", "lunn", "clear-seoul-eye", "boncure", "lewell", "cell365well", "bona", "blanc", "jryn-eye"]);
-// 메종피브·바이탈은 코메디 병원 목록에 아직 없어(listed:false) 병원 외국인 사이트의 접수 쪽으로 보낸다.
-export const comediConsult = (slug: string, treatment?: string, lang: "en" | "ja" | "zh-Hant" = "en") =>
-  slug === "maison-piv" ? "https://cheongdamlift.com/book/?utm_source=kbeautyprice" :
-  // 바이탈은 7개 언어 사이트라 보는 언어의 예약 화면으로 보낸다.
-  slug === "vital" ? `https://vitalplasticsurgery.com/${lang === "ja" ? "ja" : lang === "zh-Hant" ? "zh-TW" : "en"}/consultation/booking?utm_source=kbeautyprice` :
+// 문의는 병원으로 보내지 않고 전부 COMEDI 로 받는다(대표 결정 2026-12-09).
+export const comediConsult = (slug: string, treatment?: string) =>
   ON_COMEDI.has(slug)
     ? `https://koreabeautyconsultant.com/connect?lang=en&clinic=${slug}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`
     : `https://koreabeautyconsultant.com/connect?lang=en&kbp=${slug}&name=${encodeURIComponent(partnerBySlug(slug)?.name ?? slug)}${treatment ? `&treatment=${treatment}` : ""}&utm_source=kbeautyprice`;
