@@ -72,6 +72,7 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
     "@graph": [
       {
         "@type": "MedicalClinic",
+        "@id": `${SITE}${base}/clinics/${p.slug}#clinic`,
         name: p.name,
         alternateName: p.koName,
         url: `${SITE}${base}/clinics/${p.slug}`,
@@ -80,7 +81,17 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
         address: { "@type": "PostalAddress", streetAddress: p.address, addressCountry: "KR" },
         description: p.lead,
         ...(p.specialties.length ? { knowsAbout: p.specialties } : {}),
+        ...(p.languages?.length ? { availableLanguage: p.languages } : {}),
+        ...(p.website ? { sameAs: [p.website] } : {}),
       },
+      // 의사 이름·자격은 병원 공식 사이트 대조본 그대로(2026-12-09), 없는 자격은 넣지 않는다.
+      ...p.doctors.map((d) => ({
+        "@type": "Person",
+        name: d.name,
+        ...(d.koName ? { alternateName: d.koName } : {}),
+        ...(d.board ? { jobTitle: `Board certification: ${d.board}` } : {}),
+        worksFor: { "@id": `${SITE}${base}/clinics/${p.slug}#clinic` },
+      })),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

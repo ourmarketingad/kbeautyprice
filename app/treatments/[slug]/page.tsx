@@ -42,10 +42,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const t = treatments.find((x) => x.slug === slug);
   if (!t) return {};
+  // 비교 사이트들이 쓰는 검색어(cost·연도)와 실제 숫자를 제목·설명에 넣는다(2026-12-09 벤치마킹).
+  const rs = pricesFor(slug);
+  const lead = rs.find((r) => r.kind === "list") ?? rs[0];
+  const yr = COLLECTED.slice(0, 4);
   return {
-    title: `${t.en} price in Seoul`,
-    description: pricesFor(slug).length
-      ? `${t.en} price ranges from prices Seoul clinics publish, with clinic counts and the date checked.`
+    title: lead
+      ? `${t.en} cost in Seoul ${yr}: prices from ${lead.clinics} clinics`
+      : `${t.en} cost in Seoul ${yr}`,
+    description: lead
+      ? `Seoul clinics publish ${lead.spec} at ${range(lead.low, lead.high, won)} (about ${range(lead.low, lead.high, usd)}) on their own websites: ${lead.clinics} clinics, checked ${longDate(lead.seenOn)}. Compare, then book in English.`
       : `${t.en} in Seoul: not enough clinics publish this price yet. How to get a written quote instead.`,
     // 다른 언어판과 서로 가리키게 한다(한쪽만 걸면 구글이 무시한다).
     alternates: {
@@ -169,8 +175,29 @@ export default async function TreatmentPage({ params }: Props) {
           { "@type": "ListItem", position: cat ? 3 : 2, name: t.en, item: `${SITE}/treatments/${t.slug}` },
         ],
       },
+      {
+        "@type": "WebPage",
+        url: `${SITE}/treatments/${t.slug}`,
+        name: `${t.en} price in Seoul`,
+        dateModified: COLLECTED,
+        publisher: { "@type": "Organization", name: "KBeautyPrice", url: SITE },
+      },
       ...(lead
         ? [
+            {
+              "@type": "MedicalProcedure",
+              name: t.en,
+              alternateName: [t.ko, t.ja, t["zh-TW"]].filter(Boolean),
+              url: `${SITE}/treatments/${t.slug}`,
+              offers: {
+                "@type": "AggregateOffer",
+                description: `${lead.spec}, prices Seoul clinics publish on their own websites`,
+                priceCurrency: "KRW",
+                lowPrice: lead.low,
+                highPrice: lead.high,
+                offerCount: lead.clinics,
+              },
+            },
             {
               "@type": "Dataset",
               name: `${t.en} prices published by Seoul clinics`,
@@ -214,6 +241,9 @@ export default async function TreatmentPage({ params }: Props) {
         <p className="sub">
           <span lang="ko">{t.ko}</span> · <span lang="ja">{t.ja}</span> ·{" "}
           <span lang="zh-Hant">{t["zh-TW"]}</span>
+        </p>
+        <p className="note">
+          Last updated <time dateTime={COLLECTED}>{longDate(COLLECTED)}</time>
         </p>
       </div>
     </section>
