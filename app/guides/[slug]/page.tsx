@@ -6,6 +6,7 @@ import QuoteBar from "@/components/QuoteBar";
 import GuideData from "@/components/GuideData";
 import { guideImage } from "@/lib/images";
 import { getGuide, guides } from "@/data/guides";
+import { GUIDE_I18N, GUIDE_LANGS } from "@/data/guides-i18n";
 import { KIND_LABEL, pricesFor, range, usd, won } from "@/lib/prices";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,7 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fitTitle([g.seoTitle ?? g.title]),
     description: fitDesc(g.answer),
-    alternates: { canonical: `/guides/${g.slug}` },
+    alternates: {
+      canonical: `/guides/${g.slug}`,
+      ...(GUIDE_I18N[g.slug]
+        ? {
+            languages: {
+              en: `/guides/${g.slug}`,
+              ...Object.fromEntries(GUIDE_LANGS.map((l) => [l, `/${l}/guides/${g.slug}`])),
+              "x-default": `/guides/${g.slug}`,
+            },
+          }
+        : {}),
+    },
   };
 }
 

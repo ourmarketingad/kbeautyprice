@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { treatments } from "@/data/treatments";
 import { guides } from "@/data/guides";
+import { GUIDE_I18N, GUIDE_LANGS } from "@/data/guides-i18n";
 import { glossary } from "@/data/glossary";
 import { LOCALES } from "@/data/i18n";
 import { PARTNER_LOCALES, localizedPartnerSlugs } from "@/lib/partner-i18n";
@@ -139,6 +140,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
+  const localGuidePages: MetadataRoute.Sitemap = GUIDE_LANGS.flatMap((l) =>
+    Object.keys(GUIDE_I18N).map((slug) => ({
+      url: `${SITE}/${l}/guides/${slug}`,
+      lastModified: priced,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  );
 
   const termPages: MetadataRoute.Sitemap = glossary.map((t) => ({
     url: `${SITE}/glossary/${t.slug}`,
@@ -190,6 +199,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...fixed,
     ...treatmentPages,
     ...guidePages,
+    ...localGuidePages,
     ...termPages,
     ...localePages,
     ...areaPages,

@@ -145,7 +145,7 @@ function Single({ slug }: { slug: string }) {
 // 비교 글: 같은 단위끼리 나란히. 정가(list)만, 항목 이름(spec)은 data/prices.json 그대로.
 // check 는 그 글의 첫 답(data/guides.ts)이 하는 말 — 가격을 새로 모아 틀리게 되면 빌드를 멈춰 글을 고치게 한다.
 type Get = (spec: string) => PriceRow;
-const COMPARE: Record<string, { specs: string[]; check: (g: Get) => boolean }> = {
+export const COMPARE: Record<string, { specs: string[]; check: (g: Get) => boolean }> = {
   "ultherapy-vs-thermage-vs-shurink-cost": {
     specs: [300, 600].flatMap((n) => ["Ultherapy Prime", "Thermage FLX", "Shurink Universe"].map((d) => `${d}, ${n} shots`)),
     check: (g) =>
