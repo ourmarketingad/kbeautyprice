@@ -1,35 +1,38 @@
-// 사물 이미지 연결. 사람·병원 내부 사진이 아니라 안내용 이미지다(바닥글에 표기).
+// 시술 그림 = 실제 장비·제품 사진(제조사 제품 사진, 협력 병원 사이트에서 쓰는 것). AI 그림은 쓰지 않는다(대표 2026-12-09).
+// 장비·제품이 하나로 정해지지 않는 시술(수술·치과·눈 등)은 그림 없이 둔다.
 import type { CSSProperties } from "react";
 const BY_SLUG: Record<string, string> = {
-  ultherapy: "lifting",
-  shurink: "lifting",
-  sofwave: "lifting",
-  thermage: "thermage",
+  ultherapy: "ulthera",
+  thermage: "thermage-flx",
+  shurink: "shurink-universe",
+  sofwave: "sofwave",
+  potenza: "potenza",
+  "pico-toning": "picoway",
+  onda: "onda",
+  density: "density",
+  xerf: "xerf",
+  "laser-hair-removal": "soprano-titanium",
+  rejuran: "rejuran",
+  juvelook: "juvelook",
   "jaw-botox": "botox",
   "skin-botox": "botox",
-  rejuran: "booster",
-  juvelook: "juvelook",
-  "pico-toning": "laser",
-  potenza: "potenza",
+  "forehead-botox": "botox",
+  "crows-feet-botox": "botox",
+  "trap-botox": "botox",
   "dermal-filler": "filler",
-  "laser-hair-removal": "hair",
-  "double-eyelid-non-incision": "eye",
-  "double-eyelid-incision": "eye",
-  rhinoplasty: "nose",
-  liposuction: "body",
+  "lip-filler": "filler",
+  "nose-filler": "filler",
+  "under-eye-filler": "filler",
+  "chin-filler": "filler",
+  sculptra: "sculptra",
+  skinvive: "skinvive",
 };
-const BY_GUIDE: Record<string, string> = {
-  "why-same-treatment-different-price": "guide-a",
-  "is-the-lowest-price-the-final-price": "guide-b",
-  "what-a-written-quote-should-include": "guide-c",
-  "questions-before-you-pay": "guide-d",
-  "ultherapy-300-shots-published-prices": "lifting",
-  "rejuran-healer-2cc-published-prices": "booster",
-};
-export const treatmentImage = (slug: string) =>
-  `/img/${BY_SLUG[slug] ?? "hero-price"}.webp`;
+export const treatmentImage = (slug: string): string | null =>
+  BY_SLUG[slug] ? `/img/real/${BY_SLUG[slug]}.webp` : null;
+// 안내 글 그림 = 실제 서울 거리 사진(Unsplash).
+const STREETS = ["seoul-gangnam", "seoul-myeongdong", "seoul-namsan", "seoul-road"];
 export const guideImage = (slug: string) =>
-  `/img/${BY_GUIDE[slug] ?? "guide-c"}.webp`;
+  `/img/photo/${STREETS[[...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % STREETS.length]}.webp`;
 
 /** 코랄 머리 띠 뒤 서울 거리 사진(Unsplash 라이선스, 출처표 80_work/ourmarketing/web/2026-11-06-kbeautyprice/photos/rights.tsv). */
 export type BandPhoto = "seoul-gangnam" | "seoul-myeongdong" | "seoul-namsan" | "seoul-road";

@@ -62,7 +62,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "For clinics",
     privacy: "Privacy",
     terms: "Terms",
-    note: "Reference information, not a quote or medical advice. KBeautyPrice does not diagnose or recommend treatment. Images are stock photos or illustrations. They do not show patients, treatment results or a specific clinic, unless marked as provided by the clinic.",
+    note: "Reference information, not a quote or medical advice. KBeautyPrice does not diagnose or recommend treatment. Photos are real: Seoul street photos, manufacturers' product photos, and clinic photos where marked. They do not show patients, treatment results or a specific clinic, unless marked as provided by the clinic.",
     operator:
       "Operated by OUR Marketing (아워마케팅) · CEO Seungyeon Park · Business registration 472-21-02120 · Foreign patient attraction registration A-2026-01-02-07119",
   },
@@ -83,7 +83,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "クリニックの方へ",
     privacy: "プライバシー",
     terms: "利用規約",
-    note: "参考情報であり、見積りや医学的な助言ではありません。KBeautyPrice は診断や施術の推薦を行いません。画像は素材写真またはイラストで、クリニック提供と記した場合を除き、患者・施術結果・特定のクリニックを示すものではありません。",
+    note: "参考情報であり、見積りや医学的な助言ではありません。KBeautyPrice は診断や施術の推薦を行いません。写真はソウルの街の写真、メーカーの製品写真、クリニック提供と記した写真で、クリニック提供と記した場合を除き、患者・施術結果・特定のクリニックを示すものではありません。",
     operator:
       "運営：OUR Marketing（아워마케팅）· 代表 Seungyeon Park · 事業者登録番号 472-21-02120 · 外国人患者誘致業登録番号 A-2026-01-02-07119",
   },
@@ -104,7 +104,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "診所專區",
     privacy: "隱私權",
     terms: "使用條款",
-    note: "僅供參考，並非報價或醫療建議。KBeautyPrice 不做診斷，也不推薦療程。圖片為圖庫照片或插圖，除標明由診所提供者外，不代表患者、療程結果或特定診所。",
+    note: "僅供參考，並非報價或醫療建議。KBeautyPrice 不做診斷，也不推薦療程。照片為首爾街景、製造商產品照片及標明由診所提供的照片，除標明由診所提供者外，不代表患者、療程結果或特定診所。",
     operator:
       "營運：OUR Marketing（아워마케팅）· 代表 Seungyeon Park · 營業登記 472-21-02120 · 外國人患者招攬業登錄 A-2026-01-02-07119",
   },
@@ -125,7 +125,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "诊所专区",
     privacy: "隐私",
     terms: "使用条款",
-    note: "仅供参考，并非报价或医疗建议。KBeautyPrice 不做诊断，也不推荐治疗项目。图片为图库照片或插图，除标明由诊所提供外，不代表患者、治疗结果或特定诊所。",
+    note: "仅供参考，并非报价或医疗建议。KBeautyPrice 不做诊断，也不推荐治疗项目。照片为首尔街景、制造商产品照片及标明由诊所提供的照片，除标明由诊所提供外，不代表患者、治疗结果或特定诊所。",
     operator:
       "运营：OUR Marketing（아워마케팅）· 代表 Seungyeon Park · 营业登记 472-21-02120 · 外国患者招揽业登记 A-2026-01-02-07119",
   },
@@ -146,7 +146,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "Para clínicas",
     privacy: "Privacidad",
     terms: "Condiciones",
-    note: "Información de referencia; no es un presupuesto ni un consejo médico. KBeautyPrice no diagnostica ni recomienda tratamientos. Las imágenes son fotos de archivo o ilustraciones. No muestran pacientes, resultados ni una clínica concreta, salvo que se indique que las facilitó la clínica.",
+    note: "Información de referencia; no es un presupuesto ni un consejo médico. KBeautyPrice no diagnostica ni recomienda tratamientos. Las fotos son reales: calles de Seúl, fotos de producto del fabricante y fotos de la clínica cuando se indica. No muestran pacientes, resultados ni una clínica concreta, salvo que se indique que las facilitó la clínica.",
     operator:
       "Gestionado por OUR Marketing (아워마케팅) · CEO: Seungyeon Park · N.º de registro de empresa 472-21-02120 · Registro de captación de pacientes extranjeros A-2026-01-02-07119",
   },
@@ -167,7 +167,7 @@ export const CHROME: Record<ChromeLang, Text> = {
     forClinics: "Untuk klinik",
     privacy: "Privasi",
     terms: "Ketentuan",
-    note: "Informasi acuan, bukan penawaran harga atau saran medis. KBeautyPrice tidak mendiagnosis atau merekomendasikan perawatan. Gambar adalah foto stok atau ilustrasi. Gambar tidak menampilkan pasien, hasil perawatan, atau klinik tertentu, kecuali ditandai sebagai kiriman klinik.",
+    note: "Informasi acuan, bukan penawaran harga atau saran medis. KBeautyPrice tidak mendiagnosis atau merekomendasikan perawatan. Foto yang dipakai adalah foto asli: jalanan Seoul, foto produk dari produsen, dan foto klinik bila ditandai. Foto tidak menampilkan pasien, hasil perawatan, atau klinik tertentu, kecuali ditandai sebagai kiriman klinik.",
     operator:
       "Dikelola oleh OUR Marketing (아워마케팅) · CEO Seungyeon Park · Nomor registrasi usaha 472-21-02120 · Registrasi usaha pendatangan pasien asing A-2026-01-02-07119",
   },
