@@ -1,28 +1,67 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import QuoteBar from "@/components/QuoteBar";
-import { PARTNERS } from "@/data/partners";
+import { PARTNERS, comediConsult } from "@/data/partners";
+import providers from "@/data/registered-providers.json";
+import ClinicFinder, { type FinderPartner, type FinderRegistered } from "@/components/ClinicFinder";
 import { treatments } from "@/data/treatments";
 import { SITE } from "@/lib/site";
 import { partnerAlternates } from "@/lib/partner-i18n";
 
 export const metadata: Metadata = {
-  title: "Partner clinics in Seoul and Busan",
+  title: "Find a clinic in Korea and request a visit",
   description:
-    "Clinics you can ask for a written quote through COMEDI: skin, eye, Korean medicine, women's health, orthopaedics and hair transplant. Doctors, hours, location.",
+    "Search Korean clinics registered for international patients by treatment, area and language. Request a visit at a partner clinic and COMEDI replies within 24 hours.",
   alternates: { canonical: "/clinics", languages: partnerAlternates() },
 };
 
 const AREA: Record<string, string> = {
   gangnam: "Gangnam",
   cheongdam: "Cheongdam",
+  apgujeong: "Apgujeong",
   seocho: "Seocho",
   sinsa: "Sinsa",
+  myeongdong: "Myeongdong",
   gwanak: "Gwanak",
   busan: "Busan",
+  ansan: "Ansan",
 };
+// 걸러 보기 묶음 — 등록 명부(registered-providers.json)의 지역 이름에 맞춘다
+const GROUP: Record<string, string> = {
+  gangnam: "Gangnam Station",
+  seocho: "Gangnam Station",
+  cheongdam: "Cheongdam",
+  apgujeong: "Apgujeong",
+  sinsa: "Apgujeong",
+  myeongdong: "Myeongdong",
+  gwanak: "Gwanak",
+  busan: "Busan",
+  ansan: "Ansan",
+};
+const ASK = "https://koreabeautyconsultant.com/connect?lang=en&utm_source=kbeautyprice&provider=";
 
 export default function ClinicsPage() {
+  const partners: FinderPartner[] = PARTNERS.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    koName: p.koName,
+    category: p.category,
+    area: GROUP[p.area] ?? p.area,
+    areaLabel: AREA[p.area] ?? p.area,
+    photo: p.hero?.src,
+    position: p.hero?.position,
+    languages: p.languages ?? [],
+    tags: p.treatmentSlugs
+      .slice(0, 3)
+      .map((s) => treatments.find((t) => t.slug === s)?.en)
+      .filter((x): x is string => !!x),
+    book: comediConsult(p.slug),
+    arranged: p.arranged,
+  })).sort((a, b) => Number(!!a.arranged) - Number(!!b.arranged) || Number(!a.photo) - Number(!b.photo));
+  const taken = new Set(PARTNERS.map((p) => p.koName.replace(/\s/g, "")));
+  const registered: FinderRegistered[] = (providers.items as { slug: string; en: string; ko: string; field: string; area: string }[])
+    .filter((x) => !taken.has(x.ko.replace(/\s/g, "")))
+    .map((x) => ({ slug: x.slug, en: x.en, ko: x.ko, category: x.field, area: x.area }));
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -38,38 +77,12 @@ export default function ClinicsPage() {
     <div className="wrap detail has-quote-bar">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="note">Partner clinics of COMEDI · Advertising information</p>
-      <h1 className="detail-title">Partner clinics</h1>
+      <h1 className="detail-title">Find a clinic in Korea</h1>
       <p>
-        {PARTNERS.length} clinics in Seoul and Busan that you can ask for a written,
-        itemised quote through COMEDI, run by the same company as KBeautyPrice. We do
-        not publish their prices or rank them; each page lists the doctors, what the
-        clinic does, hours and how to get there.
+        Pick a clinic and request a visit. COMEDI, run by the same company as KBeautyPrice,
+        replies within 24 hours with the times the clinic can offer.
       </p>
-      <ul className="partner-list">
-        {PARTNERS.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/clinics/${p.slug}`}>
-              {p.hero ? (
-                <img src={p.hero.src} alt="" width={640} height={420} loading="lazy" />
-              ) : (
-                <span className="partner-noimg" aria-hidden="true">{p.name.slice(0, 1)}</span>
-              )}
-              <span className="partner-meta">
-                <span className="note">{AREA[p.area] ?? p.area}</span>
-                <strong>{p.name}</strong>
-                <span>{p.tagline}</span>
-                <span className="note">
-                  {p.treatmentSlugs
-                    .slice(0, 4)
-                    .map((s) => treatments.find((t) => t.slug === s)?.en)
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ClinicFinder partners={partners} registered={registered} askHref={ASK} />
       <p className="note">
         Clinics may pay COMEDI a referral fee, explained in writing before you book.
         Whether a treatment suits you is for a doctor to decide at consultation.

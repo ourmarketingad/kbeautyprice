@@ -261,7 +261,7 @@ export default function HomePage() {
               <Link href="/clinics">See all</Link>
             </div>
             <p className="sec-sub">
-              {PARTNERS.length} partner clinics of COMEDI · written quote after consultation · advertising information
+              {PARTNERS.length} clinics you can book through COMEDI · written quote after consultation · advertising information
             </p>
             <ul className="doc-rail">
               {doctors.map(({ d, c }, i) => (
