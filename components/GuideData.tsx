@@ -142,36 +142,60 @@ function Single({ slug }: { slug: string }) {
   );
 }
 
-// 리프팅 장비 3종을 같은 샷 수끼리 나란히. 3곳 이상이 공개한 정가 범위만(PRICES 가 이미 그 기준).
-const LIFT = ["ultherapy", "thermage", "shurink"];
-function LiftingCompare() {
-  const shots = [300, 600];
-  const rows = shots.flatMap((n) =>
-    LIFT.flatMap((slug) => {
-      const p = PRICES.find((r) => r.slug === slug && r.kind === "list" && r.spec.endsWith(`, ${n} shots`));
-      return p ? [{ n, p }] : [];
-    }),
-  );
-  // 글 첫 답(data/guides.ts)이 「같은 샷 수면 슈링크가 아래, 울쎄라·써마지는 겹침」이라고 쓴다.
-  // 가격을 새로 모아 그 말이 틀리게 되면 빌드를 멈춰 글을 고치게 한다.
-  for (const n of shots) {
-    const at = (slug: string) => rows.find((r) => r.n === n && r.p.slug === slug)?.p;
-    const [u, t, s] = LIFT.map(at);
-    if (!u || !t || !s || s.high >= Math.min(u.low, t.low) || u.low > t.high || t.low > u.high)
-      throw new Error(`ultherapy-vs-thermage-vs-shurink-cost: answer text no longer matches prices at ${n} shots`);
-  }
+// 비교 글: 같은 단위끼리 나란히. 정가(list)만, 항목 이름(spec)은 data/prices.json 그대로.
+// check 는 그 글의 첫 답(data/guides.ts)이 하는 말 — 가격을 새로 모아 틀리게 되면 빌드를 멈춰 글을 고치게 한다.
+type Get = (spec: string) => PriceRow;
+const COMPARE: Record<string, { specs: string[]; check: (g: Get) => boolean }> = {
+  "ultherapy-vs-thermage-vs-shurink-cost": {
+    specs: [300, 600].flatMap((n) => ["Ultherapy Prime", "Thermage FLX", "Shurink Universe"].map((d) => `${d}, ${n} shots`)),
+    check: (g) =>
+      [300, 600].every((n) => {
+        const [u, t, s] = ["Ultherapy Prime", "Thermage FLX", "Shurink Universe"].map((d) => g(`${d}, ${n} shots`));
+        return s.high < Math.min(u.low, t.low) && u.low <= t.high && t.low <= u.high;
+      }),
+  },
+  "thermage-vs-oligio-vs-xerf-cost": {
+    specs: [300, 600].flatMap((n) => ["Thermage FLX", "Oligio", "XERF"].map((d) => `${d}, ${n} shots`)),
+    check: (g) =>
+      [300, 600].every((n) => {
+        const [t, o, x] = ["Thermage FLX", "Oligio", "XERF"].map((d) => g(`${d}, ${n} shots`));
+        return o.low < Math.min(t.low, x.low) && o.high < Math.min(t.high, x.high) && t.high > x.high;
+      }),
+  },
+  "rejuran-vs-juvelook-vs-skinvive-cost": {
+    specs: ["Rejuran Healer, 2cc", "Rejuran HB, 2cc", "Juvelook Skin, 2cc", "Skinvive, 2cc", "Rejuran HB, 1cc", "Juvelook Skin, 1cc", "Skinvive, 1cc"],
+    check: (g) => {
+      const [r, j, v] = ["Rejuran Healer, 2cc", "Juvelook Skin, 2cc", "Skinvive, 2cc"].map(g);
+      return v.low > Math.max(r.low, j.low) && v.low <= r.high;
+    },
+  },
+  "dermal-filler-korean-vs-imported-cost": {
+    specs: ["Korean-made hyaluronic filler, 1cc", "Imported hyaluronic filler, 1cc"],
+    check: (g) => g("Imported hyaluronic filler, 1cc").low > g("Korean-made hyaluronic filler, 1cc").high,
+  },
+};
+
+function Compare({ slug }: { slug: string }) {
+  const c = COMPARE[slug];
+  const get: Get = (spec) => {
+    const p = PRICES.find((r) => r.kind === "list" && r.spec === spec);
+    if (!p) throw new Error(`${slug}: no published range for "${spec}"`);
+    return p;
+  };
+  const rows = c.specs.map(get);
+  if (!c.check(get)) throw new Error(`${slug}: answer text no longer matches prices`);
   return (
     <>
-      <p>Published regular prices, same shot count side by side:</p>
+      <p>Published regular prices, same unit side by side:</p>
       <Table
         head={["Item", "Published range", "About (USD)", "Clinics", "VAT"]}
-        rows={rows.map(({ p }) => ({
+        rows={rows.map((p) => ({
           key: p.spec,
           item: itemCell(p),
           cells: [range(p.low, p.high, won), range(p.low, p.high, usd), p.clinics, vatOf(p)],
         }))}
       />
-      <p>Other shot counts and event prices are on each treatment page.</p>
+      <p>Other doses and event prices are on each treatment page.</p>
     </>
   );
 }
@@ -181,11 +205,10 @@ const BY_SLUG: Record<string, () => React.ReactNode> = {
   "is-the-lowest-price-the-final-price": EventVsList,
   "what-a-written-quote-should-include": Vat,
   "questions-before-you-pay": Vat,
-  "ultherapy-vs-thermage-vs-shurink-cost": LiftingCompare,
 };
 
 export default function GuideData({ slug, priceSlug }: { slug: string; priceSlug?: string }) {
-  const Body = BY_SLUG[slug];
+  const Body = BY_SLUG[slug] ?? (COMPARE[slug] ? () => <Compare slug={slug} /> : undefined);
   if (!Body && !priceSlug) return null;
   return (
     <section>

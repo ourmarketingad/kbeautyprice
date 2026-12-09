@@ -303,6 +303,150 @@ export const guides: Guide[] = [
     ],
   },
   {
+    slug: "thermage-vs-oligio-vs-xerf-cost",
+    group: "Published prices",
+    title: "Thermage vs Oligio vs XERF: what each costs in Seoul, shot for shot",
+    seoTitle: "Thermage vs Oligio vs XERF cost in Seoul",
+    answer:
+      "At 300 and 600 shots, Oligio has the lowest published range of the three in Seoul, and Thermage FLX has the widest range and the highest top price. A shot is a different unit on each device, so the table compares packages, not value per shot. Which device suits you is for a doctor to decide.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        h: "What you are comparing",
+        p: [
+          "Thermage FLX (Solta Medical) is a monopolar radiofrequency device. Oligio (Wontech, Korea) is a Korean-made monopolar radiofrequency device. XERF is another lifting device Seoul clinics list next to them; ask the clinic which version and tip it uses.",
+          "Prices here are for these names only. A newer or older version of the same device, or a different tip, is priced differently.",
+        ],
+      },
+      {
+        h: "Why a lower price is not a ranking",
+        p: [
+          "Cosmetic treatments are not covered by Korean national health insurance, so each clinic sets its own price. A lower published price tells you about the clinic's pricing, not about how a treatment will go for you.",
+        ],
+      },
+      {
+        h: "What to get in writing",
+        items: [
+          "The exact device name, version and tip.",
+          "Shots per area: face, under the chin, neck or around the eyes.",
+          "Who performs it: ask whether a doctor performs the procedure.",
+          "Anaesthetic cream or other steps, and whether they cost extra.",
+          "Whether the total includes 10% VAT.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is Oligio cheaper than Thermage in Seoul?",
+        a: "In the ranges Seoul clinics publish, yes at both 300 and 600 shots. Check the table on this page for the current numbers and how many clinics they come from.",
+      },
+      {
+        q: "Can I compare the price per shot between these devices?",
+        a: "No. A shot is a different unit on each device, so a lower price per shot does not mean a better deal.",
+      },
+      {
+        q: "Which one should I get?",
+        a: "We publish prices, not treatment advice. Whether any of these suits you, and how many shots, is for a doctor to decide at consultation.",
+      },
+    ],
+  },
+  {
+    slug: "rejuran-vs-juvelook-vs-skinvive-cost",
+    group: "Published prices",
+    title: "Rejuran vs Juvelook vs Skinvive: what each costs in Seoul, cc for cc",
+    seoTitle: "Rejuran vs Juvelook vs Skinvive cost in Seoul",
+    answer:
+      "At 2cc, the published Skinvive range in Seoul starts above Rejuran Healer and Juvelook Skin, but the ranges overlap, so one clinic's Skinvive can cost less than another clinic's Rejuran. They are different products, so the table compares price for the same amount, not value. Which one suits you is for a doctor to decide.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        h: "Three different products",
+        p: [
+          "Rejuran Healer and Rejuran HB (PharmaResearch, Korea) are polynucleotide (PN) products. Juvelook (VAIM Global, Korea) combines PDLLA with hyaluronic acid. Skinvive (Allergan Aesthetics) is a hyaluronic acid product. They are injected for different purposes, so the same amount is not the same treatment.",
+          "Prices are for the named product and amount only. Juvelook also comes as Juvelook Volume, which is priced separately on its treatment page.",
+        ],
+      },
+      {
+        h: "What can change the number",
+        items: [
+          "Amount: 1cc, 2cc or 4cc, and whether one or several syringes are used.",
+          "Sessions: some plans are sold as a course of several sessions.",
+          "How it is injected: by hand or with a device, which some clinics price differently.",
+          "Anaesthetic cream, and whether it costs extra.",
+          "VAT: some clinics include it and some do not say.",
+        ],
+      },
+      {
+        h: "What to get in writing",
+        p: [
+          "Ask for the product name, the amount in cc, the number of sessions and the total with VAT for each session.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is Rejuran or Skinvive cheaper in Seoul?",
+        a: "At 2cc, the Skinvive range Seoul clinics publish starts higher than Rejuran Healer, but the two ranges overlap. See the table on this page for current numbers and clinic counts.",
+      },
+      {
+        q: "Is Rejuran HB the same as Rejuran Healer?",
+        a: "No. They are different products in the Rejuran line and are priced separately. Ask the clinic which one is in your plan.",
+      },
+      {
+        q: "Which one should I get?",
+        a: "We publish prices, not treatment advice. Which product suits you, and how much, is for a doctor to decide at consultation.",
+      },
+    ],
+  },
+  {
+    slug: "dermal-filler-korean-vs-imported-cost",
+    group: "Published prices",
+    title: "Korean-made vs imported hyaluronic filler: what 1cc costs in Seoul",
+    seoTitle: "Korean vs imported filler price per cc in Seoul",
+    answer:
+      "In the prices Seoul clinics publish, the whole imported hyaluronic filler range for 1cc sits above the Korean-made range. Clinics usually name the brand in the quote, so ask which product and how many cc before comparing.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        h: "What \"imported\" and \"Korean-made\" mean here",
+        p: [
+          "Seoul clinics often list filler in two groups: imported brands and Korean-made brands. We keep the two groups apart and do not split them further by brand, because too few clinics publish each brand on its own.",
+          "Both groups are hyaluronic acid fillers. Other products, such as Sculptra or Juvelook Volume, work differently and have their own pages.",
+        ],
+      },
+      {
+        h: "What can change the number",
+        items: [
+          "Brand and product line: each brand has several products for different areas.",
+          "Amount: the price here is per 1cc; a plan often uses more.",
+          "Area: nose, lips, chin or under the eyes are often priced separately.",
+          "Who injects it: ask whether a doctor performs the procedure.",
+          "VAT and anaesthesia: check whether they are in the total.",
+        ],
+      },
+      {
+        h: "What to get in writing",
+        p: [
+          "Ask for the brand and product name, the cc for each area and the total with VAT. If a dissolving injection might be needed later, ask its price too.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why is imported filler more expensive in Korea?",
+        a: "We can only show what clinics publish: in our data the imported 1cc range sits above the Korean-made one. Clinics set non-insured prices themselves, so ask each clinic for the brand and price in writing.",
+      },
+      {
+        q: "Is the price per syringe or per cc?",
+        a: "Our ranges are per 1cc. Some clinics sell by syringe, and syringe sizes differ, so check which one a quote uses.",
+      },
+      {
+        q: "Which filler should I get?",
+        a: "We publish prices, not treatment advice. The product and amount are for a doctor to decide at consultation.",
+      },
+    ],
+  },
+  {
     slug: "ultherapy-300-shots-published-prices",
     group: "Published prices",
     title: "Ultherapy Prime 300 shots: what Seoul clinics publish",
