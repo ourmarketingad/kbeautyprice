@@ -833,5 +833,1518 @@
     "boardNote": "整形外科專科醫師。這在韓國的醫美診所並非理所當然，因為任何有執照的醫師不論專科都可以執行醫美療程。無論選哪一家，都請確認實際由誰動手術。"
    }
   ]
+ },
+ "laurel": {
+  "areaLine": "首爾 江南區 · 清潭",
+  "field": "非手術拉提與皮膚療程：超音波與電波儀器、膚質針、填充劑與肉毒桿菌，另有頭皮護理。",
+  "tagline": "以儀器拉提與膚質針為主的清潭診所。",
+  "lead": "位於清潭洞一棟大樓 7 樓的非手術診所，從狎鷗亭羅德奧站步行不遠。診所表示由醫師親自諮詢，規劃療程時除了靜止時的臉部，也會考量表情與臉部動作。",
+  "specialties": [
+   "拉提",
+   "膚質針",
+   "填充劑",
+   "肉毒桿菌",
+   "頭皮護理"
+  ],
+  "nearestStation": "狎鷗亭羅德奧站 4 號出口（水仁盆唐線）",
+  "hours": "週一至週三 10:00–19:00 · 週四至週五 10:00–20:30（午休 13:00–14:00） · 週六 10:00–17:00，無午休 · 週日及國定假日休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "三位：Hur Joonhyuk 醫師（院長）與兩位駐診醫師"
+   },
+   {
+    "label": "最近車站",
+    "value": "狎鷗亭羅德奧站 4 號出口"
+   },
+   {
+    "label": "週六",
+    "value": "10:00–17:00，無午休"
+   },
+   {
+    "label": "外國患者",
+    "value": "診所表示可透過 WhatsApp 提供英語諮詢協助"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提與緊緻",
+    "text": "針對臉部、眼周與頸部的超音波及電波拉提，可單獨或合併進行。",
+    "items": "音波拉提 Ultherapy · 鳳凰電波 Thermage FLX · Sofwave · XERF · Titanium 拉提 · 埋線拉提"
+   },
+   {
+    "title": "膚質針與容量",
+    "text": "改善膚質與臉部容量的注射療程。",
+    "items": "麗珠蘭 Healer · 麗珠蘭 HB Plus · Juvelook · Re2O · 晶亮瓷 Radiesse · 外泌體 · 皮膚填充劑"
+   },
+   {
+    "title": "肉毒桿菌",
+    "text": "以肉毒桿菌處理表情紋（額頭、眉間、眼周）與咀嚼肌，於諮詢時評估。",
+    "items": "肉毒桿菌素"
+   },
+   {
+    "title": "頭皮",
+    "text": "頭皮療程與頭皮微色素。",
+    "items": "美塑療法 · SMP 頭皮微色素"
+   }
+  ],
+  "steps": [
+   {
+    "title": "出發前先傳訊息",
+    "text": "透過 WhatsApp 或 KakaoTalk 傳送想做的療程與旅行日期。"
+   },
+   {
+    "title": "確認預約",
+    "text": "診所確認可預約的時段、日期與時間後，會傳送訂金連結與預約條款。"
+   },
+   {
+    "title": "諮詢",
+    "text": "醫師為您檢查並說明治療計畫。"
+   },
+   {
+    "title": "告知回程航班日期",
+    "text": "診所請您與醫師確認，療程後要預留多少時間再搭機返國。"
+   }
+  ],
+  "faq": [
+   {
+    "q": "需要會說韓語嗎？",
+    "a": "診所表示可提供英語諮詢協助，並建議聯絡時確認目前的語言支援情況。"
+   }
+  ],
+  "hero": {
+   "alt": "Laurel Clinic 休息室",
+   "caption": "休息室 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Laurel Clinic 候診休息室"
+   },
+   {
+    "alt": "Laurel Clinic 獨立療程室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "허준혁（Hur Joonhyuk）",
+    "board": "家庭醫學科",
+    "boardNote": "診所英文網站列出 Hur 醫師為家庭醫學科專科醫師。這不是皮膚科或整形外科的專科資格；在韓國，任何有執照的醫師不論專科都可以執行這些療程。"
+   },
+   {
+    "name": "현재석（Seok Hyun-Jae）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "이승훈（Lee Seung-hoon）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "forever-myeongdong": {
+  "areaLine": "首爾 中區 · 明洞",
+  "field": "非手術醫美診所：拉提儀器、注射療程、膚質針、雷射與除毛。",
+  "tagline": "4EVER 診所集團的明洞分院，每週七天營業。",
+  "lead": "4EVER 在韓國 20 多家分院之一，位於南大門路 Timewalk 大樓 1 樓與 2 樓。此分院列出三位醫師，週六、週日都有營業。",
+  "specialties": [
+   "拉提",
+   "埋線拉提",
+   "肉毒桿菌",
+   "填充劑",
+   "膚質針",
+   "色素",
+   "毛孔與痘痘",
+   "除毛"
+  ],
+  "nearestStation": null,
+  "hours": "週一至週五 10:00–20:30 · 週六至週日 10:00–18:00",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "此分院列出三位"
+   },
+   {
+    "label": "週末",
+    "value": "週六至週日 10:00–18:00"
+   },
+   {
+    "label": "集團",
+    "value": "4EVER 診所集團，韓國 20 多家分院"
+   },
+   {
+    "label": "電話",
+    "value": "+82 2-779-7771"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提",
+    "text": "超音波與電波拉提，以及埋線拉提。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · XERF · Alltite · Onda · InMode · Duotite · 埋線拉提"
+   },
+   {
+    "title": "色素、毛孔與痘痘",
+    "text": "以雷射與能量型儀器處理斑點、膚色、毛孔與痘痘。",
+    "items": "皮秒淨膚（Pico K） · CO2 雷射 · Derma V · Accento N · AccuToning · Potenza · Sylfirm X"
+   },
+   {
+    "title": "注射與膚質針",
+    "text": "肉毒桿菌、填充劑與膚質針。",
+    "items": "肉毒桿菌 · 皮膚肉毒 · 填充劑 · 麗珠蘭 · Juvelook · SkinVive · 舒顏萃 Sculptra · Re2O · GOURI"
+   },
+   {
+    "title": "除毛",
+    "text": "男女雷射除毛。",
+    "items": "GentleMax Pro Plus"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "이찬종（Lee Chanjong）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "이지운（Lee Jiwoon）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김건（Kim Khan）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "gowa": {
+  "areaLine": "首爾 瑞草區 · 新論峴（江南附近）",
+  "field": "非手術醫美診所：拉提儀器、注射療程、膚質針、色素與除毛雷射。不做手術。",
+  "tagline": "位於新論峴站的非手術醫美診所，可直接與醫師用英語諮詢。",
+  "lead": "位於新論峴站 9 號出口前 Duo 新論峴大樓 12 樓的醫美診所。診所表示由醫師直接以英語諮詢，不經口譯，離開前也會用英語說明術後照護。",
+  "specialties": [
+   "拉提",
+   "填充劑",
+   "膚質針",
+   "肉毒桿菌",
+   "色素",
+   "痘痘與毛孔",
+   "除毛"
+  ],
+  "nearestStation": "新論峴站 9 號出口（9 號線）",
+  "hours": "週一、週二、週四、週五 10:00–20:00 · 週六、週日及國定假日 10:00–17:00 · 週三休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Kang Hyunwook 醫師（院長）、Kim Sangyun 醫師、Park Hyesun 醫師"
+   },
+   {
+    "label": "最近車站",
+    "value": "新論峴站 9 號出口 · Twosome Place 所在大樓"
+   },
+   {
+    "label": "休診",
+    "value": "每週三"
+   },
+   {
+    "label": "外國患者",
+    "value": "醫師以英語諮詢；可透過 WhatsApp、LINE、微信或 KakaoTalk 預約"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提與緊緻",
+    "text": "以超音波、電波與微波儀器進行臉部拉提。",
+    "items": "音波拉提 Ulthera Prime · 鳳凰電波 Thermage FLX · Shrink Universe · Onda"
+   },
+   {
+    "title": "色素、膚質與除毛",
+    "text": "以雷射處理斑點、除刺青、毛孔、痘疤與除毛。",
+    "items": "PicoSure · Genesis 淨膚 · Clarity II · CO2 · Potenza · Clear Coco 雷射"
+   },
+   {
+    "title": "注射與膚質針",
+    "text": "填充劑、膠原蛋白增生劑、膚質針、肉毒桿菌與幹細胞療程。",
+    "items": "麗珠蘭 · Juvelook · 晶亮瓷 Radiesse · 外泌體 · 水光注射 · 淨優 Xeomin · Coretox · Allergan 保妥適"
+   }
+  ],
+  "steps": [
+   {
+    "title": "傳訊息預約",
+    "text": "透過 WhatsApp、LINE、微信或 KakaoTalk 傳送希望的日期、時間與療程。也接受現場掛號。"
+   },
+   {
+    "title": "英語諮詢",
+    "text": "醫師以英語了解您的困擾並說明可選的方式。"
+   },
+   {
+    "title": "治療",
+    "text": "依膚況與療程而定，通常可當天治療；部分療程需要時間敷麻藥膏。"
+   },
+   {
+    "title": "術後照護",
+    "text": "離開前醫師會以英語說明術後照護；之後有問題也可以傳訊息詢問。"
+   }
+  ],
+  "faq": [
+   {
+    "q": "可以用英語諮詢嗎？",
+    "a": "診所表示可以：由醫師直接以英語諮詢，不經口譯。"
+   },
+   {
+    "q": "可以刷卡嗎？",
+    "a": "診所列出可使用國際信用卡、現金（韓元）、支付寶與微信支付。"
+   }
+  ],
+  "hero": {
+   "alt": "GOWA Clinic 櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "GOWA Clinic 候診休息區"
+   },
+   {
+    "alt": "GOWA Clinic 化妝室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "강현욱（Kang Hyunwook）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김상윤（Kim Sangyun）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "박혜선（Park Hyesun）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "barog": {
+  "areaLine": "首爾 江南區 · 江南大路",
+  "field": "非手術醫美診所：肉毒桿菌、填充劑、拉提儀器、埋線拉提、雷射淨膚、膚質針與除毛。屬於遍布韓國各地的 Barog 診所體系。",
+  "tagline": "位於江南大路、多位醫師駐診的醫美診所，週末也營業。",
+  "lead": "Barog 的江南分院；Barog 在韓國各地約有二十家診所。此分院列出十位醫師，並公開提供中文、日語、英語與泰語的聯絡管道。",
+  "specialties": [
+   "拉提",
+   "肉毒桿菌",
+   "填充劑",
+   "埋線拉提",
+   "膚質針",
+   "雷射淨膚",
+   "除毛"
+  ],
+  "nearestStation": null,
+  "hours": "週一至週五 11:00–20:00 · 週六、週日及國定假日 10:00–17:00",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "江南分院列出 10 位"
+   },
+   {
+    "label": "週末",
+    "value": "週六、週日及國定假日 10:00–17:00"
+   },
+   {
+    "label": "電話",
+    "value": "+82 2 565 7779"
+   },
+   {
+    "label": "外語聯絡",
+    "value": "中文（LINE、微信）、日語（LINE）、英語（WhatsApp）、泰語（LINE）"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提",
+    "text": "超音波與電波拉提儀器，以及埋線拉提。",
+    "items": "音波拉提 Ulthera Prime · 鳳凰電波 Thermage · Onda · Oligio · Shurink Universe · Doublo Gold · InMode · 埋線拉提"
+   },
+   {
+    "title": "肉毒桿菌與填充劑",
+    "text": "多種肉毒桿菌品牌與玻尿酸填充劑。",
+    "items": "Hightox · Botulax · Coretox · 淨優 Xeomin · Allergan 保妥適 · 喬雅登 Juvederm"
+   },
+   {
+    "title": "皮膚與淨膚",
+    "text": "針對色素、毛孔、疤痕與痘痘的雷射療程，以及膚質針。",
+    "items": "皮秒淨膚 · 雙重淨膚 · 淨膚 · 麗珠蘭 Healer · Filorga 135 · Neuramis"
+   },
+   {
+    "title": "除毛",
+    "text": "女性與男性雷射除毛。",
+    "items": "女性除毛 · 男性除毛"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": {
+   "alt": "Barog Clinic 江南院櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Barog Clinic 江南院候診休息區與樓梯"
+   },
+   {
+    "alt": "Barog Clinic 江南院候診區"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "박정남（Park Jeongnam）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "배근우（Bae Geunwoo）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "정진이（Jeong Jini）",
+    "board": "家庭醫學科",
+    "boardNote": "網站列出的是家庭醫學科專科資格，而非皮膚科。在韓國，任何有執照的醫師不論專科都可以執行醫美療程。"
+   }
+  ]
+ },
+ "node": {
+  "areaLine": "首爾 江南區 · 江南站",
+  "field": "非手術醫美診所：拉提儀器、膚質針、填充劑、埋線拉提與肉毒桿菌。不做手術。",
+  "tagline": "距江南站步行不遠的非手術醫美診所。",
+  "lead": "位於江南站附近 F&F 大樓 4 樓的醫美診所，網站列出五位醫師。大樓一樓閘門需要 QR 碼，診所會在您就診前以 KakaoTalk 傳送。",
+  "specialties": [
+   "拉提",
+   "膚質針",
+   "填充劑",
+   "埋線拉提",
+   "肉毒桿菌",
+   "毛孔與疤痕",
+   "皮膚護理"
+  ],
+  "nearestStation": "江南站 1 號出口（步行約 6 分鐘）",
+  "hours": "週一至週五 10:00–19:00 · 週六 10:00–17:00 · 週日及國定假日休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "五位醫師，由 Park Bongjae 醫師帶領"
+   },
+   {
+    "label": "最近車站",
+    "value": "江南站 1 號出口 · 約 6 分鐘"
+   },
+   {
+    "label": "週六",
+    "value": "10:00–17:00"
+   },
+   {
+    "label": "進入大樓",
+    "value": "就診前以 KakaoTalk 傳送 QR 碼"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提與緊緻",
+    "text": "超音波、電波與微波拉提。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · Onda · Shrink Universe · Alltite · Potenza"
+   },
+   {
+    "title": "膚質針",
+    "text": "注射型與無針型膚質針，改善紋理與保濕。",
+    "items": "麗珠蘭 · Juvelook · Retigen · SkinVive · Belotero Revive · 外泌體 · CureJet"
+   },
+   {
+    "title": "填充劑、埋線與肉毒桿菌",
+    "text": "處理容量、輪廓與皺紋。",
+    "items": "舒顏萃 Sculptra · Juvelook Volume · 晶亮瓷 Radiesse · 各部位填充劑 · Mint 與 Jamber 埋線 · 咀嚼肌、皺紋與皮膚肉毒"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "박봉재（Park Bongjae）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "조우성（Cho Woosung）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김민소（Kim Minso）",
+    "board": null,
+    "boardNote": "網站列出曾在首爾大學醫院接受家庭醫學科專科訓練；未載明皮膚科或整形外科專科資格。"
+   },
+   {
+    "name": "채은영（Chae Eunyoung）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김방주（Kim Bangju）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "vmoment": {
+  "areaLine": "首爾 江南區 · 新沙洞（狎鷗亭一帶）",
+  "field": "非手術皮膚與身體照護：膚質針、儀器拉提、身體雕塑儀器與除毛。療程可提供鎮靜。",
+  "tagline": "皮膚、拉提與身體照護，全年無休。",
+  "lead": "位於狎鷗亭一帶島山大路 49 街的皮膚與身體診所。診所表示一年 365 天營業，包括國定假日，並提供鎮靜，讓治療過程壓力較小。",
+  "specialties": [
+   "膚質針",
+   "拉提",
+   "身體雕塑",
+   "除毛",
+   "鎮靜"
+  ],
+  "nearestStation": null,
+  "hours": "週一至週五 10:00–20:00 · 週六至週日 10:00–16:00 · 午休 13:00–14:00 · 國定假日照常營業",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Choi Seungwoon 醫師（院長）與 Cha Hyunseo 醫師"
+   },
+   {
+    "label": "營業",
+    "value": "診所表示一年 365 天營業"
+   },
+   {
+    "label": "週末",
+    "value": "週六至週日 10:00–16:00"
+   },
+   {
+    "label": "鎮靜",
+    "value": "診所表示可提供"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "膚質針",
+    "text": "改善保濕、紋理與緊緻度的注射。",
+    "items": "麗珠蘭 · SkinVive · Juvelook · Revive · Byryzn · Fillmed · Ultracol"
+   },
+   {
+    "title": "拉提",
+    "text": "以超音波、電波與微針電波儀器處理臉部與下顎線。",
+    "items": "音波拉提 Ulthera Prime · 鳳凰電波 Thermage FLX · Titanium · Tuneface · Density · Oligio X · Potenza · Opus RF · V-OLET"
+   },
+   {
+    "title": "身體與除毛",
+    "text": "身體雕塑儀器與雷射除毛。",
+    "items": "音波拉提 Ulthera · Tune Body · Body HIFU · LaseMD · LPG Endermologie · Oligio X"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": {
+   "alt": "V MOMENT Clinic 休息室",
+   "caption": "休息室 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "V MOMENT Clinic 候診區"
+   },
+   {
+    "alt": "V MOMENT Clinic 櫃台入口"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "최승운（Choi Seungwoon）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "차현서（Cha Hyunseo）",
+    "board": "病理科",
+    "boardNote": "診所網站列出 Cha 醫師為病理科專科醫師（江南 Severance 醫院）。這不是皮膚科專科資格；在韓國，任何有執照的醫師不論專科都可以執行這些療程。"
+   }
+  ]
+ },
+ "thecell": {
+  "areaLine": "首爾 江南區 · 清潭",
+  "field": "再生與抗老照護（幹細胞、PRF/PRP、點滴、高壓氧），並提供儀器拉提與注射療程。",
+  "tagline": "由單一醫師看診的再生醫學診所，也提供儀器拉提。",
+  "lead": "位於清潭島山大路、以幹細胞與再生療程為主的診所。診所表示從診斷、規劃、治療到追蹤都由同一位醫師負責，幹細胞諮詢由院長親自進行。採預約制。",
+  "specialties": [
+   "幹細胞",
+   "PRF / PRP",
+   "拉提",
+   "膚質針",
+   "肉毒桿菌",
+   "填充劑",
+   "點滴"
+  ],
+  "nearestStation": "狎鷗亭羅德奧站（水仁盆唐線）或江南區廳站（7 號線、水仁盆唐線）",
+  "hours": "週一至週五 10:10–19:00 · 週六 10:00–16:00 · 週日及國定假日休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Park Kibeom 醫師，院長"
+   },
+   {
+    "label": "週六",
+    "value": "10:00–16:00"
+   },
+   {
+    "label": "停車",
+    "value": "大樓內"
+   },
+   {
+    "label": "外國患者",
+    "value": "診所表示有協調員，並提供英語、中文與日語口譯"
+   },
+   {
+    "label": "又稱",
+    "value": "清潭 The Cell 診所（청담더셀의원）"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "再生照護",
+    "text": "幹細胞與血液來源的療程，於諮詢時評估。",
+    "items": "CGP 幹細胞 · SVF（脂肪來源） · PRF · PRP · 點滴 · 高壓氧"
+   },
+   {
+    "title": "拉提",
+    "text": "以超音波、電波與微波儀器處理臉部與身體。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · Sofwave · ONDA · Virtue RF"
+   },
+   {
+    "title": "注射",
+    "text": "膠原蛋白增生劑、膚質針、填充劑與肉毒桿菌。",
+    "items": "舒顏萃 Sculptra · Juvelook · Gouri · 麗珠蘭 · Re2O · Revive · 淨優 Xeomin · 玻尿酸填充劑 · V-OLET"
+   }
+  ],
+  "steps": [
+   {
+    "title": "視訊預先諮詢",
+    "text": "出發前以視訊討論您的狀況與目標。"
+   },
+   {
+    "title": "口譯",
+    "text": "諮詢與治療過程中提供語言協助。"
+   },
+   {
+    "title": "行程規劃",
+    "text": "依您的停留時間安排就診；採預約制。"
+   },
+   {
+    "title": "回國後的照護",
+    "text": "您回國後，診所仍會回答關於恢復情況的問題。"
+   }
+  ],
+  "faq": [],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "박기범（Park Kibeom）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "balancelab": {
+  "areaLine": "首爾 江南區 · 新沙",
+  "field": "臉部與頸部拉提（埋線、儀器與手術）、抽脂與脂肪移植、注射療程，以及醫療體重管理中心。",
+  "tagline": "由整形外科專科醫師與內科醫師共同看診的拉提與身體雕塑診所。",
+  "lead": "位於新沙站 8 號出口前、島山大路東元大樓 3 樓與 4 樓。網站列出三位整形外科醫師、一位一般外科醫師與一位內科專科醫師；診所也設有體重管理中心。",
+  "specialties": [
+   "拉皮手術",
+   "迷你拉皮",
+   "頸部拉提",
+   "埋線拉提",
+   "抽脂",
+   "脂肪移植",
+   "拉提儀器",
+   "膚質針",
+   "體重管理"
+  ],
+  "nearestStation": "新沙站 8 號出口（3 號線 · 新盆唐線）",
+  "hours": "週一至週五 10:00–20:00 · 週六 10:00–16:30 · 週日休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "整形外科專科三位、一般外科一位、內科一位"
+   },
+   {
+    "label": "最近車站",
+    "value": "新沙站 8 號出口 · 就在出口前"
+   },
+   {
+    "label": "週六",
+    "value": "10:00–16:30"
+   },
+   {
+    "label": "停車",
+    "value": "大樓後方提供代客泊車"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "手術拉提",
+    "text": "迷你拉皮、SMAS 拉皮、頸部拉提、雙下巴與頸部線條手術、眉部與額頭拉提，以及拉皮重修。",
+    "items": "迷你拉皮 · SMAS 拉皮 · 頸部拉提 · 內視鏡額頭拉提 · 眉下拉提"
+   },
+   {
+    "title": "埋線與儀器拉提",
+    "text": "埋線拉提與超音波／電波儀器。",
+    "items": "APTOS 埋線 · 埋線拉提 · 音波拉提 Ultherapy Prime · 鳳凰電波 Thermage · Onda"
+   },
+   {
+    "title": "身體雕塑",
+    "text": "抽脂、抽脂重修、臉部抽脂、腹部拉提與脂肪移植。",
+    "items": "抽脂 · 臉部抽脂 · 頰脂墊移除 · 腹部整形 · 脂肪移植"
+   },
+   {
+    "title": "注射與膚質針",
+    "text": "填充劑與膚質針。",
+    "items": "麗珠蘭 · Juvelook · 外泌體 ASCE+ · Potenza · Re2O · 唇部填充劑 · 身體填充劑"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": {
+   "alt": "Balance Lab Clinic 大廳與櫃台",
+   "caption": "大廳 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Balance Lab Clinic 櫃台"
+   },
+   {
+    "alt": "Balance Lab Clinic 走廊"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "임수성（Leem Soo-seong）",
+    "board": "整形外科",
+    "boardNote": "診所網站表示 Leem 醫師為整形外科專科醫師。"
+   },
+   {
+    "name": "이장원（Lee Jang-won）",
+    "board": "整形外科",
+    "boardNote": "診所網站表示 Lee 醫師為整形外科專科醫師。"
+   },
+   {
+    "name": "김재훈（Kim Jae-hoon）",
+    "board": "整形外科",
+    "boardNote": "診所網站表示 Kim 醫師為整形外科專科醫師。"
+   },
+   {
+    "name": "강민구（Kang Min-koo）",
+    "board": "內科",
+    "boardNote": "診所網站表示 Kang 醫師為內科專科醫師；他負責體重管理，不負責手術。"
+   },
+   {
+    "name": "신아름（Shin A-reum）",
+    "board": "一般外科",
+    "boardNote": "診所網站表示 Shin 醫師為一般外科專科醫師。"
+   }
+  ]
+ },
+ "vc-plastic": {
+  "areaLine": "首爾 江南區 · 清潭",
+  "field": "眼部與下臉部手術及抽脂，並在同一處提供儀器拉提、膚質針、填充劑與肉毒桿菌。",
+  "tagline": "由整形外科專科醫師主持的清潭整形外科診所。",
+  "lead": "位於清潭洞狎鷗亭路 80 街的整形外科診所。診所表示由整形外科專科醫師親自負責諮詢、手術與追蹤，候診、諮詢、治療與恢復都在同一個獨立空間進行。",
+  "specialties": [
+   "眼下脂肪重置",
+   "下眼瞼整形",
+   "雙眼皮",
+   "雙下巴",
+   "抽脂",
+   "拉提",
+   "膚質針",
+   "填充劑",
+   "肉毒桿菌"
+  ],
+  "nearestStation": null,
+  "hours": "週一、週三、週四 10:00–19:00 · 週二、週五 10:00–20:00 · 午休 13:00–14:00 · 週六 10:00–16:30",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Choi Minseok 醫師，整形外科專科"
+   },
+   {
+    "label": "週六",
+    "value": "10:00–16:30"
+   },
+   {
+    "label": "夜間看診",
+    "value": "週二、週五到 20:00"
+   },
+   {
+    "label": "麻醉",
+    "value": "診所表示眼部與雙下巴手術採鎮靜"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "眼部手術",
+    "text": "眼下脂肪重置合併眼眶隔膜強化、下眼瞼整形合併中臉拉提，以及雙眼皮手術（切開或非切開）。",
+    "items": "眼下脂肪重置 · 下眼瞼整形 · 中臉拉提 · 雙眼皮"
+   },
+   {
+    "title": "下臉部與身體",
+    "text": "在鎮靜下進行的十步驟雙下巴手術，以及手動抽脂合併雷射緊膚。",
+    "items": "雙下巴重置 · 抽脂"
+   },
+   {
+    "title": "儀器",
+    "text": "以超音波、電波與雷射儀器處理拉提、色素、疤痕與除毛。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · Potenza · Finewave · Dermashine · Blue toning · 高壓氧艙"
+   },
+   {
+    "title": "注射與埋線",
+    "text": "膚質針、填充劑、肉毒桿菌、溶脂針與埋線拉提。",
+    "items": "麗珠蘭 · Juvelook · Re2O · 晶亮瓷 Radiesse · SkinVive · 外泌體 · 瑞絲朗 Restylane · Belotero · 喬雅登 Juvederm · Neuramis · Coretox · 淨優 Xeomin · V-OLET · 埋線拉提"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": {
+   "alt": "VC 整形外科櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "VC 整形外科獨立休息室"
+   },
+   {
+    "alt": "VC 整形外科走廊"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "최민석（Choi Minseok）",
+    "board": "整形外科",
+    "boardNote": "整形外科專科醫師，診所表示曾在峨山醫學中心受訓。在韓國，任何有執照的醫師都可以執行美容醫療，因此專科資格值得確認；這位醫師的資格有明確紀錄。"
+   }
+  ]
+ },
+ "mod-dental": {
+  "areaLine": "首爾 瑞草區 · 新論峴",
+  "field": "美容與一般牙科，以陶瓷貼片為主；也提供美白、齒列矯正、植牙、定期檢查、蛀牙治療與拔智齒。",
+  "tagline": "新論峴附近以陶瓷貼片為主的牙科，2026 年 10 月開業。",
+  "lead": "位於江南大路一棟大樓 5 樓的牙科，2026 年 10 月開業。診所表示採預約制，治療前會以蠟型與模擬試戴呈現預計的牙齒形狀，經您同意後才進行。",
+  "specialties": [
+   "陶瓷貼片",
+   "美白",
+   "齒列矯正",
+   "植牙",
+   "定期檢查",
+   "蛀牙治療",
+   "智齒"
+  ],
+  "nearestStation": "新論峴站 2 號出口",
+  "hours": "週一、週三、週五 10:00–19:00 · 週二、週四 10:00–21:00 · 週六 10:00–14:00，無午休 · 平日午休 13:00–14:30 · 週日及國定假日休診",
+  "facts": [
+   {
+    "label": "主治牙醫",
+    "value": "Park Jeongho 醫師"
+   },
+   {
+    "label": "夜間看診",
+    "value": "週二、週四到 21:00"
+   },
+   {
+    "label": "預約",
+    "value": "僅接受預約"
+   },
+   {
+    "label": "外語聯絡",
+    "value": "WhatsApp（國際）、日語 LINE、微信"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "陶瓷貼片",
+    "text": "治療前以照片分析、蠟型與模擬試戴規劃貼片，也處理舊貼片重做。",
+    "items": "二矽酸鋰 · 陶瓷 · 樹脂混合陶瓷 · 氧化鋯"
+   },
+   {
+    "title": "美白",
+    "text": "先檢查變色原因，以及是否有既有的牙冠或填補物。",
+    "items": "牙齒美白 · 失活牙美白"
+   },
+   {
+    "title": "齒列矯正",
+    "text": "固定式矯正器與隱形牙套。",
+    "items": "金屬 · 陶瓷 · 自鎖式 · 隱形牙套"
+   },
+   {
+    "title": "一般牙科",
+    "text": "日常與修復治療。",
+    "items": "定期檢查 · 蛀牙治療 · 植牙 · 拔智齒"
+   }
+  ],
+  "steps": [
+   {
+    "title": "諮詢與診斷",
+    "text": "拍照、檢查，並說明哪些治療需要、哪些不需要。"
+   },
+   {
+    "title": "預覽",
+    "text": "開始任何治療前，以蠟型與模擬試戴呈現預計的形狀。"
+   },
+   {
+    "title": "治療",
+    "text": "在您了解並同意計畫後才進行。"
+   },
+   {
+    "title": "術後照護",
+    "text": "依診所的保固方案回診追蹤。"
+   }
+  ],
+  "faq": [],
+  "hero": {
+   "alt": "MODE 牙科江南院獨立診療室",
+   "caption": "獨立診療室 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "MODE 牙科江南院診療區"
+   },
+   {
+    "alt": "MODE 牙科江南院通往診療室的玻璃走廊"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "박정호（Park Jeongho）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "백진아（Baek Jina）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "mind-dental-ansan": {
+  "areaLine": "京畿道 安山市檀園區 · 古棧洞",
+  "field": "一般與美容牙科：植牙、陶瓷貼片、美白、牙冠、根管治療、牙齦與顳顎關節治療。",
+  "tagline": "位於安山、多位牙醫駐診的牙科，有植牙、贗復補綴與牙髓病治療的牙醫。",
+  "lead": "2018 年開業的安山牙科，距中央站步行不遠。診所列出七位牙醫，涵蓋植牙、贗復與保存治療，並表示由主治牙醫親自規劃與植入植體。每週七天營業。",
+  "specialties": [
+   "植牙",
+   "陶瓷貼片",
+   "美白",
+   "牙冠與牙橋",
+   "根管治療",
+   "牙齦治療",
+   "顳顎關節"
+  ],
+  "nearestStation": "中央站 1 號出口（4 號線／水仁盆唐線） · 約 500 公尺",
+  "hours": "週一至週四 10:00–20:00 · 週五 10:00–18:00 · 週六、週日及國定假日 10:00–16:00 · 午休 13:00–14:00",
+  "facts": [
+   {
+    "label": "牙醫",
+    "value": "列出 7 位"
+   },
+   {
+    "label": "最近車站",
+    "value": "中央站 1 號出口 · 約 500 公尺"
+   },
+   {
+    "label": "週末",
+    "value": "週六、週日及國定假日 10:00–16:00"
+   },
+   {
+    "label": "停車",
+    "value": "大樓地下停車場"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "植牙",
+    "text": "植體植入，包括導引手術、補骨與鎮靜。",
+    "items": "當天植牙 · 導航植牙 · 補骨 · 全口植牙與假牙比較 · 鎮靜植牙"
+   },
+   {
+    "title": "美容牙科",
+    "text": "貼片、牙齒修形、美白與牙冠。",
+    "items": "免磨牙貼片（Zero Lami） · 牙齒修形 · 一日美白 · 美觀牙冠"
+   },
+   {
+    "title": "一般治療",
+    "text": "以保留自然牙為目標的治療。",
+    "items": "蛀牙治療 · 根管治療 · 牙齦治療 · 顳顎關節治療"
+   }
+  ],
+  "steps": [],
+  "faq": [],
+  "hero": {
+   "alt": "安山 Mind 牙科櫃台與候診區",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "安山 Mind 牙科診療椅"
+   },
+   {
+    "alt": "安山 Mind 牙科獨立診療室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "양재민（Yang Jaemin）",
+    "board": "綜合牙科",
+    "boardNote": "網站列出他為保健福祉部認證的綜合牙科（통합치의학）專科醫師。"
+   },
+   {
+    "name": "이동원（Lee Dongwon）",
+    "board": "綜合牙科",
+    "boardNote": "網站列出他為保健福祉部認證的綜合牙科（통합치의학）專科醫師。"
+   },
+   {
+    "name": "이정화（Lee Junghwa）",
+    "board": "保存牙科；綜合牙科",
+    "boardNote": "網站列出保健福祉部認證的保存牙科與綜合牙科專科資格。"
+   },
+   {
+    "name": "주성우（Joo Sungwoo）",
+    "board": "贗復補綴牙科；綜合牙科",
+    "boardNote": "網站列出保健福祉部認證的贗復補綴牙科與綜合牙科專科資格。"
+   }
+  ]
+ },
+ "rare-derm": {
+  "areaLine": "首爾 江南區 · 清潭",
+  "field": "非手術皮膚科：拉提儀器、膚質針、注射療程、埋線拉提、身體雕塑與雷射療程。",
+  "tagline": "由單一醫師看診的皮膚科，可用英語諮詢。",
+  "lead": "位於清潭 Wolfgang Steakhouse 大樓 3 樓的皮膚科診所，距狎鷗亭羅德奧站步行約五分鐘。診所表示每次初診諮詢都由 Kim 醫師以英語進行，除了 HydraFacial 與醫學護膚外，療程皆由她親自執行。",
+  "specialties": [
+   "拉提",
+   "膚質針",
+   "肉毒桿菌",
+   "填充劑",
+   "埋線拉提",
+   "身體雕塑",
+   "雷射"
+  ],
+  "nearestStation": "狎鷗亭羅德奧站 4 號出口（水仁盆唐線） · 步行約 5 分鐘",
+  "hours": "週一至週五 10:00–19:00（午休 13:00–14:00） · 週六 10:00–16:00",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Kim Dong Young 醫師，皮膚科專科"
+   },
+   {
+    "label": "最近車站",
+    "value": "狎鷗亭羅德奧站 4 號出口 · 5 分鐘"
+   },
+   {
+    "label": "語言",
+    "value": "醫師以英語諮詢；團隊在 Instagram、WhatsApp 與 LINE 以英語回覆"
+   },
+   {
+    "label": "外國患者",
+    "value": "已向保健福祉部登記可接待外國患者"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提",
+    "text": "超音波與電波拉提，以及埋線拉提。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · Sofwave · ONDA · Aptos 埋線拉提"
+   },
+   {
+    "title": "膚質針與注射",
+    "text": "膚質針、肉毒桿菌與填充劑。",
+    "items": "HILO WAVE · Re2O（Elravie） · Juvelook · 麗珠蘭 · 除皺注射 · 皮膚填充劑 · 晶亮瓷 Radiesse"
+   },
+   {
+    "title": "雷射與電波",
+    "text": "膚色、紋理與換膚。",
+    "items": "Potenza · PicoSure · Clarity II · CO2 雷射"
+   },
+   {
+    "title": "身體、護膚與再生",
+    "text": "身體雕塑、由皮膚管理師執行的護膚，以及取自您自身血液的外泌體療程。",
+    "items": "ONDA Body · RareFit 注射 · HydraFacial · 醫學護膚 · MCT MetaCell"
+   }
+  ],
+  "steps": [
+   {
+    "title": "諮詢",
+    "text": "Kim 醫師以英語了解您的困擾，並搭配皮膚影像檢查您的皮膚。"
+   },
+   {
+    "title": "實務細節",
+    "text": "接著由診所協調員說明計畫的實際安排。"
+   },
+   {
+    "title": "治療",
+    "text": "由 Kim 醫師執行，HydraFacial 與醫學護膚除外。"
+   },
+   {
+    "title": "術後照護",
+    "text": "以簡訊或通訊軟體提供術後照護說明；回國後也可以傳訊息給團隊。"
+   }
+  ],
+  "faq": [
+   {
+    "q": "需要會說韓語嗎？",
+    "a": "不需要。診所表示皮膚科醫師本人以英語諮詢，團隊也會在 Instagram、WhatsApp 與 LINE 以英語回覆。"
+   },
+   {
+    "q": "諮詢前需要先選好療程嗎？",
+    "a": "不需要。診所表示您可以帶著困擾前來，醫師會說明哪些選項可能適合您，包括是否需要治療。"
+   }
+  ],
+  "hero": {
+   "alt": "Rare 皮膚科清潭院櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Rare 皮膚科獨立療程室"
+   },
+   {
+    "alt": "Rare 皮膚科諮詢室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "김동영（Kim Dong Young）",
+    "board": "皮膚科",
+    "boardNote": "皮膚科專科醫師。這在韓國醫美診所並非理所當然——任何有執照的醫師，不論專科為何，都可以執行這些療程。網站表示她在首爾大學接受皮膚科訓練，並取得皮膚科博士學位。"
+   }
+  ]
+ },
+ "classone": {
+  "areaLine": "首爾 江南區 · 江南站",
+  "field": "非手術醫美診所：拉提儀器、膚質針、填充劑與雷射療程，先做皮膚掃描再規劃。不做手術。",
+  "tagline": "距江南站 1 號出口一分鐘、由醫師主導的皮膚診所，每週七天營業。",
+  "lead": "位於江南站 1 號出口 Starbucks 所在的美進廣場（Mijin Plaza）10 樓的醫美診所。診所表示會先掃描皮膚，每個計畫都由醫師確認，員工會說英語，也可協助其他多種語言。",
+  "specialties": [
+   "拉提",
+   "膚質針",
+   "填充劑",
+   "身體拉提",
+   "色素",
+   "除毛"
+  ],
+  "nearestStation": "江南站 1 號出口（2 號線） · 1 分鐘",
+  "hours": "週一至週五 10:00–20:00 · 週六 10:00–17:00 · 週日 10:00–16:00 · 無午休",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "六位醫師，由 Kim Jae-woo 醫師帶領；Hong Won-kyu 醫師為皮膚科專科醫師"
+   },
+   {
+    "label": "最近車站",
+    "value": "江南站 1 號出口 · 1 分鐘"
+   },
+   {
+    "label": "營業",
+    "value": "每週七天，無午休"
+   },
+   {
+    "label": "外國患者",
+    "value": "依韓國法律登記可接待外國患者"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提與緊緻",
+    "text": "以超音波、電波與微波拉提處理臉部與身體。",
+    "items": "音波拉提 Ultherapy Prime · 鳳凰電波 Thermage FLX · Onda · Oligio XM · XERF · Titanium · Shrink Universe · Volnewmer · Alltite"
+   },
+   {
+    "title": "膚質針與填充劑",
+    "text": "注射於不同深度的膚質針，以及填充劑與膠原蛋白增生劑。",
+    "items": "Crêpe 注射 · 麗珠蘭 · Juvelook · SkinVive · 晶亮瓷 Radiesse · Synerjet"
+   },
+   {
+    "title": "雷射療程",
+    "text": "色素、紋理與除毛雷射。",
+    "items": "PicoHi · Pico Alex · Pastelle · Re:pot · V laser · Avio CO2 · Potenza · GentleMax Pro Plus"
+   }
+  ],
+  "steps": [
+   {
+    "title": "報到",
+    "text": "在 10 樓櫃台報到。"
+   },
+   {
+    "title": "皮膚掃描",
+    "text": "約三分鐘，不用打針。"
+   },
+   {
+    "title": "與醫師討論",
+    "text": "目標、預算與航班日期；醫師依掃描結果訂定計畫。"
+   },
+   {
+    "title": "治療",
+    "text": "部分療程可當天進行，拉提與注射前會先敷麻藥膏。"
+   }
+  ],
+  "faq": [
+   {
+    "q": "可以使用哪些語言？",
+    "a": "診所表示員工會說英語，也可協助中文、日語、泰語、印尼語與越南語。"
+   }
+  ],
+  "hero": {
+   "alt": "Class One Clinic 櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Class One Clinic 患者休息室"
+   },
+   {
+    "alt": "Class One Clinic 獨立候診室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "김재우（Kim Jae-woo）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "홍원규（Hong Won-kyu）",
+    "board": "皮膚科",
+    "boardNote": "診所網站列出他為皮膚科專科醫師。"
+   },
+   {
+    "name": "한지영（Han Ji Young）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。網站表示她會說英語與中文。"
+   },
+   {
+    "name": "손선량（Sun Shan Liang）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "최세은（Choi Se Eun）",
+    "board": "家庭醫學科",
+    "boardNote": "診所網站列出她為家庭醫學科專科醫師。"
+   },
+   {
+    "name": "윤현정（Yoon Hyun-jung）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "da-myeongdong": {
+  "areaLine": "首爾 中區 · 明洞",
+  "field": "非手術醫美診所：拉提儀器、肉毒桿菌與填充劑、雷射、膚質針與除毛。",
+  "tagline": "位於 THE GRAND LOTTE SEOUL 飯店 8 樓的皮膚診所。",
+  "lead": "位於乙支路上的飯店內，從大廳搭電梯即可抵達，不必是飯店住客。診所表示會說明建議的療程與理由，也不會催促當天付款。",
+  "specialties": [
+   "拉提",
+   "肉毒桿菌",
+   "填充劑",
+   "膚質針",
+   "色素",
+   "泛紅",
+   "痘痘",
+   "除毛"
+  ],
+  "nearestStation": "乙支路入口站（Euljiro 1-ga）5 或 6 號出口（2 號線），3 分鐘 · 明洞站 8 號出口（4 號線），5 分鐘",
+  "hours": "週一至週五 10:00–21:00 · 週六至週日 10:00–19:00 · 國定假日 10:00–17:00",
+  "facts": [
+   {
+    "label": "位置",
+    "value": "THE GRAND LOTTE SEOUL 飯店 8 樓"
+   },
+   {
+    "label": "最近車站",
+    "value": "乙支路入口站（Euljiro 1-ga）5 或 6 號出口 · 3 分鐘"
+   },
+   {
+    "label": "週末",
+    "value": "週六至週日 10:00–19:00"
+   },
+   {
+    "label": "醫師",
+    "value": "列出五位，由 Kwon Si-jin 醫師帶領"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "拉提與緊緻",
+    "text": "超音波與電波拉提，以及埋線拉提。",
+    "items": "音波拉提 Ultherapy Prime · Sofwave · Shurink Universe · LinearZ · 鳳凰電波 Thermage FLX · XERF · Density · InMode · Volnewmer · Onda · Titanium"
+   },
+   {
+    "title": "肉毒桿菌與填充劑",
+    "text": "以肉毒桿菌處理表情紋與咀嚼肌，另有填充劑與膠原蛋白增生劑。",
+    "items": "肉毒桿菌 · 填充劑 · Juvelook Volume · 晶亮瓷 Radiesse · 舒顏萃 Sculptra"
+   },
+   {
+    "title": "皮膚與雷射",
+    "text": "色素、泛紅、痘痘、毛孔與疤痕，以及除刺青與除痣。",
+    "items": "PicoSure Pro · PicoPlus · Clarity II · Derma V · Agnes · Potenza"
+   },
+   {
+    "title": "膚質針與除毛",
+    "text": "膚質針，以及男女雷射除毛。",
+    "items": "麗珠蘭 · Juvelook Skin · 水光注射 · Novastem · GentleMax Pro Plus"
+   }
+  ],
+  "steps": [
+   {
+    "title": "抵達前填寫資料",
+    "text": "線上傳送您的困擾與旅行日期；診所會區分哪些可以當天做、哪些較適合留到下次來訪。"
+   },
+   {
+    "title": "皮膚檢查與諮詢",
+    "text": "初診包含約 30–40 分鐘的皮膚分析與一對一諮詢。"
+   },
+   {
+    "title": "配合回程安排",
+    "text": "需要恢復期的療程排在旅程前段，較輕微的排在後段。"
+   },
+   {
+    "title": "追蹤",
+    "text": "隔天傳一則訊息，並在第 30 天與第 90 天追蹤。"
+   }
+  ],
+  "faq": [],
+  "hero": null,
+  "gallery": [],
+  "doctors": [
+   {
+    "name": "권시진（Kwon Si-jin）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "문지은（Moon Ji-eun）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "윤주현（Yoon Ju-hyeon）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김범석（Kim Beom-seok）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   },
+   {
+    "name": "김성민（Kim Seong-min）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
+ },
+ "ceramic-dental": {
+  "areaLine": "首爾 江南區 · 論峴",
+  "field": "齒列矯正（含隱形牙套）、陶瓷貼片、植牙與牙齦治療、一般牙科與顳顎關節照護。",
+  "tagline": "每位主治牙醫都是專科醫師的牙科。",
+  "lead": "距鶴洞站 9 號出口 30 公尺、有三位牙醫的診所。診所表示為您檢查的牙醫也就是為您治療的牙醫，且各自在自己的專科執業：齒顎矯正、牙周病與綜合牙科。",
+  "specialties": [
+   "齒列矯正",
+   "Invisalign 隱適美",
+   "舌側矯正",
+   "陶瓷貼片",
+   "植牙",
+   "牙齦治療",
+   "牙齒美白",
+   "顳顎關節"
+  ],
+  "nearestStation": "鶴洞站 9 號出口（7 號線） · 30 公尺",
+  "hours": "週一、週三、週五 10:00–19:00 · 週二、週四 10:00–21:00 · 週六 10:00–14:00 · 午休 13:00–14:30（週六無） · 週日及國定假日休診",
+  "facts": [
+   {
+    "label": "牙醫",
+    "value": "三位，皆為專科醫師"
+   },
+   {
+    "label": "最近車站",
+    "value": "鶴洞站 9 號出口 · 30 公尺"
+   },
+   {
+    "label": "夜間看診",
+    "value": "週二、週四到 21:00"
+   },
+   {
+    "label": "外國患者",
+    "value": "已登記的外國患者招攬機構（保健福祉部）"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "齒列矯正",
+    "text": "成人、青少年與兒童矯正，包括復發後的重新矯正。",
+    "items": "Invisalign 隱適美／隱形牙套 · 舌側與混合式矯正 · 陶瓷矯正器"
+   },
+   {
+    "title": "前牙",
+    "text": "免磨或微磨牙的陶瓷貼片、牙冠與美白。",
+    "items": "陶瓷貼片（Ceranate） · 前牙牙冠 · 牙齒美白 · 露齦笑治療"
+   },
+   {
+    "title": "植牙與牙齦",
+    "text": "植牙、補骨與上顎竇增高、牙齦移植與牙周治療。",
+    "items": "植牙 · 補骨 · 上顎竇增高 · 牙齦移植 · 洗牙"
+   },
+   {
+    "title": "一般治療與顳顎關節",
+    "text": "蛀牙、嵌體、牙冠、根管治療、智齒、顳顎關節與磨牙。",
+    "items": "樹脂 · 嵌體 · 牙冠 · 根管治療 · 顳顎關節 · 磨牙肉毒桿菌"
+   }
+  ],
+  "steps": [
+   {
+    "title": "先以照片諮詢",
+    "text": "來診前可透過 KakaoTalk、LINE 或 WhatsApp 傳送照片，了解大致方向與時程。"
+   },
+   {
+    "title": "檢查",
+    "text": "臉部與口內照片、X 光與口內掃描；齒列矯正諮詢約需一小時。"
+   },
+   {
+    "title": "當天說明",
+    "text": "在螢幕上說明原因、方法、期間、限制、替代方案與費用。"
+   },
+   {
+    "title": "只諮詢也可以",
+    "text": "不必在第一天就開始治療。"
+   }
+  ],
+  "faq": [],
+  "hero": {
+   "alt": "Ceramic 牙科候診區",
+   "caption": "候診區 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "Ceramic 牙科走廊與診療椅"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "김선민（Kim Sun-min）",
+    "board": "齒顎矯正科",
+    "boardNote": "診所網站表示 Kim 醫師為齒顎矯正科專科醫師（保健福祉部）。他曾在東京醫科齒科大學受訓，可用日語諮詢。"
+   },
+   {
+    "name": "안일섭（Ahn Il-seop）",
+    "board": "牙周病科",
+    "boardNote": "診所網站表示 Ahn 醫師具牙周病科與綜合牙科專科資格（保健福祉部）。"
+   },
+   {
+    "name": "이재용（Lee Jae-yong）",
+    "board": "綜合牙科",
+    "boardNote": "診所網站表示 Lee 醫師具綜合牙科專科資格（保健福祉部）。"
+   }
+  ]
+ },
+ "lineon": {
+  "areaLine": "首爾 江南區 · 江南站",
+  "field": "身體與臉部輪廓：抽脂、脂肪移植、Renuvion，另有填充劑、埋線拉提與皮膚療程。",
+  "tagline": "抽脂、脂肪移植與輪廓雕塑，距江南站 3 號出口 30 秒。",
+  "lead": "位於江南站 3 號出口 Krispy Kreme 所在大樓 7 樓的輪廓診所，2026 年 10 月 5 日開業。診所表示已向首爾市登記可接待外國患者，出發前也可以先傳照片，了解可行的方式並安排行程。",
+  "specialties": [
+   "抽脂",
+   "脂肪移植",
+   "Renuvion",
+   "填充劑",
+   "埋線拉提",
+   "膚質針"
+  ],
+  "nearestStation": "江南站 3 號出口 · 步行 30 秒",
+  "hours": "週一至週三 10:00–19:00 · 週四至週五 10:00–21:00 · 週六 10:00–17:00 · 週日休診",
+  "facts": [
+   {
+    "label": "醫師",
+    "value": "Oh Hae Seok 醫師，院長"
+   },
+   {
+    "label": "最近車站",
+    "value": "江南站 3 號出口 · 30 秒"
+   },
+   {
+    "label": "夜間看診",
+    "value": "週四至週五到 21:00"
+   },
+   {
+    "label": "外國患者",
+    "value": "已向首爾市登記（編號 M-2026-01-08-709648）"
+   }
+  ],
+  "treatments": [
+   {
+    "title": "抽脂",
+    "text": "手臂、腹部、大腿、腰側與臉部。",
+    "items": "各部位抽脂 · 臉部抽脂 · Heo-line-on"
+   },
+   {
+    "title": "脂肪移植與 Renuvion",
+    "text": "胸部、臀部與臉部的脂肪移植；氦氣電漿緊膚可合併或單獨進行。",
+    "items": "胸部脂肪移植 · 臀部與臀窩 · 臉部脂肪移植 · Renuvion 身體 · Renuvion 臉部與頸部"
+   },
+   {
+    "title": "臉部與皮膚",
+    "text": "填充劑、埋線與皮膚療程。",
+    "items": "臉部填充劑 · LSCO · 晶亮瓷 Radiesse · 埋線拉提 · XERF · PRP · 麗珠蘭 · 皮膚肉毒 · Potenza"
+   }
+  ],
+  "steps": [
+   {
+    "title": "先傳照片",
+    "text": "透過 KakaoTalk 或 LINE（日文頁面）傳送照片與想要的樣子，了解可行的方式並安排日期。"
+   },
+   {
+    "title": "諮詢與當天手術",
+    "text": "諮詢當天即可手術；術後 2–3 小時出院。"
+   },
+   {
+    "title": "拆線",
+    "text": "依手術而定，在第 7 天或第 14 天。"
+   },
+   {
+    "title": "追蹤",
+    "text": "約在第 1、2、3 個月回診，配合您來韓國的行程。"
+   }
+  ],
+  "faq": [],
+  "hero": {
+   "alt": "LINE ON Clinic 櫃台",
+   "caption": "櫃台 · 照片由診所提供"
+  },
+  "gallery": [
+   {
+    "alt": "LINE ON Clinic 休息室"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "오해석（Oh Hae Seok）",
+    "board": null,
+    "boardNote": "診所網站未載明專科資格。"
+   }
+  ]
  }
 }
