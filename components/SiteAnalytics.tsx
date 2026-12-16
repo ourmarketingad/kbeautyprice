@@ -13,6 +13,8 @@ import { useEffect } from "react";
 const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID || "") ? process.env.NEXT_PUBLIC_GA_ID! : "";
 const CLARITY_ID = /^[a-z0-9]+$/i.test(process.env.NEXT_PUBLIC_CLARITY_ID || "") ? process.env.NEXT_PUBLIC_CLARITY_ID! : "";
 
+const META_PIXEL_ID = "2449339452548034";
+
 const PRIVATE = /^\/(admin|manage|my-submissions|auth)(\/|$)/;
 
 type Clarity = (command: string, ...args: unknown[]) => void;
@@ -76,6 +78,12 @@ function onClick(e: MouseEvent) {
     // GA 미설치·차단.
   }
   try {
+    const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq;
+    if (typeof fbq === "function") fbq("track", "Contact", { content_name: ch });
+  } catch {
+    // 픽셀 미설치·차단.
+  }
+  try {
     const body = JSON.stringify({ channel: ch, location: loc, page: location.pathname });
     const sent =
       typeof navigator.sendBeacon === "function" &&
@@ -121,6 +129,11 @@ export default function SiteAnalytics() {
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
           </Script>
         </>
+      )}
+      {!isPrivate && (
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');`}
+        </Script>
       )}
       {CLARITY_ID && !isPrivate && (
         <Script id="ms-clarity" strategy="lazyOnload">

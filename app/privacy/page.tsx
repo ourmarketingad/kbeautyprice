@@ -33,15 +33,21 @@ export default function Privacy() {
           visited, device, approximate region, clicks and scrolling. By default Clarity masks text typed into forms. Not loaded on sign-in, account and admin
           pages. Processed outside Korea, including the United States.
         </li>
+        <li>
+          Meta Pixel (Meta Platforms, Inc., United States). Purpose: measuring our ads on Facebook and Instagram. Data: pages visited and taps on
+          contact links (WhatsApp, LINE, phone), with browser, device and ad information. Your name, phone number and anything you type into forms
+          are not sent. Not loaded on sign-in, account and admin pages. Processed outside Korea, including the United States.
+        </li>
       </ul>
       <h2>Cookies</h2>
       <p>
         Google Analytics sets the cookies _ga and _ga_* to tell visits apart. Microsoft Clarity sets _clck and _clsk to group page views into a
-        visit. Sign-in uses its own cookies only when you log in.
+        visit. Meta Pixel sets _fbp to recognise the same browser across visits. Sign-in uses its own cookies only when you log in.
       </p>
       <p>
         To refuse them, block or delete cookies in your browser settings; prices and reports still work without them. Google also offers a
-        browser add-on that turns off Google Analytics (tools.google.com/dlpage/gaoptout).
+        browser add-on that turns off Google Analytics (tools.google.com/dlpage/gaoptout). To limit ads based on this
+        data, use facebook.com/adpreferences.
       </p>
     </div>
   );
