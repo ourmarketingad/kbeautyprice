@@ -33,7 +33,9 @@ export default function AboutPage() {
 
       <h2>How it is paid for</h2>
       <p>
-        The same company runs COMEDI, a consultation service for foreign patients.
+        The same company runs{" "}
+        <a href="https://koreabeautyconsultant.com/">COMEDI</a>, a consultation
+        service for foreign patients.
         When you ask for a written quote through KBeautyPrice, COMEDI handles it.
         Clinics may pay COMEDI a referral fee; any fee to you is explained in
         writing before you book. The {PARTNERS.length} clinics you can book on the{" "}
