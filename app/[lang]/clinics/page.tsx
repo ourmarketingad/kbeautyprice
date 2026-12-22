@@ -15,23 +15,23 @@ export function generateStaticParams() {
 
 const C = {
   ja: {
-    title: "ソウル・釜山の提携クリニック",
+    title: "ソウル・釜山・仁川の提携クリニック",
     desc: "COMEDI を通して書面の見積もりを頼めるクリニック。肌、目、韓方、婦人科、整形外科、植毛。医師・診療時間・場所を掲載しています。",
     note: "COMEDI の提携クリニック · 広告", h1: "提携クリニック",
-    intro: (n: number) => `KBeautyPrice と同じ会社が運営する COMEDI を通して、項目ごとの書面見積もりを頼めるソウル・釜山の${n}院です。料金の掲載や順位付けはしていません。各ページに医師、診療内容、診療時間、アクセスを載せています。`,
+    intro: (n: number) => `KBeautyPrice と同じ会社が運営する COMEDI を通して、項目ごとの書面見積もりを頼めるソウル・釜山・仁川の${n}院です。順位付けはしていません。料金は、自ら料金を示したクリニックだけ載せています。各ページに医師、診療内容、診療時間、アクセスを載せています。`,
     fee: "クリニックから COMEDI に紹介料が支払われることがあり、予約前に書面でお知らせします。施術が合うかどうかは、カウンセリングで医師が判断します。",
     btn: "LINEで相談（日本語）", line: LINE_JA, nameKey: "ja" as const,
-    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鴎亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山" } as Record<string, string>,
+    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鴎亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山", incheon: "仁川" } as Record<string, string>,
     arranged: "COMEDI が手配（契約前）",
   },
   "zh-Hant": {
-    title: "首爾、釜山的合作診所",
+    title: "首爾、釜山、仁川的合作診所",
     desc: "可透過 COMEDI 索取書面報價的診所：皮膚、眼科、韓醫、婦科、骨科與植髮。列出醫師、看診時間與地點。",
     note: "COMEDI 合作診所 · 廣告", h1: "合作診所",
-    intro: (n: number) => `首爾與釜山共${n}家診所，可透過與 KBeautyPrice 同公司經營的 COMEDI 索取逐項書面報價。本站不刊登價格，也不排名；每頁列出醫師、診療內容、看診時間與交通方式。`,
+    intro: (n: number) => `首爾、釜山與仁川共${n}家診所，可透過與 KBeautyPrice 同公司經營的 COMEDI 索取逐項書面報價。本站不排名，只刊登診所自行提供的價格；每頁列出醫師、診療內容、看診時間與交通方式。`,
     fee: "診所可能支付 COMEDI 介紹費，預約前會以書面說明。療程是否適合你，由醫師在諮詢時判斷。",
     btn: "LINE 諮詢（繁體中文）", line: LINE_TW, nameKey: "zh-TW" as const,
-    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鷗亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山" } as Record<string, string>,
+    area: { gangnam: "江南", cheongdam: "清潭", apgujeong: "狎鷗亭", seocho: "瑞草", sinsa: "新沙", myeongdong: "明洞", gwanak: "冠岳", busan: "釜山", ansan: "安山", incheon: "仁川" } as Record<string, string>,
     arranged: "由 COMEDI 安排（尚未簽約）",
   },
 };

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const partner = partnerBySlug(slug);
   if (partner)
     return {
-      title: fitTitle([partner.name, partner.area === "busan" ? "Busan" : "Seoul", "written quote"]),
+      title: fitTitle([partner.name, partner.area === "busan" ? "Busan" : partner.area === "incheon" ? "Incheon" : "Seoul", partner.prices ? "prices" : "written quote"]),
       description: fitDesc(`${partner.tagline} ${partner.areaLine}. Ask for a written quote after consultation.`),
       alternates: {
         canonical: `/clinics/${slug}`,

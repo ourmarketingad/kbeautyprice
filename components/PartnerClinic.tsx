@@ -26,6 +26,7 @@ const UI = {
     askTitle: "Price: written quote after consultation",
     askBody: "We do not publish this clinic\u2019s prices. Send your plan and the clinic replies with an itemised written quote: product, amount, sessions, and whether 10% VAT is included.",
     askBtn: "Ask on WhatsApp", form: "Consultation form",
+    pricedTitle: "Price: listed by the clinic", pricedBody: "The clinic gave us its prices in writing; they are listed below. Send your plan and we confirm the date and the total with the clinic before you book.", priceH: "Prices",
     txTitle: "Treatments the clinic lists", txNote: "Each link opens the Seoul price page for that treatment (ranges from many clinics, not this clinic\u2019s price).",
     what: "What the clinic does", doctors: "Doctors", dr: (n: string) => `Dr ${n}`, noBoard: "Board not stated", photos: "Clinic photos",
     steps: "How a visit works", visit: "Location and hours", address: "Address", station: "Nearest station", hours: "Hours", faq: "Questions",
@@ -37,6 +38,7 @@ const UI = {
     askTitle: "料金：カウンセリング後の書面見積もり",
     askBody: "このクリニックの料金は掲載していません。ご希望の内容を送ると、クリニックが製剤・量・回数・10%の付加価値税の有無を書いた見積もりを書面で返します。",
     askBtn: "LINEで相談（日本語）", form: "相談フォーム",
+    pricedTitle: "料金：クリニックが示した料金", pricedBody: "クリニックから書面で受け取った料金を下に載せています。ご希望を送っていただければ、予約前に日程と合計金額をクリニックに確認します。", priceH: "料金",
     txTitle: "クリニックが案内している施術", txNote: "各リンクはその施術のソウルの料金ページです（多くのクリニックの料金の範囲で、このクリニックの料金ではありません）。",
     what: "診療内容", doctors: "医師", dr: (n: string) => `${n} 医師`, noBoard: "専門医資格の記載なし", photos: "院内の写真",
     steps: "受診の流れ", visit: "所在地・診療時間", address: "住所", station: "最寄り駅", hours: "診療時間", faq: "よくある質問",
@@ -48,6 +50,7 @@ const UI = {
     askTitle: "價格：諮詢後提供書面報價",
     askBody: "本站不刊登這家診所的價格。傳送你想做的療程後，診所會回覆寫明產品、劑量、次數，以及是否含10%加值稅的逐項書面報價。",
     askBtn: "LINE 諮詢（繁體中文）", form: "諮詢表單",
+    pricedTitle: "價格：診所提供的價格", pricedBody: "下方是診所以書面提供給我們的價格。傳送你的需求後，我們會在預約前向診所確認日期與總金額。", priceH: "價格",
     txTitle: "診所列出的療程", txNote: "每個連結都會開啟該療程的首爾價格頁（多家診所的價格範圍，不是這家診所的價格）。",
     what: "診療內容", doctors: "醫師", dr: (n: string) => `${n} 醫師`, noBoard: "未載明專科", photos: "院內照片",
     steps: "就診流程", visit: "地點與時間", address: "地址", station: "最近車站", hours: "看診時間", faq: "常見問題",
@@ -136,8 +139,8 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
           <p>{p.lead}</p>
           <div className="cta-band partner-ask">
             <p>
-              <strong>{u.askTitle}</strong>
-              {u.askBody}
+              <strong>{p.prices ? u.pricedTitle : u.askTitle}</strong>
+              {p.prices ? u.pricedBody : u.askBody}
             </p>
             <span className="btn-pair">
               <a className="btn" href={wa}>
@@ -160,6 +163,26 @@ export default function PartnerClinic({ p, lang = "en" }: { p: Partner; lang?: "
             </div>
           ))}
         </dl>
+      )}
+
+      {p.prices && p.prices.length > 0 && (
+        <section className="section" aria-labelledby="prices">
+          <h2 id="prices">{u.priceH}</h2>
+          <ul className="price-panels">
+            {p.prices.map((r) => (
+              <li key={r.label}>
+                <div className="price-row">
+                  <span className="price-name">
+                    {r.label}
+                    {r.note && <span className="price-spec">{r.note}</span>}
+                  </span>
+                  <span className="price-val">{r.price}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {p.priceNote && <p className="note">{p.priceNote}</p>}
+        </section>
       )}
 
       {tx.length > 0 && (

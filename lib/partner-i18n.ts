@@ -3,7 +3,7 @@ import ja from "@/data/partners-i18n/ja.json";
 import zh from "@/data/partners-i18n/zh-Hant.json";
 import { PARTNERS, partnerBySlug, type Partner } from "@/data/partners";
 
-type Tr = Partial<Pick<Partner, "areaLine" | "field" | "tagline" | "lead" | "specialties" | "nearestStation" | "hours" | "facts" | "treatments" | "steps" | "faq">> & {
+type Tr = Partial<Pick<Partner, "areaLine" | "field" | "tagline" | "lead" | "specialties" | "nearestStation" | "hours" | "facts" | "treatments" | "steps" | "faq" | "prices" | "priceNote">> & {
   hero?: { alt: string; caption: string } | null;
   gallery?: { alt: string }[];
   doctors?: { name?: string; board: string | null; boardNote?: string }[];

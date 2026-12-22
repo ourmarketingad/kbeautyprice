@@ -68,7 +68,12 @@ export default function AboutPage() {
 
       <h2>What we do not publish</h2>
       <ul>
-        <li>Clinic names next to prices, rankings, or &ldquo;best clinic&rdquo; lists.</li>
+        <li>
+          Clinic names next to prices, rankings, or &ldquo;best clinic&rdquo; lists. The one
+          exception is a partner clinic&rsquo;s own page when the clinic has given us its
+          prices in writing to show; those are marked as the clinic&rsquo;s own prices and
+          never mixed into the ranges.
+        </li>
         <li>Patient reviews, star ratings or before-and-after photos.</li>
         <li>A price range when fewer than 3 clinics publish the same item.</li>
         <li>Claims about results or safety. Whether a treatment suits you is for a doctor.</li>

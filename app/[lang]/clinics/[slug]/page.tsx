@@ -6,8 +6,8 @@ import { fitDesc, fitTitle } from "@/lib/meta";
 import { PARTNER_LOCALES, isPartnerLocale, localizedPartner, localizedPartnerSlugs, partnerAlternates } from "@/lib/partner-i18n";
 
 const M = {
-  ja: { busan: "釜山", seoul: "ソウル", quote: "書面見積もり", desc: "カウンセリング後に書面の見積もりをもらえます。", sep: "。" },
-  "zh-Hant": { busan: "釜山", seoul: "首爾", quote: "書面報價", desc: "諮詢後可索取書面報價。", sep: "。" },
+  ja: { incheon: "仁川", price: "料金", busan: "釜山", seoul: "ソウル", quote: "書面見積もり", desc: "カウンセリング後に書面の見積もりをもらえます。", sep: "。" },
+  "zh-Hant": { incheon: "仁川", price: "價格", busan: "釜山", seoul: "首爾", quote: "書面報價", desc: "諮詢後可索取書面報價。", sep: "。" },
 };
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p || !isPartnerLocale(lang)) return {};
   const m = M[lang];
   return {
-    title: fitTitle([p.name, p.area === "busan" ? m.busan : m.seoul, m.quote]),
+    title: fitTitle([p.name, p.area === "busan" ? m.busan : p.area === "incheon" ? m.incheon : m.seoul, p.prices ? m.price : m.quote]),
     description: fitDesc(`${p.tagline} ${p.areaLine}${m.sep}${m.desc}`),
     alternates: { canonical: `/${lang}/clinics/${slug}`, languages: partnerAlternates(slug) },
   };

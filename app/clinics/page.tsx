@@ -24,6 +24,7 @@ const AREA: Record<string, string> = {
   myeongdong: "Myeongdong",
   gwanak: "Gwanak",
   busan: "Busan",
+  incheon: "Incheon",
   ansan: "Ansan",
 };
 // 걸러 보기 묶음 — 등록 명부(registered-providers.json)의 지역 이름에 맞춘다
@@ -36,6 +37,7 @@ const GROUP: Record<string, string> = {
   myeongdong: "Myeongdong",
   gwanak: "Gwanak",
   busan: "Busan",
+  incheon: "Incheon",
   ansan: "Ansan",
 };
 const ASK = "https://koreabeautyconsultant.com/connect?lang=en&utm_source=kbeautyprice&provider=";

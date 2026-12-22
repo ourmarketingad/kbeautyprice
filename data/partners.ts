@@ -1,6 +1,7 @@
 // 코메디(같은 회사) 협력 병원 — 케이뷰티프라이스 「입점 병원」 쪽의 원본.
 // 원본은 comedi-care-renewal/data/clinics.ts(isPartner). 사진은 병원 공식 홈페이지 것(photoSource).
 // [결정 2026-11-11 대표] 입점 병원 금액은 어디에도 싣지 않는다 — 시술 이름과 「상담 뒤 서면 견적」만.
+// 예외 [결정 2026-12-22 대표 「KBP에 실어」]: 화접몽한의원 인천점은 병원이 서면으로 준 가격(prices)을 싣는다.
 // treatmentSlugs: 병원 자료에 이름이 나온 시술만 연결한다(추정 금지).
 export type Partner = {
   slug: string; name: string; koName: string; area: string; areaLine: string;
@@ -14,6 +15,8 @@ export type Partner = {
   steps: { title: string; text: string }[];
   faq: { q: string; a: string }[];
   photoSource?: string | null; checked: string; treatmentSlugs: string[];
+  // [결정 2026-12-22 대표 「KBP에 실어」] 화접몽만 병원이 서면으로 준 가격을 병원 이름과 함께 싣는다(11-11 비노출의 예외).
+  prices?: { label: string; price: string; note?: string }[]; priceNote?: string;
   /** 병원 찾기 분야 — registered-providers.json 의 field 와 같은 말 */
   category: "skin" | "surgery" | "dental" | "eye" | "women" | "korean" | "general";
   /** 병원 공식 사이트가 밝힌 상담 언어만 */
@@ -3159,6 +3162,176 @@ export const PARTNERS: Partner[] = [
   "category": "surgery",
   "checked": "2026-12-09",
   "arranged": true
+ },
+ {
+  "slug": "hwajeopmong",
+  "category": "korean",
+  "languages": [
+   "English"
+  ],
+  "website": "https://www.mongclinic.com",
+  "name": "Hwajubmong Korean Medicine Clinic Incheon",
+  "koName": "화접몽한의원 인천점",
+  "area": "incheon",
+  "areaLine": "Guwol-dong · Incheon",
+  "field": "Guwoo-chim, a Korean medicine acupuncture treatment for flat warts on the face, neck and body.",
+  "tagline": "Guwoo-chim Flat Wart Package in Incheon, Korea",
+  "lead": "Have several small, flat bumps appeared on your face or neck? They may be flat warts. Guwoo-chim, a Korean medicine acupuncture treatment for flat warts, removes them one by one with a needle. The director first examines the bumps with a magnifying device, then decides with you which area to treat.",
+  "specialties": [
+   "Flat warts",
+   "Guwoo-chim"
+  ],
+  "address": "Room 307, 3F, Link126, 126 Yesul-ro, Namdong-gu, Incheon 21574",
+  "nearestStation": "Near Exit 6 of Culture & Arts Center Station, I125 (Incheon Subway Line 1)",
+  "hours": "Mon–Wed and Fri 11:00–21:00 (lunch 13:00–14:30) · Sat and public holidays 10:00–17:00 · Closed Thu and Sun",
+  "facts": [
+   {
+    "label": "Visit",
+    "value": "About 1 hour, including preparation and numbing cream"
+   },
+   {
+    "label": "English",
+    "value": "Consult with the director in English; a translation device for anything difficult"
+   },
+   {
+    "label": "Closed",
+    "value": "Usually Thursdays and Sundays"
+   },
+   {
+    "label": "International patients",
+    "value": "Registered with Medical Korea"
+   }
+  ],
+  "prices": [
+   {
+    "label": "Face",
+    "price": "KRW 390,000",
+    "note": "One visit, no limit on the number of flat warts"
+   },
+   {
+    "label": "Neck",
+    "price": "KRW 390,000",
+    "note": "One visit, no limit on the number of flat warts"
+   },
+   {
+    "label": "Face and neck together",
+    "price": "KRW 780,000",
+    "note": "One visit, no limit on the number of flat warts"
+   },
+   {
+    "label": "Other areas, per flat wart under 0.3 cm",
+    "price": "KRW 3,900"
+   },
+   {
+    "label": "Other areas, per flat wart 0.3 cm to under 1 cm",
+    "price": "KRW 7,800"
+   },
+   {
+    "label": "Other areas, per flat wart 1 cm or larger",
+    "price": "KRW 11,700"
+   },
+   {
+    "label": "Consultation only, no treatment",
+    "price": "KRW 20,000"
+   }
+  ],
+  "priceNote": "Prices the clinic sent us in writing on 21 December 2026. The face and neck prices include the consultation, cleansing and numbing cream, the treatment, soothing care and a herbal ointment (Jaungo) to take home. For other areas, if the total is KRW 20,000 or more you pay only for the treatment; if it is less, a minimum charge of KRW 20,000 applies. Ask whether VAT applies when you book.",
+  "hero": {
+   "src": "/img/photo/partners/hwajeopmong-reception.webp",
+   "alt": "Reception at Hwajubmong Korean Medicine Clinic Incheon",
+   "caption": "Reception · photo from the clinic"
+  },
+  "gallery": [
+   {
+    "src": "/img/photo/partners/hwajeopmong-entrance.webp",
+    "alt": "Entrance to Hwajubmong Korean Medicine Clinic Incheon"
+   },
+   {
+    "src": "/img/photo/partners/hwajeopmong-consult-room.webp",
+    "alt": "Consultation room at Hwajubmong Korean Medicine Clinic Incheon"
+   },
+   {
+    "src": "/img/photo/partners/hwajeopmong-waiting.webp",
+    "alt": "Waiting area at Hwajubmong Korean Medicine Clinic Incheon"
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Kim Tae-sang",
+    "koName": "김태상",
+    "photo": "/img/photo/partners/hwajeopmong-dr-kim.webp",
+    "board": null,
+    "boardNote": "A Korean Medicine doctor (한의사) and director of the Incheon clinic. This is a separate national licence from a Western medical doctor in Korea."
+   }
+  ],
+  "treatments": [
+   {
+    "title": "Face",
+    "text": "One visit, with no limit on the number of flat warts treated in that area.",
+    "items": "Consultation with the director · Cleansing and numbing cream · Guwoo-chim treatment · Soothing care after treatment · Herbal ointment (Jaungo) to apply at home"
+   },
+   {
+    "title": "Neck",
+    "text": "One visit, with no limit on the number of flat warts treated in that area.",
+    "items": "Consultation with the director · Cleansing and numbing cream · Guwoo-chim treatment · Soothing care after treatment · Herbal ointment (Jaungo) to apply at home"
+   },
+   {
+    "title": "Other areas of the body",
+    "text": "The price is per flat wart, based on its size.",
+    "items": "Under 0.3 cm · 0.3 cm to under 1 cm · 1 cm or larger"
+   }
+  ],
+  "steps": [
+   {
+    "title": "About 1 hour",
+    "text": "Allow about 1 hour, including preparation and numbing cream."
+   },
+   {
+    "title": "A private room",
+    "text": "You will be treated in a private room."
+   },
+   {
+    "title": "English with the director",
+    "text": "You can consult with the director in English. The clinic uses a translation device for anything difficult."
+   },
+   {
+    "title": "Only if it suits you",
+    "text": "If the bumps are not flat warts, or the treatment is not suitable for you, the clinic may not treat them. If you have only a consultation and no treatment, a consultation fee applies."
+   }
+  ],
+  "faq": [
+   {
+    "q": "When can I wash my face or shower after treatment?",
+    "a": "You can wash your face and shower from the day of treatment. Wash gently without rubbing."
+   },
+   {
+    "q": "What should I avoid after treatment?",
+    "a": "For at least one week, avoid alcohol, oily foods, swimming, saunas, hot baths, heavy makeup and strong sunlight."
+   },
+   {
+    "q": "How long do the scabs take to fall off?",
+    "a": "Small scabs form and usually fall off in 1–2 weeks on the face, 2–3 weeks on the neck, and 3–4 weeks on the body, arms and legs. Do not pick them."
+   },
+   {
+    "q": "When does skin colour return, and can it scar?",
+    "a": "Skin color usually returns within 3 weeks on the face, 6 weeks on the neck and 20 weeks on the body, but it may take longer. Scars may remain. Marks on the body, arms and legs may last more than a year or may not fade completely."
+   },
+   {
+    "q": "What side effects can happen?",
+    "a": "Burning or itching may last up to 3 days. In rare cases, allergy, bleeding, pain, swelling, infection or worse inflammation may occur. If any of these happen, contact the clinic right away. If itching lasts more than 3 days, or you notice redness, inflammation or blisters, do not touch or scratch the area. Contact the clinic with a photo."
+   },
+   {
+    "q": "Can flat warts come back?",
+    "a": "Flat warts may come back. Results vary from person to person."
+   },
+   {
+    "q": "How do I book?",
+    "a": "The clinic is usually closed on Thursdays and Sundays. Send us your preferred date and the area you would like treated. We will check with the clinic and confirm your appointment."
+   }
+  ],
+  "photoSource": "https://www.mongclinic.com/index.php/br/view/20/srchBr/7",
+  "checked": "2026-12-22",
+  "treatmentSlugs": []
  }
 ];
 
